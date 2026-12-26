@@ -767,7 +767,7 @@
           ([entry]) => {
             els.tabsBar.classList.toggle("is-stuck", !entry.isIntersecting);
           },
-          { threshold: 0 }
+          { threshold: 0, rootMargin: "-1px 0px 0px 0px" }
         ).observe(sentinel);
       }
     } catch (_) {

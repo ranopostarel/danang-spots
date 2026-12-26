@@ -32,6 +32,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Hải Châu / Han River (45th floor)",
+        "cuisine": "omakase · 45th floor",
+        "why": "45th-floor rooftop with a 360° view of the Han River and Dragon Bridge: an intimate Japanese omakase counter and strong signature cocktails until 1 am (kitchen till 22:30).",
+        "order": "Seasonal omakase set or Wagyu omakase + Japanese signature cocktails at sunset."
       }
     },
     {
@@ -62,6 +68,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Mỹ An / Bắc Mỹ Phú",
+        "cuisine": "wood-fired kitchen",
+        "why": "Moody modern dining room built around a wood-fired oven. Great bone-marrow focaccia, playful tartare, and charcoal-grilled steaks — one of the best new openings in town.",
+        "order": "Wood-fired focaccia with bone-marrow butter, pho-style tartare, dry-aged ribeye."
       }
     },
     {
@@ -96,6 +108,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "An Hải / Sơn Trà",
+        "cuisine": "wine bistro",
+        "why": "Intimate French bistro with dim lighting, natural wines by the glass, vinyl records, and confident cooking without any fuss.",
+        "order": "Beef tartare, flambéed prawns, steak frites, sourdough bread, and crème brûlée."
       }
     },
     {
@@ -130,6 +148,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Hải Châu / Han River (10th floor)",
+        "cuisine": "rooftop dining",
+        "why": "10th-floor poolside rooftop overlooking the river that's more than just cocktails — proper dinner from tableside Wagyu to fresh pasta.",
+        "order": "Tableside Wagyu tenderloin with foie gras jus, squid-ink seafood pasta, cocktails."
       }
     },
     {
@@ -160,6 +184,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "An Hải / Sơn Trà",
+        "cuisine": "French villa",
+        "why": "Private French villa with a hidden garden, pool, and candlelight a couple of minutes from the beach — unhurried dinner with scallops, Wagyu, and a strong wine list.",
+        "order": "Hokkaido scallops, Australian Shimo Wagyu, and the signature Sweet Egg Nest of Han River dessert."
       }
     },
     {
@@ -190,6 +220,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Khuê Mỹ / South Mỹ An",
+        "cuisine": "contemporary Italian",
+        "why": "Quiet villa with a leafy courtyard where an Italian chef serves tasting menus, handmade pasta, and catch of the day in soft evening light.",
+        "order": "Tasting menu or handmade pasta of the day, daily catch, and Italian wine."
       }
     },
     {
@@ -220,6 +256,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Khuê Mỹ / Ngũ Hành Sơn",
+        "cuisine": "tasting menu · farm-to-table",
+        "why": "Dark minimalist room tucked down a quiet lane serving a seasonal modern Vietnamese tasting menu grown on their own farm.",
+        "order": "Seasonal Story Menu tasting + wine or craft non-alcoholic pairing."
       }
     },
     {
@@ -250,6 +292,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Mỹ An / Ngũ Hành Sơn",
+        "cuisine": "gastro-bistro & wine",
+        "why": "Intimate French bistro under a glass roof with a sharp sommelier, great cheeses, and spot-on classic cooking.",
+        "order": "French duck or beef of the day, cheese board, and wine picked by the sommelier."
       }
     },
     {
@@ -284,6 +332,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Hải Châu / Han Riverfront",
+        "cuisine": "riverfront steakhouse",
+        "why": "Lively steakhouse right on Bạch Đằng riverfront: wood-grilled steaks, fresh oysters, and a solid cocktail list open until 23:30.",
+        "order": "Dry-aged ribeye or filet mignon, oysters, truffle mac & cheese, and a classic Old Fashioned."
       }
     },
     {
@@ -314,6 +368,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "An Hải / Sơn Trà",
+        "cuisine": "tempura & wine",
+        "why": "Understated modern Japanese spot focused on crisp tempura, fresh sashimi, and white wine — calm and away from the tourist crowd.",
+        "order": "Crisp prawn tempura assortment, fresh sashimi, and a glass of white wine."
       }
     }
   ],
@@ -350,6 +410,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Khuê Mỹ / South Mỹ An",
+        "cuisine": "all-day brunch",
+        "why": "Bright new bistro with high ceilings and warm wood. Brunch plates, poached eggs on sourdough, and specialty coffee served till evening.",
+        "order": "Signature brunch plates, poached eggs on sourdough, and a specialty latte."
       }
     },
     {
@@ -384,6 +450,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "An Thượng / Mỹ An",
+        "cuisine": "brunch & specialty coffee",
+        "why": "White villa with a leafy patio, strong filter coffee, pastries, and proper all-day breakfast — an easy spot for a slow Sunday.",
+        "order": "Avocado toast or brunch bowl, fresh pastry, and filter coffee."
       }
     },
     {
@@ -414,6 +486,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Mỹ An",
+        "cuisine": "micro-roastery",
+        "why": "Tucked-away roastery down a quiet alley: dark bar, rare light-roast lots, clean pour-overs, and their signature lemon cold brew. Go here purely for standout coffee.",
+        "order": "Single-origin pour-over on rare beans and signature lemon cold brew."
       }
     },
     {
@@ -445,6 +523,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Hải Châu / City Center",
+        "cuisine": "coffee & vinyl",
+        "why": "Intimate café in deep burgundy tones with vinyl and film projectors — nothing like the usual white beachside cafés. Open till midnight.",
+        "order": "Signature coffee drinks, counter pastries, and an unhurried cup with vinyl."
       }
     },
     {
@@ -480,6 +564,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "Mân Thái / Sơn Trà",
+        "cuisine": "beachside brunch",
+        "why": "Light, minimal café along the quiet northern Sơn Trà waterfront, away from the busy beach: breakfast, pastries, and coffee right by the water.",
+        "order": "Avocado plate with eggs and tomatoes, fresh pastries, and iced coffee."
       }
     },
     {
@@ -514,6 +604,12 @@
             "muted": true
           }
         ]
+      },
+      "en": {
+        "area": "An Hải / Sơn Trà",
+        "cuisine": "coffee & pastries",
+        "why": "Corner café with a relaxed terrace and easy European rhythm. Good filter coffee, oat latte, Basque cheesecake, and flaky pastries.",
+        "order": "Filter or oat latte, Basque cheesecake, and a fresh laminated pastry."
       }
     }
   ]

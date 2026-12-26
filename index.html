@@ -1,48 +1,55 @@
 <!DOCTYPE html>
-<html lang="ru" class="js">
+<html lang="en" class="js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#f2f3f5" />
+  <meta name="theme-color" content="#0b0c0f" />
+  <meta name="color-scheme" content="dark" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Дананг · 26–27 декабря</title>
-  <meta name="description" content="Подборка мест в Дананге на ужин сегодня и на завтра." />
-  <meta property="og:title" content="Дананг · 26–27 декабря" />
-  <meta property="og:description" content="Выбирай, куда сегодня на ужин и куда завтра." />
+  <title>Da Nang · Dec 26–27</title>
+  <meta name="description" content="Places in Da Nang for dinner tonight and tomorrow." />
+  <meta property="og:title" content="Da Nang · Dec 26–27" />
+  <meta property="og:description" content="Pick where to go for dinner tonight and tomorrow." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://ranopostarel.github.io/danang-spots/assets/og-cover.jpg" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./styles.css?v=16" />
+  <link rel="stylesheet" href="./styles.css?v=17" />
 </head>
 <body>
   <header class="top">
-    <h1 id="hero-title">Дананг · 26–27 декабря</h1>
-    <p class="sub" id="hero-sub">Места, которые мне нравятся. Выбирай, куда сегодня на ужин и куда завтра.</p>
+    <div class="top-row">
+      <h1 id="hero-title">Da Nang · Dec 26–27</h1>
+      <div class="lang-sw" role="group" aria-label="Language">
+        <button type="button" class="lang-btn on" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
+    <p class="sub" id="hero-sub">Places I like. Pick where to go for dinner tonight and tomorrow.</p>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Разделы">
+  <nav class="tabs" role="tablist" aria-label="Sections">
     <a href="#sat" role="tab" data-t="sat" class="on" aria-selected="true" id="tab-sat">
-      <span>Суббота <span class="tcnt" id="cnt-sat"></span></span>
-      <small>26.12 · ужин</small>
+      <span><span id="tab-sat-l">Saturday</span> <span class="tcnt" id="cnt-sat"></span></span>
+      <small id="tab-sat-s">26.12 · dinner</small>
     </a>
     <a href="#sun" role="tab" data-t="sun" aria-selected="false" id="tab-sun">
-      <span>Воскресенье <span class="tcnt" id="cnt-sun"></span></span>
-      <small>27.12 · завтра</small>
+      <span><span id="tab-sun-l">Sunday</span> <span class="tcnt" id="cnt-sun"></span></span>
+      <small id="tab-sun-s">27.12 · tomorrow</small>
     </a>
     <a href="#map" role="tab" data-t="map" aria-selected="false" id="tab-map">
-      <span>Карта</span>
-      <small id="map-sub">16 точек</small>
+      <span id="tab-map-l">Map</span>
+      <small id="map-sub">16 spots</small>
     </a>
   </nav>
 
   <main>
-    <section class="day on" id="sat" aria-label="Суббота, 26 декабря"></section>
-    <section class="day" id="sun" aria-label="Воскресенье, 27 декабря"></section>
-    <section class="day map-day" id="map-sec" aria-label="Карта мест">
+    <section class="day on" id="sat" aria-label="Saturday, Dec 26"></section>
+    <section class="day" id="sun" aria-label="Sunday, Dec 27"></section>
+    <section class="day map-day" id="map-sec" aria-label="Map">
       <div class="map-filters">
-        <button type="button" class="mf on" data-mf="dinner">Ужин сегодня</button>
-        <button type="button" class="mf" data-mf="breakfast">Завтра</button>
+        <button type="button" class="mf on" data-mf="dinner" id="mf-dinner">Dinner tonight</button>
+        <button type="button" class="mf" data-mf="breakfast" id="mf-breakfast">Tomorrow</button>
       </div>
       <div class="map-box">
         <div id="map" class="map-canvas"></div>
@@ -55,10 +62,10 @@
   <div class="dock-wrap is-hidden" id="dock-wrap">
     <div class="dock">
       <div class="dock-info">
-        <span class="dock-t" id="dock-t">Пока ничего не выбрано</span>
-        <span class="dock-s" id="dock-s">Листай карточки вбок и отмечай</span>
+        <span class="dock-t" id="dock-t">Nothing picked yet</span>
+        <span class="dock-s" id="dock-s">Swipe cards sideways and tap to pick</span>
       </div>
-      <button type="button" class="b pri dock-btn" id="dock-btn" disabled>Отправить</button>
+      <button type="button" class="b pri dock-btn" id="dock-btn" disabled>Send</button>
     </div>
   </div>
 
@@ -68,54 +75,54 @@
       <div class="sheet-handle" aria-hidden="true"></div>
 
       <div id="sheet-client">
-        <h2 class="sheet-h" id="sheet-title">Выбор отправлен</h2>
-        <p class="sheet-p" id="sheet-lead">Список уже у меня. Если хочешь, допиши ниже, во сколько удобно.</p>
+        <h2 class="sheet-h" id="sheet-title">Picks sent</h2>
+        <p class="sheet-p" id="sheet-lead">Got your list. Add a note below if you already know what time works.</p>
         <div class="sheet-list" id="sheet-list"></div>
         <form class="note-form" id="note-form">
-          <label class="note-l" for="note-in">Во сколько удобно или комментарий</label>
+          <label class="note-l" for="note-in" id="note-label">Preferred time or a quick note</label>
           <div class="note-row">
-            <input type="text" id="note-in" class="note-in" placeholder="Например: давай часов в 8" maxlength="240" autocomplete="off" />
-            <button type="submit" class="b note-btn" id="note-btn">Дописать</button>
+            <input type="text" id="note-in" class="note-in" placeholder="e.g. around 8 pm works" maxlength="240" autocomplete="off" />
+            <button type="submit" class="b note-btn" id="note-btn">Send note</button>
           </div>
           <p class="note-ok" id="note-ok" hidden></p>
         </form>
         <div class="sheet-acts">
-          <a class="b full" id="tg-link" href="#" target="_blank" rel="noopener">Написать в Telegram</a>
-          <button type="button" class="b full" id="copy-choice" hidden>Скопировать выбор</button>
-          <button type="button" class="sheet-close" id="close-sheet">Вернуться к списку</button>
+          <a class="b full" id="tg-link" href="#" target="_blank" rel="noopener">Message on Telegram</a>
+          <button type="button" class="b full" id="copy-choice" hidden>Copy picks</button>
+          <button type="button" class="sheet-close" id="close-sheet">Back to list</button>
         </div>
       </div>
 
       <div id="sheet-curate" hidden>
-        <h2 class="sheet-h">Ссылка для Вероники готова</h2>
-        <p class="sheet-p">В подборке только отмеченные места — без цен, тегов и режима отбора.</p>
+        <h2 class="sheet-h" id="curate-title">Link for Veronika is ready</h2>
+        <p class="sheet-p" id="curate-lead">Only your selected spots — no prices, internal tags, or curate controls.</p>
         <div class="url-box" id="curate-url"></div>
         <div class="sheet-list" id="curate-list"></div>
         <div class="sheet-acts">
-          <button type="button" class="b pri full" id="curate-copy">Скопировать ссылку</button>
-          <a class="b full" id="curate-preview" href="#" target="_blank" rel="noopener">Открыть глазами Вероники</a>
-          <button type="button" class="sheet-close" id="close-curate">Продолжить отбор</button>
+          <button type="button" class="b pri full" id="curate-copy">Copy link</button>
+          <a class="b full" id="curate-preview" href="#" target="_blank" rel="noopener">Open as Veronika</a>
+          <button type="button" class="sheet-close" id="close-curate">Keep editing</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Lightbox -->
-  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
     <div class="lb-top">
       <span class="lb-cnt" id="lb-cnt">1 / 1</span>
-      <button type="button" class="lb-x" id="lb-x" aria-label="Закрыть">×</button>
+      <button type="button" class="lb-x" id="lb-x" aria-label="Close">×</button>
     </div>
     <div class="lb-mid"><img id="lb-img" alt="" /></div>
     <div class="lb-bot">
-      <button type="button" class="lb-nav" id="lb-prev">Назад</button>
+      <button type="button" class="lb-nav" id="lb-prev">Prev</button>
       <span class="lb-cap" id="lb-cap"></span>
-      <button type="button" class="lb-nav" id="lb-next">Дальше</button>
+      <button type="button" class="lb-nav" id="lb-next">Next</button>
     </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./config.js?v=16"></script>
-  <script src="./app.js?v=16"></script>
+  <script src="./config.js?v=17"></script>
+  <script src="./app.js?v=17"></script>
 </body>
 </html>

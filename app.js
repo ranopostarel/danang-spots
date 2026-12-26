@@ -2,13 +2,192 @@
   const CFG = window.SITE_CONFIG || {};
   const API_URL = CFG.apiUrl || "";
   const TG_USERNAME = CFG.tgUsername || "ranopostarel";
-  const STORAGE_KEY = "danang_spots_v7_pick";
-  const CURATE_KEY = "danang_spots_v7_curate";
+  const STORAGE_KEY = "danang_spots_v8_pick";
+  const CURATE_KEY = "danang_spots_v8_curate";
+  const LANG_KEY = "danang_spots_v8_lang";
 
   const params = new URLSearchParams(window.location.search);
   const IS_CURATE = params.get("curate") === "1" || params.get("edit") === "1";
 
-  // Curated rail groupings matching weekend-bkk-1912 A / Б horizontal rails
+  const I18N = {
+    en: {
+      docTitle: "Da Nang · Dec 26–27",
+      curateDocTitle: "Curate spots · Da Nang",
+      heroTitle: "Da Nang · Dec 26–27",
+      heroSub: "Places I like. Pick where to go for dinner tonight and tomorrow.",
+      curateTitle: "Curate · Da Nang",
+      curateSub: "10 dinner spots and 6 for tomorrow. Swipe sideways, toggle off extras, and grab a clean link.",
+      tabSat: "Saturday",
+      tabSatSub: "26.12 · dinner",
+      tabSun: "Sunday",
+      tabSunSub: "27.12 · tomorrow",
+      tabMap: "Map",
+      mapSpots: (n) => `${n} ${n === 1 ? "spot" : "spots"}`,
+      mfDinner: "Dinner tonight",
+      mfBreakfast: "Tomorrow",
+      daySat: "Sat 26.12",
+      daySun: "Sun 27.12",
+      fallbackDinner: "Dinner",
+      fallbackTomorrow: "Tomorrow",
+      pick: "Want to go",
+      picked: "✓ Picked",
+      curateAdd: "+ Include",
+      curateAdded: "✓ Included",
+      mapBtn: "Map",
+      tryPrefix: "Try: ",
+      prevPhoto: "Previous photo",
+      openPhoto: "Open photo",
+      nextPhoto: "Next photo",
+      close: "Close",
+      railALetter: "A",
+      railATitle: "Views, wood fire & wine bistros",
+      railASub: "45th-floor omakase → wood fire → natural wine → rooftop & river",
+      railBLetter: "B",
+      railBTitle: "Quiet villas, tasting menus & intimate spots",
+      railBSub: "French villa → tasting menus → sommelier → tempura & wine",
+      railSingleTitle: "Tonight's dinner",
+      railSingleSub: "swipe cards right and pick what you feel like",
+      railSunTitle: "Late brunch, coffee & the ocean",
+      railSunSub: "all-day brunch → micro-roastery → vinyl → northern beach",
+      railHint: (n) => `${n} ${n === 1 ? "spot" : "spots"}, swipe right · tap text to read more`,
+      dockEmptyT: "Nothing picked yet",
+      dockEmptyS: "Swipe cards sideways and tap to pick",
+      dockSend: "Send",
+      dockSending: "Sending...",
+      dockCurateBtn: "Get link",
+      dockCurateNone: "Nothing selected",
+      dockCurateCount: (n) => `In list: ${n}`,
+      dockCurateSub: (d, ad, b, ab) => `Dinner: ${d}/${ad} · Tomorrow: ${b}/${ab}`,
+      dockOneDinner: "Saturday · dinner",
+      dockOneSun: "Sunday · tomorrow",
+      dockDinnerCount: (n) => `Dinner: ${n}`,
+      dockSunCount: (n) => `Tomorrow: ${n}`,
+      summarySat: "Saturday 26.12 · dinner",
+      summarySun: "Sunday 27.12 · tomorrow",
+      sheetSentTitle: "Picks sent",
+      sheetSentLead: "Got your list. Add a note below if you already know what time works.",
+      sheetFallbackTitle: "Picks ready",
+      sheetFallbackLead: "Tap below to open Telegram with your message ready to send.",
+      noteLabel: "Preferred time or a quick note",
+      notePlaceholder: "e.g. around 8 pm works",
+      noteBtn: "Send note",
+      noteOkSent: "Got it, thanks.",
+      noteOkFallback: "Added to the Telegram button below.",
+      tgWrite: "Message on Telegram",
+      tgSend: "Send picks via Telegram",
+      copyChoice: "Copy picks",
+      copied: "Copied",
+      closeSheet: "Back to list",
+      curateSheetTitle: "Link for Veronika is ready",
+      curateSheetLead: "Only your selected spots — no prices, internal tags, or curate controls.",
+      curateCopy: "Copy link",
+      curateCopied: "Link copied",
+      curatePreview: "Open as Veronika",
+      closeCurate: "Keep editing",
+      lbPrev: "Prev",
+      lbNext: "Next",
+      shareIntro: "Hey! Here's what I picked in Da Nang:",
+      shareDinner: "Dinner tonight:",
+      shareSun: "Tomorrow:",
+      loadError: "Couldn't load the list. Please refresh.",
+    },
+    ru: {
+      docTitle: "Дананг · 26–27 декабря",
+      curateDocTitle: "Отбор мест · Дананг",
+      heroTitle: "Дананг · 26–27 дек",
+      heroSub: "Места, которые мне нравятся. Выбирай, куда сегодня на ужин и куда завтра.",
+      curateTitle: "Отбор · Дананг",
+      curateSub: "10 ужинов и 6 мест на завтра. Листай вбок, выключи лишнее и получи чистую ссылку.",
+      tabSat: "Суббота",
+      tabSatSub: "26.12 · ужин",
+      tabSun: "Воскресенье",
+      tabSunSub: "27.12 · завтра",
+      tabMap: "Карта",
+      mapSpots: (n) => `${n} ${n === 1 ? "точка" : n < 5 ? "точки" : "точек"}`,
+      mfDinner: "Ужин сегодня",
+      mfBreakfast: "Завтра",
+      daySat: "Сб 26.12",
+      daySun: "Вс 27.12",
+      fallbackDinner: "Ужин",
+      fallbackTomorrow: "Завтра",
+      pick: "Хочу сюда",
+      picked: "✓ Выбрано",
+      curateAdd: "+ Добавить",
+      curateAdded: "✓ В подборке",
+      mapBtn: "Карта",
+      tryPrefix: "Попробовать: ",
+      prevPhoto: "Предыдущее фото",
+      openPhoto: "Открыть фото",
+      nextPhoto: "Следующее фото",
+      close: "Закрыть",
+      railALetter: "А",
+      railATitle: "Вид, живой огонь и винные бистро",
+      railASub: "омакасе на 45 этаже → дровяной огонь → вино → руфтоп и река",
+      railBLetter: "Б",
+      railBTitle: "Тихие виллы, сеты и камерный ужин",
+      railBSub: "французская вилла → авторские сеты → сомелье → темпура и вино",
+      railSingleTitle: "Ужин сегодня",
+      railSingleSub: "листай карточки вправо и отмечай, куда хочется",
+      railSunTitle: "Поздний завтрак, кофе и океан",
+      railSunSub: "бранчи весь день → микро-обжарня → винил → северный пляж",
+      railHint: (n) => {
+        const w = n === 1 ? "место" : n < 5 ? "места" : "мест";
+        return `${n} ${w}, листай вбок · тап по тексту раскроет описание`;
+      },
+      dockEmptyT: "Пока ничего не выбрано",
+      dockEmptyS: "Листай карточки вбок и отмечай",
+      dockSend: "Отправить",
+      dockSending: "Отправляю...",
+      dockCurateBtn: "Получить ссылку",
+      dockCurateNone: "Ничего не отмечено",
+      dockCurateCount: (n) => `В подборке: ${n}`,
+      dockCurateSub: (d, ad, b, ab) => `Ужин: ${d}/${ad} · Завтра: ${b}/${ab}`,
+      dockOneDinner: "Суббота · ужин",
+      dockOneSun: "Воскресенье · завтра",
+      dockDinnerCount: (n) => `Ужин: ${n}`,
+      dockSunCount: (n) => `Завтра: ${n}`,
+      summarySat: "Суббота 26.12 · ужин",
+      summarySun: "Воскресенье 27.12 · завтра",
+      sheetSentTitle: "Выбор отправлен",
+      sheetSentLead: "Список уже у меня. Если хочешь, допиши ниже, во сколько удобно.",
+      sheetFallbackTitle: "Выбор готов",
+      sheetFallbackLead: "Нажми кнопку ниже — откроется Telegram с уже готовым сообщением.",
+      noteLabel: "Во сколько удобно или комментарий",
+      notePlaceholder: "Например: давай часов в 8",
+      noteBtn: "Дописать",
+      noteOkSent: "Получил, спасибо.",
+      noteOkFallback: "Добавлено в кнопку Telegram ниже.",
+      tgWrite: "Написать в Telegram",
+      tgSend: "Отправить выбор в Telegram",
+      copyChoice: "Скопировать выбор",
+      copied: "Скопировано",
+      closeSheet: "Вернуться к списку",
+      curateSheetTitle: "Ссылка для Вероники готова",
+      curateSheetLead: "В подборке только отмеченные места — без цен, тегов и режима отбора.",
+      curateCopy: "Скопировать ссылку",
+      curateCopied: "Ссылка скопирована",
+      curatePreview: "Открыть глазами Вероники",
+      closeCurate: "Продолжить отбор",
+      lbPrev: "Назад",
+      lbNext: "Дальше",
+      shareIntro: "Привет! Вот что выбрала в Дананге:",
+      shareDinner: "Ужин сегодня:",
+      shareSun: "Завтра:",
+      loadError: "Не удалось загрузить список. Обнови страницу.",
+    },
+  };
+
+  function resolveInitialLang() {
+    const q = (params.get("lang") || "").toLowerCase();
+    if (q === "en" || q === "ru") return q;
+    try {
+      const saved = (localStorage.getItem(LANG_KEY) || "").toLowerCase();
+      if (saved === "en" || saved === "ru") return saved;
+    } catch (_) {}
+    return "en";
+  }
+
+  // Curated rail groupings matching weekend-bkk-1912 A / B horizontal rails
   const DINNER_GROUP_A = new Set([
     "m45-omakase",
     "westwood-kitchen",
@@ -19,6 +198,7 @@
   ]);
 
   const state = {
+    lang: resolveInitialLang(),
     tab: "sat",
     mapFilter: "dinner",
     all: { dinner: [], breakfast: [] },
@@ -27,14 +207,23 @@
     photoIdx: {},
     map: null,
     markers: [],
+    inspPlace: null,
+    inspSlot: null,
+    lastSendOk: true,
     lb: { place: null, idx: 0 },
   };
 
   const els = {
     heroTitle: document.getElementById("hero-title"),
     heroSub: document.getElementById("hero-sub"),
+    langBtns: Array.from(document.querySelectorAll(".lang-btn")),
     tabsBar: document.querySelector(".tabs"),
     tabs: Array.from(document.querySelectorAll(".tabs a")),
+    tabSatL: document.getElementById("tab-sat-l"),
+    tabSatS: document.getElementById("tab-sat-s"),
+    tabSunL: document.getElementById("tab-sun-l"),
+    tabSunS: document.getElementById("tab-sun-s"),
+    tabMapL: document.getElementById("tab-map-l"),
     cntSat: document.getElementById("cnt-sat"),
     cntSun: document.getElementById("cnt-sun"),
     mapSub: document.getElementById("map-sub"),
@@ -42,6 +231,8 @@
     sun: document.getElementById("sun"),
     mapSec: document.getElementById("map-sec"),
     mapFilters: Array.from(document.querySelectorAll(".mf")),
+    mfDinner: document.getElementById("mf-dinner"),
+    mfBreakfast: document.getElementById("mf-breakfast"),
     mapInsp: document.getElementById("map-insp"),
     dockWrap: document.getElementById("dock-wrap"),
     dockT: document.getElementById("dock-t"),
@@ -54,12 +245,15 @@
     sheetLead: document.getElementById("sheet-lead"),
     sheetList: document.getElementById("sheet-list"),
     noteForm: document.getElementById("note-form"),
+    noteLabel: document.getElementById("note-label"),
     noteIn: document.getElementById("note-in"),
     noteBtn: document.getElementById("note-btn"),
     noteOk: document.getElementById("note-ok"),
     tgLink: document.getElementById("tg-link"),
     copyChoice: document.getElementById("copy-choice"),
     closeSheet: document.getElementById("close-sheet"),
+    curateTitle: document.getElementById("curate-title"),
+    curateLead: document.getElementById("curate-lead"),
     curateUrl: document.getElementById("curate-url"),
     curateList: document.getElementById("curate-list"),
     curateCopy: document.getElementById("curate-copy"),
@@ -74,6 +268,27 @@
     lbNext: document.getElementById("lb-next"),
   };
 
+  function t() {
+    return I18N[state.lang] || I18N.en;
+  }
+
+  function loc(place) {
+    if (state.lang === "en" && place.en) {
+      return {
+        area: place.en.area || place.area,
+        cuisine: place.en.cuisine || place.cuisine,
+        why: place.en.why || place.why,
+        order: place.en.order || place.order,
+      };
+    }
+    return {
+      area: place.area,
+      cuisine: place.cuisine,
+      why: place.why,
+      order: place.order,
+    };
+  }
+
   function esc(s) {
     return String(s || "")
       .replace(/&/g, "&amp;")
@@ -87,7 +302,76 @@
   }
 
   function cleanTime(h) {
-    return String(h || "").replace(/^(Сегодня|Завтра)\s*/i, "").trim();
+    return String(h || "").replace(/^(Сегодня|Завтра|Today|Tomorrow)\s*/i, "").trim();
+  }
+
+  function applyStaticCopy() {
+    const tr = t();
+    document.documentElement.lang = state.lang;
+    document.title = IS_CURATE ? tr.curateDocTitle : tr.docTitle;
+    els.heroTitle.textContent = IS_CURATE ? tr.curateTitle : tr.heroTitle;
+    els.heroSub.textContent = IS_CURATE ? tr.curateSub : tr.heroSub;
+
+    els.langBtns.forEach((b) => {
+      const on = b.dataset.lang === state.lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    els.tabSatL.textContent = tr.tabSat;
+    els.tabSatS.textContent = tr.tabSatSub;
+    els.tabSunL.textContent = tr.tabSun;
+    els.tabSunS.textContent = tr.tabSunSub;
+    els.tabMapL.textContent = tr.tabMap;
+    els.mfDinner.textContent = tr.mfDinner;
+    els.mfBreakfast.textContent = tr.mfBreakfast;
+
+    els.dockBtn.textContent = IS_CURATE ? tr.dockCurateBtn : tr.dockSend;
+    els.noteLabel.textContent = tr.noteLabel;
+    els.noteIn.placeholder = tr.notePlaceholder;
+    els.noteBtn.textContent = tr.noteBtn;
+    els.copyChoice.textContent = tr.copyChoice;
+    els.closeSheet.textContent = tr.closeSheet;
+
+    els.curateTitle.textContent = tr.curateSheetTitle;
+    els.curateLead.textContent = tr.curateSheetLead;
+    els.curateCopy.textContent = tr.curateCopy;
+    els.curatePreview.textContent = tr.curatePreview;
+    els.closeCurate.textContent = tr.closeCurate;
+
+    els.lbPrev.textContent = tr.lbPrev;
+    els.lbNext.textContent = tr.lbNext;
+    els.lbX.setAttribute("aria-label", tr.close);
+  }
+
+  function setLang(nextLang) {
+    if (nextLang !== "en" && nextLang !== "ru") return;
+    if (state.lang === nextLang) return;
+    state.lang = nextLang;
+    try {
+      localStorage.setItem(LANG_KEY, nextLang);
+    } catch (_) {}
+
+    applyStaticCopy();
+    renderDays();
+    updateDock();
+
+    if (!els.mapInsp.hidden && state.inspPlace && state.inspSlot) {
+      openInspector(state.inspPlace, state.inspSlot);
+    }
+    if (!els.sheetBg.hidden) {
+      const { dinner, breakfast } = getChosen();
+      if (!els.sheetClient.hidden) {
+        const tr = t();
+        renderSummary(els.sheetList, dinner, breakfast);
+        els.sheetTitle.textContent = state.lastSendOk ? tr.sheetSentTitle : tr.sheetFallbackTitle;
+        els.sheetLead.textContent = state.lastSendOk ? tr.sheetSentLead : tr.sheetFallbackLead;
+        els.tgLink.textContent = state.lastSendOk ? tr.tgWrite : tr.tgSend;
+        els.tgLink.href = buildTgUrl(els.noteIn.value.trim());
+      } else if (!els.sheetCurate.hidden) {
+        renderSummary(els.curateList, dinner, breakfast);
+      }
+    }
   }
 
   function persist() {
@@ -135,14 +419,16 @@
   }
 
   function renderCard(place, slot) {
+    const tr = t();
+    const lp = loc(place);
     const picked = state.selected[slot].has(place.id);
     const photos = place.photos || [];
     const pIdx = state.photoIdx[place.id] || 0;
     const photo = photos[pIdx] || photos[0] || "";
-    const dayLbl = slot === "dinner" ? "Сб 26.12" : "Вс 27.12";
+    const dayLbl = slot === "dinner" ? tr.daySat : tr.daySun;
     const timeStr = cleanTime(place.hours);
-    const when = cap1(place.cuisine || (slot === "dinner" ? "Ужин" : "Завтра"));
-    const pickTxt = IS_CURATE ? (picked ? "✓ В подборке" : "+ Добавить") : picked ? "✓ Выбрано" : "Хочу сюда";
+    const when = cap1(lp.cuisine || (slot === "dinner" ? tr.fallbackDinner : tr.fallbackTomorrow));
+    const pickTxt = IS_CURATE ? (picked ? tr.curateAdded : tr.curateAdd) : picked ? tr.picked : tr.pick;
     const pickCls = picked ? "b pri" : "b soft";
 
     const barsHtml = photos.length > 1
@@ -150,16 +436,16 @@
       : "";
 
     const tapsHtml = photos.length > 1
-      ? `<button type="button" class="ptap prev" data-step="-1" data-pid="${esc(place.id)}" data-slot="${slot}" aria-label="Предыдущее фото"></button>
-         <button type="button" class="ptap mid" data-lb="${esc(place.id)}" aria-label="Открыть фото"></button>
-         <button type="button" class="ptap next" data-step="1" data-pid="${esc(place.id)}" data-slot="${slot}" aria-label="Следующее фото"></button>`
-      : `<button type="button" class="ptap mid" style="left:0;width:100%" data-lb="${esc(place.id)}" aria-label="Открыть фото"></button>`;
+      ? `<button type="button" class="ptap prev" data-step="-1" data-pid="${esc(place.id)}" data-slot="${slot}" aria-label="${esc(tr.prevPhoto)}"></button>
+         <button type="button" class="ptap mid" data-lb="${esc(place.id)}" aria-label="${esc(tr.openPhoto)}"></button>
+         <button type="button" class="ptap next" data-step="1" data-pid="${esc(place.id)}" data-slot="${slot}" aria-label="${esc(tr.nextPhoto)}"></button>`
+      : `<button type="button" class="ptap mid" style="left:0;width:100%" data-lb="${esc(place.id)}" aria-label="${esc(tr.openPhoto)}"></button>`;
 
     const curateTags = IS_CURATE && place.curate && Array.isArray(place.curate.badges) && place.curate.badges.length
       ? `<div class="ctags">${place.curate.badges.map((b) => `<span class="ctag">${esc(b.label)}</span>`).join("")}</div>`
       : "";
 
-    const metaDesc = place.order ? `${place.why} Попробовать: ${place.order}` : place.why;
+    const metaDesc = lp.order ? `${lp.why} ${tr.tryPrefix}${lp.order}` : lp.why;
 
     return `
       <div class="card${IS_CURATE && !picked ? " is-excluded" : ""}" data-id="${esc(place.id)}" data-slot="${slot}">
@@ -173,11 +459,11 @@
           <p class="when">${esc(when)}</p>
           <h3>${esc(place.name)}</h3>
           ${curateTags}
-          <p class="meta"><b>${esc(place.area)}</b> · ${esc(metaDesc)}</p>
-          <p class="hrs"><span class="d">${dayLbl}</span> <b>${esc(timeStr)}</b></p>
+          <p class="meta"><b>${esc(lp.area)}</b> · ${esc(metaDesc)}</p>
+          <p class="hrs"><span class="d">${esc(dayLbl)}</span> <b>${esc(timeStr)}</b></p>
           <div class="acts">
-            <button type="button" class="${pickCls}" data-pick="${esc(place.id)}" data-slot="${slot}" aria-pressed="${picked}">${pickTxt}</button>
-            ${place.maps_url ? `<a class="b" href="${esc(place.maps_url)}" target="_blank" rel="noopener">Карта</a>` : ""}
+            <button type="button" class="${pickCls}" data-pick="${esc(place.id)}" data-slot="${slot}" aria-pressed="${picked}">${esc(pickTxt)}</button>
+            ${place.maps_url ? `<a class="b" href="${esc(place.maps_url)}" target="_blank" rel="noopener">${esc(tr.mapBtn)}</a>` : ""}
           </div>
         </div>
       </div>
@@ -186,7 +472,7 @@
 
   function renderRailBlock(letter, title, subtitle, items, slot) {
     if (!items.length) return "";
-    const word = items.length === 1 ? "место" : items.length < 5 ? "места" : "мест";
+    const tr = t();
     return `
       <article class="var">
         <div class="vh">
@@ -202,20 +488,21 @@
           </div>
         </div>
         <div class="vf">
-          <span class="cnt">${items.length} ${word}, листай вбок · тап по тексту раскроет описание</span>
+          <span class="cnt">${esc(tr.railHint(items.length))}</span>
         </div>
       </article>
     `;
   }
 
   function renderDays() {
+    const tr = t();
     const dinners = state.visible.dinner;
     const breakfasts = state.visible.breakfast;
 
-    // Preserve rail scroll positions across re-renders
+    // Preserve rail scroll positions across re-renders (use slot index so A/А stays aligned)
     const scrollPos = {};
-    document.querySelectorAll(".rail[data-rail]").forEach((r) => {
-      scrollPos[r.dataset.rail] = r.scrollLeft;
+    document.querySelectorAll(".rail[data-rail]").forEach((r, idx) => {
+      scrollPos[idx] = r.scrollLeft;
     });
 
     if (dinners.length > 5) {
@@ -223,52 +510,25 @@
       const grpB = dinners.filter((p) => !DINNER_GROUP_A.has(p.id));
       const blocks = [];
       if (grpA.length) {
-        blocks.push(
-          renderRailBlock(
-            "А",
-            "Вид, живой огонь и винные бистро",
-            "омакасе на 45 этаже → дровяной огонь → вино → руфтоп и река",
-            grpA,
-            "dinner"
-          )
-        );
+        blocks.push(renderRailBlock(tr.railALetter, tr.railATitle, tr.railASub, grpA, "dinner"));
       }
       if (grpB.length) {
         blocks.push(
-          renderRailBlock(
-            grpA.length ? "Б" : "А",
-            "Тихие виллы, сеты и камерный ужин",
-            "французская вилла → авторские сеты → сомелье → темпура и вино",
-            grpB,
-            "dinner"
-          )
+          renderRailBlock(grpA.length ? tr.railBLetter : tr.railALetter, tr.railBTitle, tr.railBSub, grpB, "dinner")
         );
       }
       els.sat.innerHTML = blocks.join("");
     } else {
-      els.sat.innerHTML = renderRailBlock(
-        "А",
-        "Ужин сегодня",
-        "листай карточки вправо и отмечай, куда хочется",
-        dinners,
-        "dinner"
-      );
+      els.sat.innerHTML = renderRailBlock(tr.railALetter, tr.railSingleTitle, tr.railSingleSub, dinners, "dinner");
     }
 
-    els.sun.innerHTML = renderRailBlock(
-      "А",
-      "Поздний завтрак, кофе и океан",
-      "бранчи весь день → микро-обжарня → винил → северный пляж",
-      breakfasts,
-      "breakfast"
-    );
+    els.sun.innerHTML = renderRailBlock(tr.railALetter, tr.railSunTitle, tr.railSunSub, breakfasts, "breakfast");
 
-    // Restore horizontal scroll positions
-    document.querySelectorAll(".rail[data-rail]").forEach((r) => {
-      if (scrollPos[r.dataset.rail]) r.scrollLeft = scrollPos[r.dataset.rail];
+    document.querySelectorAll(".rail[data-rail]").forEach((r, idx) => {
+      if (scrollPos[idx]) r.scrollLeft = scrollPos[idx];
     });
 
-    els.mapSub.textContent = `${dinners.length + breakfasts.length} точек`;
+    els.mapSub.textContent = tr.mapSpots(dinners.length + breakfasts.length);
   }
 
   function getChosen() {
@@ -279,6 +539,7 @@
   }
 
   function updateDock() {
+    const tr = t();
     const { dinner, breakfast } = getChosen();
     const dN = dinner.length;
     const bN = breakfast.length;
@@ -293,27 +554,27 @@
     els.dockWrap.classList.toggle("is-hidden", !IS_CURATE && total === 0);
 
     if (IS_CURATE) {
-      els.dockT.textContent = total ? `В подборке: ${total}` : "Ничего не отмечено";
-      els.dockS.textContent = `Ужин: ${dN}/${state.visible.dinner.length} · Завтра: ${bN}/${state.visible.breakfast.length}`;
+      els.dockT.textContent = total ? tr.dockCurateCount(total) : tr.dockCurateNone;
+      els.dockS.textContent = tr.dockCurateSub(dN, state.visible.dinner.length, bN, state.visible.breakfast.length);
       return;
     }
 
     if (total === 0) {
-      els.dockT.textContent = "Пока ничего не выбрано";
-      els.dockS.textContent = "Листай карточки вбок и отмечай";
+      els.dockT.textContent = tr.dockEmptyT;
+      els.dockS.textContent = tr.dockEmptyS;
       return;
     }
 
     if (total === 1) {
       const p = dinner[0] || breakfast[0];
       els.dockT.textContent = p.name;
-      els.dockS.textContent = dN ? "Суббота · ужин" : "Воскресенье · завтра";
+      els.dockS.textContent = dN ? tr.dockOneDinner : tr.dockOneSun;
       return;
     }
 
     const parts = [];
-    if (dN) parts.push(`Ужин: ${dN}`);
-    if (bN) parts.push(`Завтра: ${bN}`);
+    if (dN) parts.push(tr.dockDinnerCount(dN));
+    if (bN) parts.push(tr.dockSunCount(bN));
     els.dockT.textContent = parts.join(" · ");
     els.dockS.textContent = [...dinner, ...breakfast].map((p) => p.name).join(", ");
   }
@@ -341,15 +602,17 @@
     }
 
     if (scroll) {
-      // Always compute static anchor from non-sticky sentinel (never sticky .tabsBar.offsetTop!)
+      // Static anchor from non-sticky sentinel; fall back to 0 on short tabs so header is never half-clipped
       const anchorTop = els.sentinel ? els.sentinel.offsetTop : (document.querySelector(".top")?.offsetHeight || 0);
-      if (id === "map" || window.scrollY > anchorTop) {
-        window.scrollTo(0, anchorTop);
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const targetY = maxScroll >= anchorTop ? anchorTop : 0;
+      if (id === "map" || window.scrollY > targetY) {
+        window.scrollTo(0, targetY);
       }
     }
   }
 
-  /* Map — reliable monochrome-styled Google Maps tiles */
+  /* Map — reliable dark monochrome-styled Google Maps tiles */
   function ensureMap() {
     if (state.map || typeof L === "undefined") return;
     state.map = L.map("map", { zoomControl: false, attributionControl: true }).setView([16.058, 108.238], 13);
@@ -360,6 +623,8 @@
     }).addTo(state.map);
     state.map.on("click", () => {
       els.mapInsp.hidden = true;
+      state.inspPlace = null;
+      state.inspSlot = null;
     });
   }
 
@@ -393,22 +658,26 @@
   }
 
   function openInspector(place, slot) {
+    const tr = t();
+    const lp = loc(place);
+    state.inspPlace = place;
+    state.inspSlot = slot;
     const picked = state.selected[slot].has(place.id);
-    const pickTxt = IS_CURATE ? (picked ? "✓ В подборке" : "+ Добавить") : picked ? "✓ Выбрано" : "Хочу сюда";
+    const pickTxt = IS_CURATE ? (picked ? tr.curateAdded : tr.curateAdd) : picked ? tr.picked : tr.pick;
     const photo = (place.photos || [])[0] || "";
     els.mapInsp.innerHTML = `
       <div class="mi-top">
         <div>
-          <p class="when">${esc(cap1(place.cuisine))}</p>
-          <h3 style="margin:2px 0 0;font-size:18px">${esc(place.name)}</h3>
-          <p class="hrs" style="margin:2px 0 0"><span class="d">${esc(place.area)} · ${esc(cleanTime(place.hours))}</span></p>
+          <p class="when">${esc(cap1(lp.cuisine))}</p>
+          <h3 style="margin:2px 0 0;font-size:18px;color:var(--ink)">${esc(place.name)}</h3>
+          <p class="hrs" style="margin:2px 0 0"><span class="d">${esc(lp.area)} · ${esc(cleanTime(place.hours))}</span></p>
         </div>
-        <button type="button" class="mi-x" id="mi-x" aria-label="Закрыть">×</button>
+        <button type="button" class="mi-x" id="mi-x" aria-label="${esc(tr.close)}">×</button>
       </div>
       ${photo ? `<img class="mi-img" src="${esc(photo)}" alt="${esc(place.name)}">` : ""}
       <div class="acts" style="padding-top:4px">
-        <button type="button" class="${picked ? "b pri" : "b soft"}" data-pick="${esc(place.id)}" data-slot="${slot}">${pickTxt}</button>
-        ${place.maps_url ? `<a class="b" href="${esc(place.maps_url)}" target="_blank" rel="noopener">Карта</a>` : ""}
+        <button type="button" class="${picked ? "b pri" : "b soft"}" data-pick="${esc(place.id)}" data-slot="${slot}">${esc(pickTxt)}</button>
+        ${place.maps_url ? `<a class="b" href="${esc(place.maps_url)}" target="_blank" rel="noopener">${esc(tr.mapBtn)}</a>` : ""}
       </div>
     `;
     els.mapInsp.hidden = false;
@@ -430,29 +699,31 @@
   }
 
   function renderSummary(target, dinner, breakfast) {
+    const tr = t();
     const g = [];
     if (dinner.length) {
-      g.push(`<div><p class="sg-l">Суббота 26.12 · ужин</p><ul class="sg-ul">${dinner
-        .map((p) => `<li>${esc(p.name)} <span>· ${esc(p.area)}</span></li>`)
+      g.push(`<div><p class="sg-l">${esc(tr.summarySat)}</p><ul class="sg-ul">${dinner
+        .map((p) => `<li>${esc(p.name)} <span>· ${esc(loc(p).area)}</span></li>`)
         .join("")}</ul></div>`);
     }
     if (breakfast.length) {
-      g.push(`<div><p class="sg-l">Воскресенье 27.12 · завтра</p><ul class="sg-ul">${breakfast
-        .map((p) => `<li>${esc(p.name)} <span>· ${esc(p.area)}</span></li>`)
+      g.push(`<div><p class="sg-l">${esc(tr.summarySun)}</p><ul class="sg-ul">${breakfast
+        .map((p) => `<li>${esc(p.name)} <span>· ${esc(loc(p).area)}</span></li>`)
         .join("")}</ul></div>`);
     }
     target.innerHTML = g.join("");
   }
 
   function buildShareText(note) {
+    const tr = t();
     const { dinner, breakfast } = getChosen();
-    const lines = ["Привет! Вот что выбрала в Дананге:"];
+    const lines = [tr.shareIntro];
     if (dinner.length) {
-      lines.push("", "Ужин сегодня:");
+      lines.push("", tr.shareDinner);
       dinner.forEach((p) => lines.push(`— ${p.name}`));
     }
     if (breakfast.length) {
-      lines.push("", "Завтра:");
+      lines.push("", tr.shareSun);
       breakfast.forEach((p) => lines.push(`— ${p.name}`));
     }
     if (note) lines.push("", note);
@@ -466,7 +737,7 @@
   async function postJson(path, payload) {
     if (!API_URL) return false;
     const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 6000);
+    const timer = setTimeout(() => ctrl.abort(), 6000);
     try {
       const r = await fetch(`${API_URL.replace(/\/$/, "")}${path}`, {
         method: "POST",
@@ -474,17 +745,18 @@
         body: JSON.stringify(payload),
         signal: ctrl.signal,
       });
-      clearTimeout(t);
+      clearTimeout(timer);
       if (!r.ok) return false;
       const j = await r.json().catch(() => ({}));
       return Boolean(j.ok);
     } catch (_) {
-      clearTimeout(t);
+      clearTimeout(timer);
       return false;
     }
   }
 
   async function handleDockClick() {
+    const tr = t();
     const { dinner, breakfast } = getChosen();
     if (!dinner.length && !breakfast.length) return;
 
@@ -518,33 +790,35 @@
     }
 
     els.dockBtn.disabled = true;
-    const prev = els.dockBtn.textContent;
-    els.dockBtn.textContent = "Отправляю...";
+    els.dockBtn.textContent = tr.dockSending;
     const ok = await postJson("/api/pick", {
-      dinner: dinner.map((p) => ({ id: p.id, name: p.name, area: p.area, maps_url: p.maps_url })),
-      breakfast: breakfast.map((p) => ({ id: p.id, name: p.name, area: p.area, maps_url: p.maps_url })),
+      dinner: dinner.map((p) => ({ id: p.id, name: p.name, area: loc(p).area, maps_url: p.maps_url })),
+      breakfast: breakfast.map((p) => ({ id: p.id, name: p.name, area: loc(p).area, maps_url: p.maps_url })),
       note: "",
+      lang: state.lang,
       is_update: false,
     });
-    els.dockBtn.textContent = prev;
+    state.lastSendOk = ok;
+    els.dockBtn.textContent = t().dockSend;
     els.dockBtn.disabled = false;
 
+    const curT = t();
     renderSummary(els.sheetList, dinner, breakfast);
     els.noteIn.value = "";
     els.noteOk.hidden = true;
     els.tgLink.href = buildTgUrl("");
 
     if (ok) {
-      els.sheetTitle.textContent = "Выбор отправлен";
-      els.sheetLead.textContent = "Список уже у меня. Если хочешь, допиши ниже, во сколько удобно.";
-      els.tgLink.textContent = "Написать в Telegram";
+      els.sheetTitle.textContent = curT.sheetSentTitle;
+      els.sheetLead.textContent = curT.sheetSentLead;
+      els.tgLink.textContent = curT.tgWrite;
       els.tgLink.classList.remove("pri");
       els.noteForm.hidden = false;
       els.copyChoice.hidden = true;
     } else {
-      els.sheetTitle.textContent = "Выбор готов";
-      els.sheetLead.textContent = "Нажми кнопку ниже — откроется Telegram с уже готовым сообщением.";
-      els.tgLink.textContent = "Отправить выбор в Telegram";
+      els.sheetTitle.textContent = curT.sheetFallbackTitle;
+      els.sheetLead.textContent = curT.sheetFallbackLead;
+      els.tgLink.textContent = curT.tgSend;
       els.tgLink.classList.add("pri");
       els.noteForm.hidden = true;
       els.copyChoice.hidden = false;
@@ -589,6 +863,12 @@
   }
 
   /* Events */
+  els.langBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setLang(btn.dataset.lang);
+    });
+  });
+
   els.tabs.forEach((a) => {
     a.addEventListener("click", (e) => {
       e.preventDefault();
@@ -602,6 +882,8 @@
       state.mapFilter = btn.dataset.mf;
       els.mapFilters.forEach((b) => b.classList.toggle("on", b === btn));
       els.mapInsp.hidden = true;
+      state.inspPlace = null;
+      state.inspSlot = null;
       renderPins();
     });
   });
@@ -641,6 +923,8 @@
 
     if (e.target.closest("#mi-x")) {
       els.mapInsp.hidden = true;
+      state.inspPlace = null;
+      state.inspSlot = null;
     }
   });
 
@@ -654,8 +938,8 @@
   els.curateCopy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(els.curateUrl.textContent.trim());
-      els.curateCopy.textContent = "Ссылка скопирована";
-      setTimeout(() => (els.curateCopy.textContent = "Скопировать ссылку"), 2000);
+      els.curateCopy.textContent = t().curateCopied;
+      setTimeout(() => (els.curateCopy.textContent = t().curateCopy), 2000);
     } catch (_) {}
   });
 
@@ -666,23 +950,24 @@
     els.noteBtn.disabled = true;
     const { dinner, breakfast } = getChosen();
     const ok = await postJson("/api/pick", {
-      dinner: dinner.map((p) => ({ id: p.id, name: p.name, area: p.area, maps_url: p.maps_url })),
-      breakfast: breakfast.map((p) => ({ id: p.id, name: p.name, area: p.area, maps_url: p.maps_url })),
+      dinner: dinner.map((p) => ({ id: p.id, name: p.name, area: loc(p).area, maps_url: p.maps_url })),
+      breakfast: breakfast.map((p) => ({ id: p.id, name: p.name, area: loc(p).area, maps_url: p.maps_url })),
       note,
+      lang: state.lang,
       is_update: true,
     });
     els.noteBtn.disabled = false;
     els.tgLink.href = buildTgUrl(note);
     els.noteOk.hidden = false;
-    els.noteOk.textContent = ok ? "Получил, спасибо." : "Добавлено в кнопку Telegram ниже.";
+    els.noteOk.textContent = ok ? t().noteOkSent : t().noteOkFallback;
     if (ok) els.noteIn.value = "";
   });
 
   els.copyChoice.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(buildShareText(els.noteIn.value.trim()));
-      els.copyChoice.textContent = "Скопировано";
-      setTimeout(() => (els.copyChoice.textContent = "Скопировать выбор"), 2000);
+      els.copyChoice.textContent = t().copied;
+      setTimeout(() => (els.copyChoice.textContent = t().copyChoice), 2000);
     } catch (_) {}
   });
 
@@ -708,15 +993,10 @@
   });
 
   async function init() {
-    if (IS_CURATE) {
-      document.title = "Отбор мест · Дананг";
-      els.heroTitle.textContent = "Отбор мест · Дананг";
-      els.heroSub.textContent = "10 ужинов и 6 мест на завтра. Листай вбок, выключи лишнее и получи чистую ссылку.";
-      els.dockBtn.textContent = "Получить ссылку";
-    }
+    applyStaticCopy();
 
     try {
-      const r = await fetch("./data/places.json?v=16", { cache: "no-store" });
+      const r = await fetch("./data/places.json?v=17", { cache: "no-store" });
       const raw = await r.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];
@@ -753,7 +1033,7 @@
         }
       }
     } catch (_) {
-      els.sat.innerHTML = `<p class="cnt" style="padding:24px 18px">Не удалось загрузить список. Обнови страницу.</p>`;
+      els.sat.innerHTML = `<p class="cnt" style="padding:24px 18px">${esc(t().loadError)}</p>`;
     }
   }
 

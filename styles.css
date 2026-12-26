@@ -1,12 +1,15 @@
-/* 1:1 port of weekend-bkk-1912.zisomo55.workers.dev in clean monochrome + iOS sticky shield */
+/* 1:1 port of weekend-bkk-1912.zisomo55.workers.dev in crisp dark monochrome + iOS sticky shield */
 :root {
-  --bg: #f2f3f5;
-  --card: #fff;
-  --ink: #15171b;
-  --mut: #5d636e;
-  --line: #e2e4e9;
-  --acc: #15171b;
-  --accs: #eaecf0;
+  --bg: #0b0c0f;
+  --card: #15171c;
+  --card2: #1c1f26;
+  --ink: #f4f5f7;
+  --mut: #9aa0a6;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-hi: rgba(255, 255, 255, 0.16);
+  --acc: #f4f5f7;
+  --acc-ink: #0b0c0f;
+  --accs: rgba(255, 255, 255, 0.09);
   --r: 18px;
 }
 
@@ -22,6 +25,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
+  color-scheme: dark;
 }
 
 body {
@@ -29,6 +33,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
   padding-bottom: max(96px, calc(env(safe-area-inset-bottom, 0px) + 84px));
 }
 
@@ -40,28 +45,73 @@ a {
   color: var(--ink);
 }
 
-/* Header — exact weekend-bkk-1912 geometry (compact for 844px first-card fit) */
+/* Header — exact weekend-bkk-1912 compact geometry + EN|RU toggle */
 .top {
   padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 4px;
   max-width: 720px;
   margin: 0 auto;
 }
 
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
 h1 {
-  font-size: 28px;
+  font-size: clamp(22px, 6.2vw, 28px);
   line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0 0 4px;
-  font-weight: 750;
+  letter-spacing: -0.025em;
+  margin: 0;
+  font-weight: 740;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lang-sw {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--mut);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 680;
+  letter-spacing: 0.03em;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn.on {
+  background: var(--acc);
+  color: var(--acc-ink);
 }
 
 .sub {
   margin: 0;
   color: var(--mut);
   font-size: 14px;
+  line-height: 1.35;
 }
 
-/* Sticky tabs — exact weekend-bkk-1912 3-col grid + iOS 26 top-shield */
+/* Sticky tabs — exact weekend-bkk-1912 3-col grid + iOS 26 dark top-shield */
 .tabs {
   position: sticky;
   top: 0;
@@ -70,9 +120,9 @@ h1 {
   grid-template-columns: 1fr 1.25fr 0.85fr;
   gap: 6px;
   padding: max(10px, env(safe-area-inset-top, 0px)) 14px 10px;
-  background: rgba(242, 243, 245, 0.92);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(11, 12, 15, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   max-width: 720px;
   margin: 0 auto;
 }
@@ -84,7 +134,7 @@ h1 {
   right: 0;
   bottom: 100%;
   height: 180px;
-  background: rgba(242, 243, 245, 0.96);
+  background: rgba(11, 12, 15, 0.96);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   opacity: 0;
@@ -103,14 +153,14 @@ h1 {
   justify-content: center;
   min-height: 48px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   color: var(--ink);
   text-decoration: none;
   font-weight: 650;
   font-size: 15px;
   line-height: 1.1;
-  transition: transform 0.15s;
+  transition: transform 0.15s, background-color 0.15s, color 0.15s;
 }
 
 .tabs a small {
@@ -125,13 +175,13 @@ h1 {
 }
 
 .tabs a.on {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--acc-ink);
 }
 
 .tabs a.on small {
-  color: #c9ccd3;
+  color: #4b5059;
 }
 
 .tcnt {
@@ -143,7 +193,7 @@ h1 {
   line-height: 17px;
   padding: 0 4px;
   border-radius: 999px;
-  background: rgba(21, 23, 27, 0.1);
+  background: rgba(255, 255, 255, 0.14);
   color: var(--ink);
   text-align: center;
   vertical-align: 1px;
@@ -151,8 +201,8 @@ h1 {
 }
 
 .tabs a.on .tcnt {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
+  background: rgba(11, 12, 15, 0.14);
+  color: var(--acc-ink);
 }
 
 .tcnt.show {
@@ -176,7 +226,7 @@ main {
   display: block;
 }
 
-/* Variant header (А / Б) — exact weekend-bkk-1912 */
+/* Variant header (A / B) — exact weekend-bkk-1912 */
 .var {
   margin: 8px 0 22px;
 }
@@ -193,10 +243,11 @@ main {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 750;
-  font-size: 20px;
+  background: var(--card2);
+  border: 1px solid var(--line-hi);
+  color: var(--ink);
+  font-weight: 740;
+  font-size: 19px;
   display: grid;
   place-items: center;
 }
@@ -204,9 +255,10 @@ main {
 .vt h2 {
   font-size: 20px;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   margin: 1px 0 3px;
   font-weight: 720;
+  color: var(--ink);
 }
 
 .vt p {
@@ -235,26 +287,27 @@ main {
   display: none;
 }
 
-/* Vertical 4:5 cards — exact weekend-bkk-1912 */
+/* Vertical 4:4.35 cards — dark monochrome editorial surface */
 .card {
   scroll-snap-align: start;
   background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--r);
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.06), 0 8px 24px -12px rgba(20, 30, 50, 0.18);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32), 0 12px 28px -12px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   transition: opacity 0.2s ease;
 }
 
 .card.is-excluded {
-  opacity: 0.44;
+  opacity: 0.4;
 }
 
 .media {
   position: relative;
   aspect-ratio: 4 / 4.35;
-  background: #dfe2e7;
+  background: var(--card2);
   overflow: hidden;
   cursor: pointer;
 }
@@ -276,13 +329,13 @@ main {
   font-size: 11px;
   font-weight: 600;
   color: #fff;
-  background: rgba(15, 17, 20, 0.56);
+  background: rgba(11, 12, 15, 0.64);
   padding: 3px 8px;
   border-radius: 999px;
   pointer-events: none;
 }
 
-/* Clean invisible 48px+ tap zones for iOS-style photo browsing (no white circles over photos) */
+/* Clean invisible 48px+ tap zones for iOS-style photo browsing (0 white circles over photos) */
 .ptap {
   position: absolute;
   top: 0;
@@ -314,7 +367,7 @@ main {
   flex: 1;
   height: 2.5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.32);
   transition: background-color 0.2s ease;
 }
 
@@ -329,11 +382,12 @@ main {
   z-index: 4;
   font-size: 11px;
   font-weight: 600;
-  color: #fff;
-  background: rgba(15, 17, 20, 0.54);
+  color: #f4f5f7;
+  background: rgba(11, 12, 15, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  padding: 3px 8px;
+  padding: 2.5px 8px;
   border-radius: 999px;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
@@ -350,7 +404,7 @@ main {
 .when {
   margin: 0;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 680;
   color: var(--mut);
   letter-spacing: 0.01em;
 }
@@ -359,8 +413,9 @@ main {
   margin: 0;
   font-size: 19px;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   font-weight: 720;
+  color: var(--ink);
 }
 
 /* 2-line clamp, tap to expand — exact weekend-bkk-1912 */
@@ -398,6 +453,7 @@ main {
   font-weight: 600;
   color: var(--ink);
   background: var(--accs);
+  border: 1px solid var(--line);
   padding: 3px 8px;
   border-radius: 999px;
   font-variant-numeric: tabular-nums;
@@ -408,6 +464,7 @@ main {
   font-size: 14px;
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 .hrs .d {
@@ -415,17 +472,7 @@ main {
 }
 
 .hrs b {
-  font-weight: 650;
-}
-
-.srcw {
-  display: block;
-  font-size: 11.5px;
-  color: var(--mut);
-}
-
-.srcw a {
-  color: var(--mut);
+  font-weight: 640;
 }
 
 .acts {
@@ -446,26 +493,26 @@ main {
   min-height: 40px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #fff;
+  border: 1px solid var(--line-hi);
+  background: transparent;
   color: var(--ink);
   text-decoration: none;
   font-family: inherit;
-  font-weight: 650;
+  font-weight: 640;
   font-size: 14.5px;
   cursor: pointer;
-  transition: transform 0.15s, background-color 0.15s, color 0.15s;
+  transition: transform 0.15s, background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .b.pri {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--acc-ink);
 }
 
 .b.soft {
   background: var(--accs);
-  border-color: transparent;
+  border-color: rgba(255, 255, 255, 0.11);
   color: var(--ink);
 }
 
@@ -474,7 +521,7 @@ main {
 }
 
 .b:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: default;
 }
 
@@ -495,7 +542,7 @@ main {
   color: var(--mut);
 }
 
-/* Map section */
+/* Map section — dark monochrome Google Maps */
 .map-day {
   padding: 8px 14px 18px;
 }
@@ -509,20 +556,21 @@ main {
 .mf {
   appearance: none;
   border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
+  background: var(--card);
+  color: var(--mut);
   font-family: inherit;
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 620;
   padding: 7px 14px;
   border-radius: 999px;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .mf.on {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--acc-ink);
 }
 
 .map-box {
@@ -532,18 +580,19 @@ main {
   border-radius: var(--r);
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #e5e7eb;
+  background: #121419;
 }
 
 .map-canvas {
   width: 100%;
   height: 100%;
   z-index: 1;
+  background: #121419;
 }
 
-/* Soft monochrome tone on Google Maps tiles + attribution moved top-right so it never collides with .map-insp */
+/* Sleek dark monochrome palette on Google Maps tiles + top-right attribution (no collision with .map-insp) */
 .map-canvas .leaflet-tile-pane {
-  filter: saturate(0.24) contrast(1.03);
+  filter: invert(1) hue-rotate(180deg) saturate(0.18) brightness(0.86) contrast(1.06);
 }
 
 .map-canvas .leaflet-bottom.leaflet-right {
@@ -553,31 +602,37 @@ main {
 }
 
 .map-canvas .leaflet-control-attribution {
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(11, 12, 15, 0.78);
+  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 2px 8px;
   font-size: 10px;
   color: var(--mut);
 }
 
+.map-canvas .leaflet-control-attribution a {
+  color: #c7ccd4;
+}
+
 .pin {
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: #fff;
-  border: 2.5px solid #15171b;
-  color: #15171b;
+  background: #15171c;
+  border: 2px solid #f4f5f7;
+  color: #f4f5f7;
   font-size: 12px;
   font-weight: 700;
   display: grid;
   place-items: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.58);
 }
 
 .pin.sel {
-  background: #15171b;
-  border-color: #fff;
-  color: #fff;
+  background: #f4f5f7;
+  border-color: #0b0c0f;
+  color: #0b0c0f;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
 }
 
 .map-insp {
@@ -586,12 +641,13 @@ main {
   right: 10px;
   bottom: 10px;
   z-index: 400;
-  background: rgba(255, 255, 255, 0.96);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: rgba(21, 23, 28, 0.94);
+  border: 1px solid var(--line-hi);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   border-radius: 16px;
   padding: 12px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.68);
 }
 
 .mi-top {
@@ -608,7 +664,7 @@ main {
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: var(--accs);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--ink);
   font-size: 18px;
   line-height: 1;
@@ -633,7 +689,7 @@ main {
   z-index: 40;
   pointer-events: none;
   padding: 16px 14px max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px));
-  background: linear-gradient(to top, rgba(242, 243, 245, 0.96) 0%, rgba(242, 243, 245, 0.72) 55%, rgba(242, 243, 245, 0) 100%);
+  background: linear-gradient(to top, rgba(11, 12, 15, 0.96) 0%, rgba(11, 12, 15, 0.74) 55%, rgba(11, 12, 15, 0) 100%);
   transition: opacity 0.2s ease, transform 0.24s ease;
 }
 
@@ -652,11 +708,11 @@ main {
   margin: 0 auto;
   padding: 9px 10px 9px 16px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(21, 23, 28, 0.9);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 26px -8px rgba(20, 30, 50, 0.18);
+  border: 1px solid var(--line-hi);
+  box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.7);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -672,6 +728,7 @@ main {
 .dock-t {
   font-size: 14px;
   font-weight: 660;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -685,14 +742,14 @@ main {
   text-overflow: ellipsis;
 }
 
-/* Sheet */
+/* Bottom sheet */
 .sheet-bg {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(15, 17, 20, 0.45);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.68);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -703,16 +760,18 @@ main {
   max-width: 520px;
   max-height: 88dvh;
   overflow-y: auto;
-  background: #fff;
+  background: var(--card);
+  border-top: 1px solid var(--line-hi);
   border-radius: 22px 22px 0 0;
   padding: 10px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  color: var(--ink);
 }
 
 .sheet-handle {
   width: 36px;
   height: 4px;
   border-radius: 999px;
-  background: #d4d7de;
+  background: rgba(255, 255, 255, 0.22);
   margin: 0 auto 14px;
 }
 
@@ -720,6 +779,7 @@ main {
   margin: 0 0 4px;
   font-size: 21px;
   font-weight: 720;
+  color: var(--ink);
 }
 
 .sheet-p {
@@ -757,6 +817,7 @@ main {
 .sg-ul li {
   font-size: 14.5px;
   font-weight: 560;
+  color: var(--ink);
 }
 
 .sg-ul span {
@@ -768,7 +829,8 @@ main {
   padding: 10px 12px;
   border-radius: 12px;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-hi);
+  color: #d8dce3;
   font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
   word-break: break-all;
   margin-bottom: 12px;
@@ -782,6 +844,7 @@ main {
   display: block;
   font-size: 13px;
   font-weight: 600;
+  color: var(--ink);
   margin-bottom: 6px;
 }
 
@@ -795,21 +858,28 @@ main {
   min-width: 0;
   min-height: 40px;
   padding: 0 14px;
-  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line-hi);
   border-radius: 999px;
   font: inherit;
   font-size: 14.5px;
   outline: none;
 }
 
+.note-in::placeholder {
+  color: #6b717c;
+}
+
 .note-in:focus {
-  border-color: var(--ink);
+  border-color: var(--acc);
 }
 
 .note-ok {
   margin: 6px 0 0;
   font-size: 13px;
   font-weight: 550;
+  color: var(--ink);
 }
 
 .sheet-acts {
@@ -835,8 +905,8 @@ main {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(12, 13, 16, 0.95);
-  color: #fff;
+  background: #060709;
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -853,18 +923,18 @@ main {
 
 .lb-cnt {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--mut);
   font-variant-numeric: tabular-nums;
 }
 
 .lb-x {
   appearance: none;
-  border: 0;
+  border: 1px solid var(--line);
   width: 38px;
   height: 38px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--ink);
   font-size: 24px;
   line-height: 1;
   cursor: pointer;
@@ -894,18 +964,18 @@ main {
 
 .lb-cap {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(244, 245, 247, 0.88);
   text-align: center;
   flex: 1;
 }
 
 .lb-nav {
   appearance: none;
-  border: 0;
+  border: 1px solid var(--line);
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--ink);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -923,7 +993,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tabs a, .b {
+  .tabs a, .b, .lang-btn, .mf {
     transition: none;
   }
 }

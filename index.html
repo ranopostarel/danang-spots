@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Дананг · места, которые мне нравятся</title>
+  <meta name="description" content="Подборка мест в Дананге на ужин и завтрак — выбирай, куда пойдём." />
+  <meta property="og:title" content="Дананг · места, которые мне нравятся" />
+  <meta property="og:description" content="Выбирай, куда сегодня на ужин и завтра на завтрак." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="hero-meta" id="hero-meta">Дананг · 26–27 декабря</p>
+      <h1 class="hero-title" id="hero-title">Места, которые мне нравятся</h1>
+      <p class="hero-sub" id="hero-sub">Выбирай, куда сегодня на ужин и завтра на завтрак — можно по одному или сразу несколько.</p>
+    </header>
+
+    <nav class="tabs-wrap" aria-label="Выбор приёма пищи">
+      <div class="segmented" role="tablist">
+        <button
+          type="button"
+          class="seg-btn is-active"
+          role="tab"
+          aria-selected="true"
+          data-tab="dinner"
+          id="tab-dinner"
+        >
+          <span class="seg-label">Сегодня · Ужин</span>
+          <span class="seg-dot" id="dot-dinner" aria-hidden="true"></span>
+        </button>
+        <button
+          type="button"
+          class="seg-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="breakfast"
+          id="tab-breakfast"
+        >
+          <span class="seg-label">Завтра · Завтрак</span>
+          <span class="seg-dot" id="dot-breakfast" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="feed" id="feed" aria-live="polite"></main>
+
+    <footer class="colophon">
+      <p id="colophon-text">Нажми «Хочу сюда» на понравившихся местах и отправь выбор кнопкой внизу.</p>
+    </footer>
+  </div>
+
+  <div class="bottom-bar" id="bottom-bar" aria-live="polite">
+    <div class="bottom-bar-inner">
+      <div class="bottom-summary" id="bottom-summary">
+        <span class="summary-main" id="summary-main">Пока ничего не выбрано</span>
+        <span class="summary-sub" id="summary-sub">Отметь места, куда хочется</span>
+      </div>
+      <button type="button" class="send-btn" id="send-btn" disabled>
+        Отправить выбор
+      </button>
+    </div>
+  </div>
+
+  <!-- Confirmation sheet -->
+  <div class="sheet-backdrop" id="confirm-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="confirm-head">
+        <span class="confirm-mark" id="confirm-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3.75 9.5L7.25 13L14.25 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <h2 class="confirm-title" id="confirm-title">Выбор отправлен</h2>
+        <p class="confirm-lead" id="confirm-lead">Костя уже получил список. Если хочешь, допиши пару слов по времени.</p>
+      </div>
+
+      <div class="confirm-list" id="confirm-list"></div>
+
+      <form class="note-form" id="note-form">
+        <label class="note-label" for="note-input">Пожелание или время (по желанию)</label>
+        <div class="note-row">
+          <input
+            type="text"
+            id="note-input"
+            class="note-input"
+            placeholder="Например: давай часов в 7"
+            maxlength="240"
+            autocomplete="off"
+          />
+          <button type="submit" class="note-send-btn" id="note-send-btn">Дописать</button>
+        </div>
+        <p class="note-status" id="note-status" hidden></p>
+      </form>
+
+      <div class="confirm-actions">
+        <a class="tg-btn" id="tg-link" href="#" target="_blank" rel="noopener">
+          Открыть чат в Telegram
+        </a>
+        <button type="button" class="copy-btn" id="copy-btn" hidden>
+          Скопировать выбор
+        </button>
+        <button type="button" class="back-link" id="close-confirm">
+          Вернуться к списку
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen photo viewer -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Просмотр фото">
+    <div class="lightbox-top">
+      <span class="lightbox-counter" id="lightbox-counter">1 / 3</span>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-track" id="lightbox-track"></div>
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <script src="./config.js?v=1"></script>
+  <script src="./app.js?v=1"></script>
+</body>
+</html>

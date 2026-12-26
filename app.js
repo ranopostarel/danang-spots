@@ -189,7 +189,7 @@
           `
           : "";
 
-        const pickLabel = IS_CURATE ? (picked ? "В подборке" : "Добавить в подборку") : picked ? "Выбрано" : "Выбрать";
+        const pickLabel = IS_CURATE ? (picked ? "В подборке" : "Добавить") : picked ? "Выбрано" : "Выбрать";
 
         return `
           <article class="card${IS_CURATE && !picked ? " is-excluded" : ""}" data-card-id="${esc(place.id)}">
@@ -267,9 +267,9 @@
   function ensureMap() {
     if (state.map || typeof L === "undefined") return;
     state.map = L.map("map", { zoomControl: false, attributionControl: true }).setView([16.054, 108.241], 14);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      attribution: "&copy; OpenStreetMap",
     }).addTo(state.map);
     state.map.on("click", () => {
       state.activeMapId = null;
@@ -453,14 +453,14 @@
 
     if (IS_CURATE) {
       const base = `${window.location.origin}${window.location.pathname}`;
-      const q = new URLSearchParams();
+      const parts = [];
       if (dinner.length && dinner.length < state.all.dinner.length) {
-        q.set("d", dinner.map((p) => p.code).join(","));
+        parts.push(`d=${dinner.map((p) => p.code).join(",")}`);
       }
       if (breakfast.length && breakfast.length < state.all.breakfast.length) {
-        q.set("b", breakfast.map((p) => p.code).join(","));
+        parts.push(`b=${breakfast.map((p) => p.code).join(",")}`);
       }
-      const shareUrl = q.toString() ? `${base}?${q.toString()}` : base;
+      const shareUrl = parts.length ? `${base}?${parts.join("&")}` : base;
 
       els.curateUrlBox.textContent = shareUrl;
       els.curatePreviewLink.href = shareUrl;

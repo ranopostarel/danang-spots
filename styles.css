@@ -1,22 +1,19 @@
-/* Visual language inspired by weekend-bkk-1912 + light coastal gradients & frosted glass */
+/* v5: Pure editorial monochrome (#F4F4F5 / #FFFFFF / #111111) + frosted glass + iOS sticky shield */
 :root {
-  --bg: #F3F5F3;
+  --bg: #F4F4F5;
   --card: #FFFFFF;
-  --ink: #15171B;
-  --ink-soft: #2E333B;
-  --mut: #5D636E;
-  --line: rgba(21, 23, 27, 0.09);
-  --acc: #0C6B4E;
-  --acc-2: #0F7E66;
-  --acc-grad: linear-gradient(135deg, #0E7A58 0%, #0A5E56 100%);
-  --accs: rgba(12, 107, 78, 0.10);
-  --ink-grad: linear-gradient(135deg, #16191F 0%, #262C34 100%);
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.78);
+  --ink: #111111;
+  --ink-soft: #2C2C2E;
+  --mut: #6E6E73;
+  --line: rgba(0, 0, 0, 0.09);
+  --line-strong: rgba(0, 0, 0, 0.14);
+  --fill: #F4F4F5;
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(0, 0, 0, 0.08);
   --r-card: 20px;
   --r-pill: 999px;
-  --sh-card: 0 1px 2px rgba(18, 30, 38, 0.05), 0 12px 28px -12px rgba(18, 34, 42, 0.18);
-  --sh-glass: 0 12px 34px -10px rgba(16, 36, 32, 0.22), 0 2px 6px rgba(16, 36, 32, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --sh-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -12px rgba(0, 0, 0, 0.14);
+  --sh-glass: 0 10px 30px -10px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.05);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --max-w: 460px;
 }
@@ -44,8 +41,7 @@ body {
   color: var(--ink);
   font: 16px / 1.42 -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
-  position: relative;
+  padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
 }
 
 body.no-scroll {
@@ -55,28 +51,6 @@ body.no-scroll {
 body.is-map-mode {
   padding-bottom: 0;
   overflow: hidden;
-}
-
-/* Soft coastal ambient backdrop (light, airy, shifts subtly per tab) */
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 95% 380px at 12% -6%, rgba(255, 214, 180, 0.56), transparent 64%),
-    radial-gradient(ellipse 85% 360px at 90% 4%, rgba(168, 228, 206, 0.55), transparent 62%),
-    radial-gradient(ellipse 70% 340px at 50% 96%, rgba(196, 228, 224, 0.42), transparent 68%),
-    var(--bg);
-  transition: opacity 0.35s ease;
-}
-
-body[data-tab="breakfast"] .ambient {
-  background:
-    radial-gradient(ellipse 95% 380px at 14% -6%, rgba(255, 232, 174, 0.56), transparent 64%),
-    radial-gradient(ellipse 85% 360px at 88% 4%, rgba(176, 224, 245, 0.55), transparent 62%),
-    radial-gradient(ellipse 70% 340px at 50% 96%, rgba(188, 234, 216, 0.40), transparent 68%),
-    var(--bg);
 }
 
 .app {
@@ -90,7 +64,7 @@ body[data-tab="breakfast"] .ambient {
   flex-direction: column;
 }
 
-/* Top title (1:1 rhythm with weekend-bkk-1912) */
+/* Header */
 .hero {
   padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 6px;
 }
@@ -116,7 +90,7 @@ body.is-map-mode .section-head {
   display: none;
 }
 
-/* Sticky frosted-glass 3-pill tab bar (seamless at top, full top-shield on scroll including iOS 26 glass chrome) */
+/* Sticky frosted-glass 3-pill tab bar (strict top: 0 + 180px top-shield for iOS 26 Telegram glass chrome) */
 .tabs-bar {
   position: sticky;
   top: 0;
@@ -138,9 +112,9 @@ body.is-map-mode .section-head {
   right: 0;
   bottom: 100%;
   height: 180px;
-  background: rgba(245, 248, 246, 0.96);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  background: rgba(244, 244, 245, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.18s ease;
@@ -148,10 +122,10 @@ body.is-map-mode .section-head {
 
 .tabs-bar.is-stuck,
 body.is-map-mode .tabs-bar {
-  background: rgba(245, 248, 246, 0.92);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border-bottom-color: rgba(21, 23, 27, 0.07);
+  background: rgba(244, 244, 245, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom-color: var(--glass-border);
 }
 
 .tabs-bar.is-stuck::before,
@@ -168,15 +142,15 @@ body.is-map-mode .tabs-bar::before {
   min-height: 50px;
   padding: 6px 8px;
   border-radius: 15px;
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 2px 8px rgba(18, 30, 38, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   color: var(--ink);
   font-family: inherit;
   cursor: pointer;
-  transition: transform 0.14s var(--ease), background 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.14s var(--ease), background-color 0.18s ease, color 0.18s ease;
 }
 
 .tab-pill:active {
@@ -201,22 +175,17 @@ body.is-map-mode .tabs-bar::before {
   font-variant-numeric: tabular-nums;
 }
 
-.tab-pill.is-active {
-  background: var(--ink-grad);
-  border-color: rgba(21, 23, 27, 0.9);
-  color: #FFFFFF;
-  box-shadow: 0 6px 18px -6px rgba(21, 23, 27, 0.42);
-}
-
-.tab-pill.is-active small {
-  color: rgba(255, 255, 255, 0.72);
-}
-
+.tab-pill.is-active,
 .tab-map-btn.is-active {
-  background: var(--acc-grad);
-  border-color: transparent;
+  background: var(--ink);
+  border-color: var(--ink);
   color: #FFFFFF;
-  box-shadow: 0 6px 18px -6px rgba(12, 107, 78, 0.46);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.34);
+}
+
+.tab-pill.is-active small,
+.tab-map-btn.is-active small {
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .tab-badge {
@@ -225,8 +194,8 @@ body.is-map-mode .tabs-bar::before {
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--accs);
-  color: var(--acc);
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--ink);
   font-size: 11px;
   font-weight: 700;
   line-height: 18px;
@@ -235,7 +204,7 @@ body.is-map-mode .tabs-bar::before {
 }
 
 .tab-pill.is-active .tab-badge {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
   color: #FFFFFF;
 }
 
@@ -243,7 +212,7 @@ body.is-map-mode .tabs-bar::before {
   display: inline-block;
 }
 
-/* Section header with emerald-gradient mark (exact weekend-bkk-1912 A/Б/В block) */
+/* Section header with crisp monochrome date block */
 .section-head {
   display: flex;
   gap: 12px;
@@ -256,20 +225,14 @@ body.is-map-mode .tabs-bar::before {
   width: 40px;
   height: 40px;
   border-radius: 13px;
-  background: var(--acc-grad);
+  background: var(--ink);
   color: #FFFFFF;
   font-size: 17px;
   font-weight: 750;
   letter-spacing: -0.02em;
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 16px -6px rgba(12, 107, 78, 0.45);
   font-variant-numeric: tabular-nums;
-}
-
-body[data-tab="breakfast"] .sec-mark {
-  background: linear-gradient(135deg, #0E8068 0%, #16688A 100%);
-  box-shadow: 0 6px 16px -6px rgba(18, 108, 126, 0.42);
 }
 
 .sec-copy h2 {
@@ -297,28 +260,26 @@ body[data-tab="breakfast"] .sec-mark {
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: var(--r-card);
   overflow: hidden;
   box-shadow: var(--sh-card);
   display: flex;
   flex-direction: column;
-  transition: opacity 0.22s ease, transform 0.2s var(--ease);
+  transition: opacity 0.22s ease;
 }
 
 .card.is-excluded {
-  opacity: 0.46;
+  opacity: 0.44;
 }
 
-/* Full-bleed photo header (zero outer card padding around image) */
+/* Full-bleed photo header */
 .media {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3.05;
-  background: #E2E6E4;
+  background: #E5E5E7;
   overflow: hidden;
   cursor: pointer;
 }
@@ -338,8 +299,8 @@ body[data-tab="breakfast"] .sec-mark {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 54px;
-  background: linear-gradient(to top, rgba(14, 18, 20, 0.34), transparent);
+  height: 48px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.30), transparent);
   pointer-events: none;
 }
 
@@ -350,10 +311,10 @@ body[data-tab="breakfast"] .sec-mark {
   z-index: 2;
   padding: 4px 10px;
   border-radius: var(--r-pill);
-  background: rgba(18, 22, 24, 0.48);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(17, 17, 17, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.96);
   font-size: 11.5px;
   font-weight: 560;
@@ -368,10 +329,10 @@ body[data-tab="breakfast"] .sec-mark {
   z-index: 2;
   padding: 4px 9px;
   border-radius: var(--r-pill);
-  background: rgba(18, 22, 24, 0.48);
+  background: rgba(17, 17, 17, 0.56);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #FFFFFF;
   font-size: 11.5px;
   font-weight: 600;
@@ -387,8 +348,8 @@ body[data-tab="breakfast"] .sec-mark {
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--ink);
@@ -396,7 +357,7 @@ body[data-tab="breakfast"] .sec-mark {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
 }
 
 .media-nav.prev { left: 10px; }
@@ -414,13 +375,9 @@ body[data-tab="breakfast"] .sec-mark {
 .card-kicker {
   margin: 0;
   font-size: 12.5px;
-  font-weight: 700;
-  color: var(--acc);
-  letter-spacing: 0.01em;
-}
-
-body[data-tab="breakfast"] .card-kicker {
-  color: #0D736B;
+  font-weight: 600;
+  color: var(--mut);
+  letter-spacing: 0.005em;
 }
 
 .card-name {
@@ -437,11 +394,6 @@ body[data-tab="breakfast"] .card-kicker {
   font-size: 14.5px;
   line-height: 1.44;
   color: var(--ink-soft);
-}
-
-.card-why b {
-  color: var(--ink);
-  font-weight: 620;
 }
 
 .card-order {
@@ -464,7 +416,7 @@ body[data-tab="breakfast"] .card-kicker {
   font-weight: 650;
 }
 
-/* Curate-only tags (with 6px dots) */
+/* Curate-only neutral tags */
 .curate-tags {
   display: flex;
   flex-wrap: wrap;
@@ -478,7 +430,7 @@ body[data-tab="breakfast"] .card-kicker {
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(21, 23, 27, 0.06);
+  background: var(--fill);
   color: var(--ink);
   font-size: 12px;
   font-weight: 550;
@@ -487,13 +439,18 @@ body[data-tab="breakfast"] .card-kicker {
 }
 
 .tag-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
-  flex: 0 0 6px;
+  flex: 0 0 5px;
+  background: var(--ink);
 }
 
-/* Pill buttons (exact weekend-bkk-1912 rhythm) */
+.tag-dot.is-muted {
+  background: var(--mut);
+}
+
+/* Pure monochrome pill buttons */
 .card-actions {
   display: flex;
   align-items: center;
@@ -508,19 +465,19 @@ body[data-tab="breakfast"] .card-kicker {
   min-height: 42px;
   padding: 0 18px;
   border-radius: var(--r-pill);
-  border: 1px solid rgba(12, 107, 78, 0.22);
-  background: var(--accs);
-  color: var(--acc);
+  border: 1px solid var(--line-strong);
+  background: var(--fill);
+  color: var(--ink);
   font-family: inherit;
   font-size: 14.5px;
-  font-weight: 650;
+  font-weight: 620;
   letter-spacing: -0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   cursor: pointer;
-  transition: transform 0.14s var(--ease), background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.14s var(--ease), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .btn-pick:active {
@@ -528,10 +485,9 @@ body[data-tab="breakfast"] .card-kicker {
 }
 
 .btn-pick.is-selected {
-  background: var(--acc-grad);
-  border-color: transparent;
+  background: var(--ink);
+  border-color: var(--ink);
   color: #FFFFFF;
-  box-shadow: 0 6px 16px -6px rgba(12, 107, 78, 0.55);
 }
 
 .btn-map {
@@ -539,17 +495,17 @@ body[data-tab="breakfast"] .card-kicker {
   min-height: 42px;
   padding: 0 16px;
   border-radius: var(--r-pill);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: #FFFFFF;
   color: var(--ink);
   text-decoration: none;
   font-size: 14px;
-  font-weight: 620;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  transition: transform 0.14s var(--ease), background 0.18s ease;
+  transition: transform 0.14s var(--ease);
 }
 
 .btn-map:active {
@@ -575,8 +531,8 @@ body[data-tab="breakfast"] .card-kicker {
   height: 30px;
   border-radius: 999px;
   background: #FFFFFF;
-  border: 2.5px solid #15171B;
-  color: #15171B;
+  border: 2.5px solid #111111;
+  color: #111111;
   font-size: 12px;
   font-weight: 700;
   display: flex;
@@ -587,26 +543,25 @@ body[data-tab="breakfast"] .card-kicker {
 }
 
 .place-pin.is-selected {
-  background: var(--acc);
+  background: #111111;
   border-color: #FFFFFF;
   color: #FFFFFF;
 }
 
 .place-pin.is-active {
   transform: scale(1.18);
-  border-color: var(--acc);
 }
 
 .map-inspector {
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   z-index: 400;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--glass-border);
   border-radius: var(--r-card);
   padding: 14px;
   box-shadow: var(--sh-glass);
@@ -628,7 +583,7 @@ body[data-tab="breakfast"] .card-kicker {
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  background: rgba(21, 23, 27, 0.08);
+  background: rgba(0, 0, 0, 0.07);
   color: var(--ink);
   display: inline-flex;
   align-items: center;
@@ -646,7 +601,7 @@ body[data-tab="breakfast"] .card-kicker {
   margin-bottom: 10px;
 }
 
-/* Floating frosted-glass bottom dock with soft fade backing over browser chrome */
+/* Floating neutral frosted-glass bottom dock */
 .dock-wrap {
   position: fixed;
   left: 0;
@@ -657,11 +612,11 @@ body[data-tab="breakfast"] .card-kicker {
   padding: 18px 12px max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
   background: linear-gradient(
     to top,
-    rgba(243, 245, 243, 0.96) 0%,
-    rgba(243, 245, 243, 0.74) 56%,
-    rgba(243, 245, 243, 0) 100%
+    rgba(244, 244, 245, 0.96) 0%,
+    rgba(244, 244, 245, 0.74) 56%,
+    rgba(244, 244, 245, 0) 100%
   );
-  transition: opacity 0.26s var(--ease), transform 0.3s var(--ease);
+  transition: opacity 0.24s var(--ease), transform 0.28s var(--ease);
 }
 
 .dock-wrap.is-hidden {
@@ -681,8 +636,8 @@ body[data-tab="breakfast"] .card-kicker {
   padding: 10px 10px 10px 16px;
   border-radius: 22px;
   background: var(--glass-bg);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--sh-glass);
   display: flex;
@@ -723,16 +678,15 @@ body[data-tab="breakfast"] .card-kicker {
   min-height: 44px;
   padding: 0 20px;
   border-radius: var(--r-pill);
-  background: var(--acc-grad);
+  background: var(--ink);
   color: #FFFFFF;
   font-family: inherit;
   font-size: 14.5px;
-  font-weight: 660;
+  font-weight: 650;
   letter-spacing: -0.01em;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 6px 18px -6px rgba(12, 107, 78, 0.56);
-  transition: transform 0.14s var(--ease), opacity 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.14s var(--ease), opacity 0.18s ease;
 }
 
 .dock-cta:active:not(:disabled) {
@@ -740,9 +694,8 @@ body[data-tab="breakfast"] .card-kicker {
 }
 
 .dock-cta:disabled {
-  background: rgba(21, 23, 27, 0.08);
-  color: rgba(21, 23, 27, 0.36);
-  box-shadow: none;
+  background: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.34);
   cursor: default;
 }
 
@@ -751,7 +704,7 @@ body[data-tab="breakfast"] .card-kicker {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(15, 22, 22, 0.44);
+  background: rgba(0, 0, 0, 0.42);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -764,10 +717,10 @@ body[data-tab="breakfast"] .card-kicker {
   max-width: var(--max-w);
   max-height: 88dvh;
   overflow-y: auto;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid var(--glass-border);
   border-radius: 24px 24px 0 0;
   padding: 10px 20px calc(22px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.18);
@@ -777,7 +730,7 @@ body[data-tab="breakfast"] .card-kicker {
   width: 36px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(21, 23, 27, 0.16);
+  background: rgba(0, 0, 0, 0.16);
   margin: 0 auto 16px;
 }
 
@@ -792,8 +745,8 @@ body[data-tab="breakfast"] .card-kicker {
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  background: var(--accs);
-  color: var(--acc);
+  background: var(--ink);
+  color: #FFFFFF;
   margin-bottom: 10px;
 }
 
@@ -824,8 +777,8 @@ body[data-tab="breakfast"] .card-kicker {
 .sheet-group-label {
   margin: 0 0 4px;
   font-size: 12px;
-  font-weight: 650;
-  color: var(--acc);
+  font-weight: 620;
+  color: var(--mut);
 }
 
 .sheet-items {
@@ -851,8 +804,8 @@ body[data-tab="breakfast"] .card-kicker {
 .share-url-box {
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(12, 107, 78, 0.06);
-  border: 1px solid rgba(12, 107, 78, 0.14);
+  background: var(--fill);
+  border: 1px solid var(--line);
   color: var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
@@ -882,7 +835,7 @@ body[data-tab="breakfast"] .card-kicker {
   min-width: 0;
   min-height: 42px;
   padding: 0 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-pill);
   background: #FFFFFF;
   color: var(--ink);
@@ -892,27 +845,27 @@ body[data-tab="breakfast"] .card-kicker {
 }
 
 .note-input:focus {
-  border-color: var(--acc);
+  border-color: var(--ink);
 }
 
 .note-btn {
   appearance: none;
-  border: 0;
+  border: 1px solid var(--line-strong);
   min-height: 42px;
   padding: 0 16px;
   border-radius: var(--r-pill);
-  background: var(--accs);
-  color: var(--acc);
+  background: var(--fill);
+  color: var(--ink);
   font-family: inherit;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 620;
   cursor: pointer;
 }
 
 .note-status {
   margin: 6px 0 0;
   font-size: 13px;
-  color: var(--acc);
+  color: var(--ink);
   font-weight: 500;
 }
 
@@ -936,30 +889,29 @@ body[data-tab="breakfast"] .card-kicker {
   border-radius: var(--r-pill);
   font-family: inherit;
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 620;
   text-decoration: none;
   cursor: pointer;
 }
 
 .btn-primary {
-  background: var(--acc-grad);
+  background: var(--ink);
   color: #FFFFFF;
-  box-shadow: 0 6px 18px -6px rgba(12, 107, 78, 0.5);
 }
 
 .btn-secondary {
-  background: rgba(21, 23, 27, 0.06);
+  background: var(--fill);
   color: var(--ink);
 }
 
 .btn-secondary.is-primary {
-  background: var(--acc-grad);
+  background: var(--ink);
   color: #FFFFFF;
 }
 
 .btn-ghost {
   background: transparent;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   color: var(--ink);
 }
 
@@ -976,7 +928,7 @@ body[data-tab="breakfast"] .card-kicker {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(10, 12, 14, 0.94);
+  background: rgba(12, 12, 14, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: #FFFFFF;

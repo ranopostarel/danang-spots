@@ -1,14 +1,47 @@
 {
   "dinner": [
     {
-      "id": "westwood-kitchen",
+      "id": "m45-omakase",
       "code": 1,
+      "name": "M45 Rooftop Bar & Omakase",
+      "area": "Hải Châu / Han River (45 этаж)",
+      "cuisine": "омакасе · 45 этаж",
+      "hours": "Сегодня 17:00–01:00 (кухня до 22:30)",
+      "why": "Руфтоп на 45 этаже с круговой панорамой реки Хан и моста Дракона: камерная стойка с японским омакасе и сильные авторские коктейли до часу ночи.",
+      "order": "Сезонный омакасе-сет или Wagyu omakase + японские авторские коктейли на закате.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=M45+Rooftop+Bar+%26+Omakase%2C+58+Bach+Dang%2C+Hai+Chau%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0725142,
+      "lng": 108.2245568,
+      "photos": [
+        "./assets/m45-omakase_1.jpg",
+        "./assets/m45-omakase_2.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Омакасе · 45 этаж · Вид 360°",
+            "muted": false
+          },
+          {
+            "label": "Допоздна",
+            "muted": true
+          },
+          {
+            "label": "~4 000–9 200 ₽",
+            "muted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "westwood-kitchen",
+      "code": 2,
       "name": "Westwood Wood Fired Kitchen",
       "area": "Mỹ An / Bắc Mỹ Phú",
       "cuisine": "живой огонь",
       "hours": "Сегодня 17:00–22:00",
       "why": "Тёмный современный зал и еда из дровяной печи. Отличная фокачча с костным мозгом, необычный тартар и стейки на углях — одно из самых интересных новых мест в городе.",
-      "order": "Фокачча из дровяной печи с маслом из костного мозга, тартар в стиле фо, dry-aged рибай на углях.",
+      "order": "Фокачча из дровяной печи с маслом из костного мозга, тартар в стиле фо, dry-aged рибай.",
       "maps_url": "https://www.google.com/maps/search/?api=1&query=Westwood+Wood+Fired+Kitchen+Da+Nang%2C+68+Nguyen+Tu+Gian%2C+Da+Nang%2C+Vietnam",
       "lat": 16.0474663,
       "lng": 108.2350925,
@@ -18,25 +51,24 @@
       "curate": {
         "badges": [
           {
-            "label": "Открытие 2025 · Vietcetera",
-            "dot": "#30B660"
+            "label": "Свежий тренд · Открытие 2025",
+            "muted": false
           },
           {
             "label": "~2 000–4 000 ₽",
-            "dot": "#8A8A90"
+            "muted": true
           }
-        ],
-        "note": "17:00–22:00 (ужин на живом огне; лучше бронировать столик)"
+        ]
       }
     },
     {
       "id": "gu-wine-bistro",
-      "code": 2,
+      "code": 3,
       "name": "Gụ Wine Bistro",
       "area": "An Hải / Sơn Trà",
       "cuisine": "винное бистро",
       "hours": "Сегодня 11:00–23:30",
-      "why": "Камерное французское бистро с приглушённым светом, натуральным вином по бокалам и сильной кухней без пафоса. Хорошо заходит тартар, креветки фламбе и стейк-фри.",
+      "why": "Камерное французское бистро с приглушённым светом, натуральным вином по бокалам, винилом и сильной кухней без пафоса.",
       "order": "Тартар из говядины, креветки фламбе, стейк-фри, хлеб на закваске и крем-брюле.",
       "maps_url": "https://www.google.com/maps/search/?api=1&query=G%E1%BB%A5+Wine+Bistro%2C+42+Dang+Vu+Hy%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
       "lat": 16.0598735,
@@ -49,122 +81,267 @@
       "curate": {
         "badges": [
           {
-            "label": "Хит 2025–2026 · Натуральные вина",
-            "dot": "#30B660"
+            "label": "Свежий тренд · Натуральные вина",
+            "muted": false
           },
           {
             "label": "Допоздна",
-            "dot": "#8E5CF6"
+            "muted": true
           },
           {
             "label": "~1 320–3 000 ₽",
-            "dot": "#8A8A90"
+            "muted": true
           }
-        ],
-        "note": "11:00–23:30 (горячая кухня до 23:00; полное меню до 21:30, затем винные закуски)"
+        ]
       }
     },
     {
-      "id": "caliz-wine-bar",
-      "code": 3,
-      "name": "Cáliz Wine Bar & Spanish Eatery",
-      "area": "An Thượng",
-      "cuisine": "испанский гриль и вино",
-      "hours": "Сегодня 17:00–01:00",
-      "why": "Тёплое испанское бистро с открытым угольным грилем и большой винной картой. В субботу открыто до часу ночи — удобно, если захочется начать ужин попозже.",
-      "order": "Гребешки с гуанчале, пан кон томате, стейки на углях в стол и баскский чизкейк.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=C%C3%A1liz+Wine+Bar+%26+Spanish+Eatery%2C+47-49+An+Thuong+3%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.0485026,
-      "lng": 108.2470699,
+      "id": "the-gypsy-rooftop",
+      "code": 4,
+      "name": "Gypsy Rooftop Restaurant & Bar",
+      "area": "Hải Châu / Han River (10 этаж)",
+      "cuisine": "руфтоп с кухней",
+      "hours": "Сегодня 17:00–23:30",
+      "why": "Руфтоп у бассейна на 10 этаже с видом на реку, где не просто коктейли, а полноценный сильный ужин — от вагю с подачей у стола до свежей пасты.",
+      "order": "Вырезка Wagyu с подачей у стола и соусом фуа-гра, чёрная паста с морепродуктами, коктейли.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Gypsy+Rooftop+Restaurant+%26+Bar%2C+20+Dong+Da%2C+Hai+Chau%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0825896,
+      "lng": 108.22085,
       "photos": [
-        "./assets/caliz-wine-bar_1.jpg",
-        "./assets/caliz-wine-bar_2.jpg",
-        "./assets/caliz-wine-bar_3.jpg",
-        "./assets/caliz-wine-bar_4.jpg"
+        "./assets/the-gypsy-rooftop_1.jpg",
+        "./assets/the-gypsy-rooftop_2.jpg",
+        "./assets/the-gypsy-rooftop_3.jpg"
       ],
       "curate": {
         "badges": [
           {
-            "label": "Угольный гриль до 01:00",
-            "dot": "#30B660"
+            "label": "Руфтоп с кухней",
+            "muted": false
           },
           {
             "label": "Допоздна",
-            "dot": "#8E5CF6"
+            "muted": true
           },
           {
-            "label": "~1 650–3 300 ₽",
-            "dot": "#8A8A90"
+            "label": "~2 300–4 950 ₽",
+            "muted": true
           }
-        ],
-        "note": "17:00–01:00 (Happy Hour 17:00–19:00; открытый угольный гриль и тапас)"
+        ]
       }
     },
     {
-      "id": "vietnom-local-eatery",
-      "code": 4,
-      "name": "Vietnom Local Eatery",
-      "area": "Mỹ An / An Thượng",
-      "cuisine": "современный Вьетнам",
-      "hours": "Сегодня до 22:00",
-      "why": "Живое место с классным дизайном, переосмысленной вьетнамской кухней и авторскими травяными коктейлями. Совсем не похоже на обычные локальные кафе.",
-      "order": "Вьетнамские тако в стиле баньсео, горячие закуски на гриле и травяные коктейли.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Vietnom+Local+Eatery%2C+97+Mai+Thuc+Lan%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.0478143,
-      "lng": 108.2438148,
-      "photos": [
-        "./assets/vietnom-local-eatery_1.jpg",
-        "./assets/vietnom-local-eatery_2.jpg",
-        "./assets/vietnom-local-eatery_3.jpg"
-      ],
-      "curate": {
-        "badges": [
-          {
-            "label": "Инста-хит · Нео-Вьетнам",
-            "dot": "#30B660"
-          },
-          {
-            "label": "~825–1 650 ₽",
-            "dot": "#8A8A90"
-          }
-        ],
-        "note": "08:30–22:00 (полноценный вечерний ужин и коктейли)"
-      }
-    },
-    {
-      "id": "cucina-luca",
+      "id": "la-cabana-bbq",
       "code": 5,
-      "name": "Cucina Luca",
-      "area": "An Thượng",
-      "cuisine": "ручная паста",
-      "hours": "Сегодня до 21:30",
-      "why": "Небольшая спокойная паста-кухня шефа Луки с посадкой у открытой стойки и тёплым светом. Домашняя паста, лазанья из печи и хорошее красное вино.",
-      "order": "Домашняя паста Marchigiana или Boscaiola, лазанья из печи и бокал красного.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Cucina+Luca%2C+05-07+An+Thuong+7%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.0486008,
-      "lng": 108.2442288,
+      "name": "La Cabaña — House of BBQ",
+      "area": "Sơn Trà / вид на мост Дракона",
+      "cuisine": "стейкхаус · вид на мост",
+      "hours": "Сегодня 16:00–23:00",
+      "why": "Тёплая терраса прямо напротив реки Хан и моста Дракона, открытый аргентинский гриль и хороший мальбек — в субботу в 21:00 отсюда отлично видно шоу огня.",
+      "order": "Рибай Black Angus, асадо-плато на двоих, креветки на гриле и аргентинский мальбек.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=La+Caba%C3%B1a+-+House+of+BBQ%2C+505+Tran+Hung+Dao%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0630164,
+      "lng": 108.2302488,
       "photos": [
-        "./assets/cucina-luca_1.jpg",
-        "./assets/cucina-luca_2.jpg",
-        "./assets/cucina-luca_3.jpg"
+        "./assets/la-cabana-bbq_1.jpg",
+        "./assets/la-cabana-bbq_2.jpg",
+        "./assets/la-cabana-bbq_3.jpg",
+        "./assets/la-cabana-bbq_4.jpg"
       ],
       "curate": {
         "badges": [
           {
-            "label": "Крафтовая Италия · Открытая кухня",
-            "dot": "#30B660"
+            "label": "Вид на мост Дракона · Стейки",
+            "muted": false
           },
           {
-            "label": "~990–1 980 ₽",
-            "dot": "#8A8A90"
+            "label": "Допоздна",
+            "muted": true
+          },
+          {
+            "label": "~2 000–4 600 ₽",
+            "muted": true
           }
-        ],
-        "note": "11:00–21:30 (последний заказ кухни 21:00)"
+        ]
+      }
+    },
+    {
+      "id": "la-maison-1888",
+      "code": 6,
+      "name": "La Maison 1888",
+      "area": "Полуостров Sơn Trà (InterContinental)",
+      "cuisine": "высокая французская кухня",
+      "hours": "Сегодня 18:30–21:00",
+      "why": "Колониальный особняк на склоне полуострова Sơn Trà со спуском на фуникулёре к бухте, винным погребом и дегустационным сетом высокой кухни.",
+      "order": "Дегустационный сет Epicurean (5 или 8 курсов) и винный пейринг от сомелье.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=La+Maison+1888%2C+InterContinental+Danang+Sun+Peninsula+Resort%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.1220056,
+      "lng": 108.3061278,
+      "photos": [
+        "./assets/la-maison-1888_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "1 MICHELIN Star",
+            "muted": false
+          },
+          {
+            "label": "~15 000–25 000 ₽",
+            "muted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-temptation",
+      "code": 7,
+      "name": "The Temptation",
+      "area": "An Hải / Sơn Trà",
+      "cuisine": "французская вилла",
+      "hours": "Сегодня 18:00–22:00",
+      "why": "Приватная французская вилла со скрытым садом, бассейном и свечами в паре минут от пляжа — камерный ужин с гребешками, вагю и отличным вином.",
+      "order": "Гребешки Хоккайдо, австралийский вагю Shimo и фирменный десерт Sweet Egg Nest of Han River.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Temptation%2C+125+Ho+Nghinh%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0734565,
+      "lng": 108.2431275,
+      "photos": [
+        "./assets/the-temptation_1.jpg",
+        "./assets/the-temptation_2.jpg",
+        "./assets/the-temptation_3.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "MICHELIN Selected",
+            "muted": false
+          },
+          {
+            "label": "~3 000–6 600 ₽",
+            "muted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-dining",
+      "code": 8,
+      "name": "Si Dining",
+      "area": "Khuê Mỹ / юг Mỹ An",
+      "cuisine": "авторская Италия",
+      "hours": "Сегодня 17:30–21:30",
+      "why": "Тихая вилла с зелёным двориком, где шеф-итальянец делает дегустационные сеты, домашнюю пасту и рыбу дня в мягком вечернем свете.",
+      "order": "Дегустационный сет или домашняя паста дня, daily catch и итальянское вино.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Si+Dining+Restaurant%2C+01+Giang+Chau+2%2C+Khue+My%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0301883,
+      "lng": 108.2380423,
+      "photos": [
+        "./assets/si-dining_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "MICHELIN Selected",
+            "muted": false
+          },
+          {
+            "label": "~2 650–4 950 ₽",
+            "muted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "nen-danang",
+      "code": 9,
+      "name": "Nén Danang",
+      "area": "Khuê Mỹ / Ngũ Hành Sơn",
+      "cuisine": "авторский сет · farm-to-table",
+      "hours": "Сегодня 17:30–21:00",
+      "why": "Тёмный минималистичный зал в тихом переулке и сезонный дегустационный сет современной вьетнамской кухни из продуктов собственной фермы.",
+      "order": "Сезонный дегустационный сет Story Menu + винный или крафтовый безалкогольный пейринг.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=N%C3%A9n+Danang%2C+16+My+Da+Tay+2%2C+Khue+My%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0346026,
+      "lng": 108.2395581,
+      "photos": [
+        "./assets/nen-danang_1.jpg",
+        "./assets/nen-danang_2.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "MICHELIN Selected & Green Star",
+            "muted": false
+          },
+          {
+            "label": "~4 950–8 250 ₽",
+            "muted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "le-comptoir",
+      "code": 10,
+      "name": "Le Comptoir",
+      "area": "Mỹ An / Ngũ Hành Sơn",
+      "cuisine": "гастро-бистро и вино",
+      "hours": "Сегодня 17:00–21:00",
+      "why": "Камерное французское бистро под стеклянной крышей с сильным сомелье, сырами и очень точной классической кухней.",
+      "order": "Французская утка или говядина дня, сырная доска и вино по рекомендации сомелье.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Le+Comptoir%2C+16+Che+Lan+Vien%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0426746,
+      "lng": 108.2454296,
+      "photos": [
+        "./assets/le-comptoir_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "MICHELIN Selected",
+            "muted": false
+          },
+          {
+            "label": "~2 650–5 280 ₽",
+            "muted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "olivias-prime",
+      "code": 11,
+      "name": "Olivia's Prime Steakhouse",
+      "area": "Hải Châu / набережная реки Хан",
+      "cuisine": "стейкхаус у реки",
+      "hours": "Сегодня 11:00–23:30",
+      "why": "Живой стейкхаус прямо на набережной Bạch Đằng с видом на реку: стейки с дровяного гриля, устрицы и крепкая коктейльная карта до 23:30.",
+      "order": "Dry-aged рибай или филе-миньон, устрицы, мак-н-чиз с трюфелем и классический олд-фэшн.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Olivia%27s+Prime+Steakhouse%2C+74+Bach+Dang%2C+Hai+Chau%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0701673,
+      "lng": 108.2242232,
+      "photos": [
+        "./assets/olivias-prime_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "MICHELIN Selected",
+            "muted": false
+          },
+          {
+            "label": "Допоздна",
+            "muted": true
+          },
+          {
+            "label": "~3 000–5 950 ₽",
+            "muted": true
+          }
+        ]
       }
     },
     {
       "id": "myoshi-tempura-wine",
-      "code": 6,
+      "code": 12,
       "name": "Miyoshi Tempura & Wine",
       "area": "An Hải / Sơn Trà",
       "cuisine": "темпура и вино",
@@ -180,15 +357,14 @@
       "curate": {
         "badges": [
           {
-            "label": "Темпура + вино · Рядом с домом",
-            "dot": "#30B660"
+            "label": "Свежий тренд · Темпура + вино",
+            "muted": false
           },
           {
-            "label": "~1 155–2 310 ₽",
-            "dot": "#8A8A90"
+            "label": "~1 155–2 475 ₽",
+            "muted": true
           }
-        ],
-        "note": "11:00–14:00, 17:00–22:00 (вечерний сервис с 17:00)"
+        ]
       }
     }
   ],
@@ -211,19 +387,18 @@
       "curate": {
         "badges": [
           {
-            "label": "Новинка 2025–2026",
-            "dot": "#30B660"
+            "label": "Свежий тренд",
+            "muted": false
           },
           {
             "label": "All-day бранч",
-            "dot": "#F59E0B"
+            "muted": true
           },
           {
             "label": "~530–990 ₽",
-            "dot": "#8A8A90"
+            "muted": true
           }
-        ],
-        "note": "08:00–20:00 (all-day brunch — комфортно приехать и в 14–15:00)"
+        ]
       }
     },
     {
@@ -244,19 +419,18 @@
       "curate": {
         "badges": [
           {
-            "label": "Гайд Vietcetera 2026",
-            "dot": "#30B660"
+            "label": "Свежий тренд",
+            "muted": false
           },
           {
             "label": "All-day бранч",
-            "dot": "#F59E0B"
+            "muted": true
           },
           {
             "label": "~460–860 ₽",
-            "dot": "#8A8A90"
+            "muted": true
           }
-        ],
-        "note": "07:00–22:00 (полноценные завтраки и спешелти-кофе весь день)"
+        ]
       }
     },
     {
@@ -277,15 +451,14 @@
       "curate": {
         "badges": [
           {
-            "label": "Speakeasy-обжарня · Sprudge",
-            "dot": "#30B660"
+            "label": "Свежий тренд",
+            "muted": false
           },
           {
             "label": "~250–495 ₽",
-            "dot": "#8A8A90"
+            "muted": true
           }
-        ],
-        "note": "08:00–17:00 (идеально для кофе после 13–14:00; упор на кофе, не на тяжёлую кухню)"
+        ]
       }
     },
     {
@@ -306,15 +479,14 @@
       "curate": {
         "badges": [
           {
-            "label": "Арт-хаус ретро · До 00:00",
-            "dot": "#30B660"
+            "label": "Свежий тренд",
+            "muted": false
           },
           {
             "label": "~230–495 ₽",
-            "dot": "#8A8A90"
+            "muted": true
           }
-        ],
-        "note": "08:00–00:00 (работает до полуночи — идеально для совы)"
+        ]
       }
     },
     {
@@ -336,18 +508,17 @@
         "badges": [
           {
             "label": "Из карты Дани",
-            "dot": "#0A7AFF"
+            "muted": true
           },
           {
             "label": "All-day бранч",
-            "dot": "#F59E0B"
+            "muted": true
           },
           {
             "label": "~460–925 ₽",
-            "dot": "#8A8A90"
+            "muted": true
           }
-        ],
-        "note": "Свежий спот на северной набережной Sơn Trà"
+        ]
       }
     },
     {
@@ -369,18 +540,17 @@
         "badges": [
           {
             "label": "Из карты Дани",
-            "dot": "#0A7AFF"
+            "muted": true
           },
           {
             "label": "All-day бранч",
-            "dot": "#F59E0B"
+            "muted": true
           },
           {
             "label": "~265–560 ₽",
-            "dot": "#8A8A90"
+            "muted": true
           }
-        ],
-        "note": "европейский вайб, суперские десерты и кофе, декаф и овсяное без доплаты, уютная веранда"
+        ]
       }
     }
   ]

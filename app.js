@@ -2,8 +2,8 @@
   const CFG = window.SITE_CONFIG || {};
   const API_URL = CFG.apiUrl || "";
   const TG_USERNAME = CFG.tgUsername || "ranopostarel";
-  const STORAGE_KEY = "danang_spots_v4_pick";
-  const CURATE_KEY = "danang_spots_v4_curate";
+  const STORAGE_KEY = "danang_spots_v5_pick";
+  const CURATE_KEY = "danang_spots_v5_curate";
 
   const params = new URLSearchParams(window.location.search);
   const IS_CURATE = params.get("curate") === "1" || params.get("edit") === "1";
@@ -12,7 +12,7 @@
     dinner: {
       mark: "26",
       title: "Ужин сегодня",
-      sub: "живой огонь · винные бистро · паста · темпура",
+      sub: "омакасе · видовые бары · винные бистро · виллы",
       dayPrefix: "Сб 26.12",
     },
     breakfast: {
@@ -166,7 +166,7 @@
     if (!IS_CURATE) return;
     document.title = "Отбор мест · Дананг";
     els.heroTitle.textContent = "Отбор мест · Дананг";
-    els.heroSub.textContent = "12 свежих точек 2025–2026. Выключи лишнее и получи чистую ссылку для Вероники.";
+    els.heroSub.textContent = "12 ужинов и 6 мест на завтра. Выключи лишнее и получи чистую ссылку для Вероники.";
     els.dockCta.textContent = "Получить ссылку";
   }
 
@@ -210,7 +210,7 @@
             ? `<div class="curate-tags">${place.curate.badges
                 .map(
                   (b) =>
-                    `<span class="tag"><span class="tag-dot" style="background:${esc(b.dot || "#8A8A90")}"></span>${esc(
+                    `<span class="tag"><span class="tag-dot${b.muted ? " is-muted" : ""}"></span>${esc(
                       b.label
                     )}</span>`
                 )
@@ -738,7 +738,7 @@
   async function init() {
     setupModeCopy();
     try {
-      const resp = await fetch("./data/places.json?v=8", { cache: "no-store" });
+      const resp = await fetch("./data/places.json?v=12", { cache: "no-store" });
       const raw = await resp.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];

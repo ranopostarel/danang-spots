@@ -425,6 +425,7 @@
     const photos = place.photos || [];
     const pIdx = state.photoIdx[place.id] || 0;
     const photo = photos[pIdx] || photos[0] || "";
+    const photoUrl = photo ? `${photo}?v=18` : "";
     const dayLbl = slot === "dinner" ? tr.daySat : tr.daySun;
     const timeStr = cleanTime(place.hours);
     const when = cap1(lp.cuisine || (slot === "dinner" ? tr.fallbackDinner : tr.fallbackTomorrow));
@@ -450,7 +451,7 @@
     return `
       <div class="card${IS_CURATE && !picked ? " is-excluded" : ""}" data-id="${esc(place.id)}" data-slot="${slot}">
         <div class="media">
-          ${photo ? `<img src="${esc(photo)}" alt="${esc(place.name)}" loading="${pIdx === 0 ? "eager" : "lazy"}" decoding="async">` : ""}
+          ${photoUrl ? `<img src="${esc(photoUrl)}" alt="${esc(place.name)}" loading="${pIdx === 0 ? "eager" : "lazy"}" decoding="async">` : ""}
           ${barsHtml}
           ${tapsHtml}
           ${photos.length > 1 ? `<span class="pcount">${pIdx + 1} / ${photos.length}</span>` : ""}
@@ -849,7 +850,7 @@
     const { place, idx } = state.lb;
     if (!place) return;
     const total = place.photos.length;
-    els.lbImg.src = place.photos[idx];
+    els.lbImg.src = `${place.photos[idx]}?v=18`;
     els.lbImg.alt = place.name;
     els.lbCnt.textContent = `${idx + 1} / ${total}`;
     els.lbCap.textContent = place.name;
@@ -996,7 +997,7 @@
     applyStaticCopy();
 
     try {
-      const r = await fetch("./data/places.json?v=17", { cache: "no-store" });
+      const r = await fetch("./data/places.json?v=18", { cache: "no-store" });
       const raw = await r.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];

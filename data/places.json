@@ -18,7 +18,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Открытие 2025 · Vietcetera",
             "dot": "#30B660"
           },
           {
@@ -26,7 +26,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
+        "note": "17:00–22:00 (ужин на живом огне; лучше бронировать столик)"
       }
     },
     {
@@ -49,7 +49,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Хит 2025–2026 · Натуральные вина",
             "dot": "#30B660"
           },
           {
@@ -61,7 +61,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
+        "note": "11:00–23:30 (горячая кухня до 23:00; полное меню до 21:30, затем винные закуски)"
       }
     },
     {
@@ -85,7 +85,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Угольный гриль до 01:00",
             "dot": "#30B660"
           },
           {
@@ -97,7 +97,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
+        "note": "17:00–01:00 (Happy Hour 17:00–19:00; открытый угольный гриль и тапас)"
       }
     },
     {
@@ -120,7 +120,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Инста-хит · Нео-Вьетнам",
             "dot": "#30B660"
           },
           {
@@ -128,7 +128,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
+        "note": "08:30–22:00 (полноценный вечерний ужин и коктейли)"
       }
     },
     {
@@ -151,7 +151,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Крафтовая Италия · Открытая кухня",
             "dot": "#30B660"
           },
           {
@@ -159,7 +159,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
+        "note": "11:00–21:30 (последний заказ кухни 21:00)"
       }
     },
     {
@@ -180,7 +180,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Темпура + вино · Рядом с домом",
             "dot": "#30B660"
           },
           {
@@ -188,69 +188,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
-      }
-    },
-    {
-      "id": "si-dining",
-      "code": 7,
-      "name": "Si Dining",
-      "area": "Khuê Mỹ / юг Mỹ An",
-      "cuisine": "авторская Италия",
-      "hours": "Сегодня 17:30–21:30",
-      "why": "Тихая вилла с зелёным двориком, где шеф-итальянец делает домашнюю пасту и рыбу дня. Очень камерно и спокойно — единственное, сюда лучше прийти до восьми вечера.",
-      "order": "Домашняя паста дня, свежий улов (daily catch), тирамису и итальянское вино.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Si+Dining+Restaurant%2C+01+Giang+Chau+2%2C+Khue+My%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.0301883,
-      "lng": 108.2380423,
-      "photos": [
-        "./assets/si-dining_1.jpg"
-      ],
-      "curate": {
-        "badges": [
-          {
-            "label": "MICHELIN Selected",
-            "dot": "#D92D20"
-          },
-          {
-            "label": "~2 650–4 600 ₽",
-            "dot": "#8A8A90"
-          }
-        ],
-        "is_fresh_trend": false
-      }
-    },
-    {
-      "id": "reden-restaurant",
-      "code": 8,
-      "name": "Reden Restaurant",
-      "area": "Hải Châu / Han River",
-      "cuisine": "современный фьюжн",
-      "hours": "Сегодня 17:00–23:00",
-      "why": "Красивый дом-ресторан с террасой у реки Хан, тёплым вечерним светом и коктейлями. Берут вьетнамские продукты и готовят по-европейски — приятная спокойная посадка.",
-      "order": "Авторские основные блюда фьюжн (рыба, утка, говядина) + вино или фирменные коктейли.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=REDEN+RESTAURANT%2C+10+Nguyen+Chi+Thanh%2C+Hai+Chau%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.0789548,
-      "lng": 108.219972,
-      "photos": [
-        "./assets/reden-restaurant_1.jpg"
-      ],
-      "curate": {
-        "badges": [
-          {
-            "label": "Из карты Дани",
-            "dot": "#0A7AFF"
-          },
-          {
-            "label": "Допоздна",
-            "dot": "#8E5CF6"
-          },
-          {
-            "label": "~1 300–2 800 ₽",
-            "dot": "#8A8A90"
-          }
-        ],
-        "is_fresh_trend": false
+        "note": "11:00–14:00, 17:00–22:00 (вечерний сервис с 17:00)"
       }
     }
   ],
@@ -273,7 +211,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Новинка 2025–2026",
             "dot": "#30B660"
           },
           {
@@ -285,7 +223,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
+        "note": "08:00–20:00 (all-day brunch — комфортно приехать и в 14–15:00)"
       }
     },
     {
@@ -306,7 +244,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Гайд Vietcetera 2026",
             "dot": "#30B660"
           },
           {
@@ -318,7 +256,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
+        "note": "07:00–22:00 (полноценные завтраки и спешелти-кофе весь день)"
       }
     },
     {
@@ -339,7 +277,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Speakeasy-обжарня · Sprudge",
             "dot": "#30B660"
           },
           {
@@ -347,7 +285,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
+        "note": "08:00–17:00 (идеально для кофе после 13–14:00; упор на кофе, не на тяжёлую кухню)"
       }
     },
     {
@@ -368,7 +306,7 @@
       "curate": {
         "badges": [
           {
-            "label": "Свежий тренд 2025–26",
+            "label": "Арт-хаус ретро · До 00:00",
             "dot": "#30B660"
           },
           {
@@ -376,7 +314,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": true
+        "note": "08:00–00:00 (работает до полуночи — идеально для совы)"
       }
     },
     {
@@ -409,7 +347,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": false
+        "note": "Свежий спот на северной набережной Sơn Trà"
       }
     },
     {
@@ -442,107 +380,7 @@
             "dot": "#8A8A90"
           }
         ],
-        "is_fresh_trend": false
-      }
-    },
-    {
-      "id": "lately-coffee",
-      "code": 7,
-      "name": "Lately — Coffee, Wine, Patisserie",
-      "area": "An Thượng",
-      "cuisine": "кофе и патиссери",
-      "hours": "Завтра 07:30–21:00",
-      "why": "Кирпичная веранда, свежая слоёная выпечка, завтраки и спешелти-кофе днём — а если засидеться, здесь же можно плавно перейти на бокал вина.",
-      "order": "Свежие круассаны и тарты с витрины, тёплый завтрак-тост + капучино или пуровер.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Lately+Coffee+%26+Breakfast%2C+11+An+Thuong+40%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.0506275,
-      "lng": 108.2436179,
-      "photos": [
-        "./assets/lately-coffee_1.jpg"
-      ],
-      "curate": {
-        "badges": [
-          {
-            "label": "Из карты Дани",
-            "dot": "#0A7AFF"
-          },
-          {
-            "label": "All-day бранч",
-            "dot": "#F59E0B"
-          },
-          {
-            "label": "~365–725 ₽",
-            "dot": "#8A8A90"
-          }
-        ],
-        "is_fresh_trend": false
-      }
-    },
-    {
-      "id": "six-on-six-cafe",
-      "code": 8,
-      "name": "Six On Six Cafe",
-      "area": "Mỹ An",
-      "cuisine": "австралийский бранч",
-      "hours": "Завтра 07:30–21:00",
-      "why": "Светлое бранч-кафе с отличным спешелти-кофе и большими завтраками до вечера — сам на этой неделе брал здесь завтрак и апельсиновый колд-брю, очень зашло.",
-      "order": "Overnight Oats с фруктами, Big Breakfast, бриошь с лососем + Cold Brew Orange.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=SIX+ON+SIX+CAFE+-+BRUNCH+%26+RESTAURANT%2C+64+Ba+Huyen+Thanh+Quan%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.0432336,
-      "lng": 108.2442276,
-      "photos": [
-        "./assets/six-on-six-cafe_1.jpg"
-      ],
-      "curate": {
-        "badges": [
-          {
-            "label": "Из карты Дани",
-            "dot": "#0A7AFF"
-          },
-          {
-            "label": "All-day бранч",
-            "dot": "#F59E0B"
-          },
-          {
-            "label": "~495–925 ₽",
-            "dot": "#8A8A90"
-          }
-        ],
-        "is_fresh_trend": false
-      }
-    },
-    {
-      "id": "the-hideout-cafe",
-      "code": 9,
-      "name": "The Hideout Cafe",
-      "area": "An Thượng",
-      "cuisine": "бранч весь день",
-      "hours": "Завтра 07:30–22:00",
-      "why": "Спрятанный зелёный дворик в тихом переулке: бенедикты, авокадо-тосты с пашот и хороший кофе. Завтраки готовят весь день, так что утром можно спокойно выспаться.",
-      "order": "Eggs Benedict, авокадо-тост с пашот, пышные панкейки + фильтр или кокосовый кофе.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Hideout+Cafe%2C+72%2F24+Nguyen+Van+Thoai%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.0534047,
-      "lng": 108.2404308,
-      "photos": [
-        "./assets/the-hideout-cafe_1.jpg",
-        "./assets/the-hideout-cafe_2.jpg"
-      ],
-      "curate": {
-        "badges": [
-          {
-            "label": "Из карты Дани",
-            "dot": "#0A7AFF"
-          },
-          {
-            "label": "All-day бранч",
-            "dot": "#F59E0B"
-          },
-          {
-            "label": "~495–825 ₽",
-            "dot": "#8A8A90"
-          }
-        ],
-        "is_fresh_trend": false
+        "note": "европейский вайб, суперские десерты и кофе, декаф и овсяное без доплаты, уютная веранда"
       }
     }
   ]

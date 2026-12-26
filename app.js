@@ -137,7 +137,7 @@
   function setupModeCopy() {
     if (!IS_CURATE) return;
     document.title = "Отбор мест · Дананг";
-    els.heroMeta.textContent = "Личный отбор · 17 мест (10 свежих трендов сверху)";
+    els.heroMeta.textContent = "Личный отбор · 12 свежих мест 2025–2026";
     els.heroTitle.textContent = "Отбери места для Вероники";
     els.heroSub.textContent = "Выключи лишнее и нажми «Получить ссылку» — Вероника увидит только отмеченные точки без чеков и тегов.";
     els.dockCta.textContent = "Получить ссылку";
@@ -684,7 +684,7 @@
   async function init() {
     setupModeCopy();
     try {
-      const resp = await fetch("./data/places.json?v=6", { cache: "no-store" });
+      const resp = await fetch("./data/places.json?v=7", { cache: "no-store" });
       const raw = await resp.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];

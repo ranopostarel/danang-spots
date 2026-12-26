@@ -1,225 +1,387 @@
 {
   "dinner": [
     {
+      "id": "westwood-kitchen",
+      "code": 1,
+      "name": "Westwood Wood Fired Kitchen",
+      "area": "Mỹ An / Bắc Mỹ Phú",
+      "cuisine": "живой огонь",
+      "hours": "Сегодня 17:00–22:00",
+      "why": "Тёмный современный зал и еда из дровяной печи. Отличная фокачча с костным мозгом, необычный тартар и стейки на углях — одно из самых интересных новых мест в городе.",
+      "order": "Фокачча из дровяной печи с маслом из костного мозга, тартар в стиле фо, dry-aged рибай на углях.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Westwood+Wood+Fired+Kitchen+Da+Nang%2C+68+Nguyen+Tu+Gian%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0474663,
+      "lng": 108.2350925,
+      "photos": [
+        "./assets/westwood-kitchen_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Открытие 2025 · Vietcetera",
+            "dot": "#30B660"
+          },
+          {
+            "label": "~2 000–4 000 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "17:00–22:00 (ужин на живом огне; лучше бронировать столик)"
+      }
+    },
+    {
       "id": "gu-wine-bistro",
+      "code": 2,
       "name": "Gụ Wine Bistro",
       "area": "An Hải / Sơn Trà",
       "cuisine": "винное бистро",
       "hours": "Сегодня 11:00–23:30",
-      "why": "Камерное французское бистро с приглушённым светом, натуральным вином по бокалам и сильной кухней без пафоса. Отлично заходит тартар, креветки фламбе и стейк-фри — место, где хочется сидеть без спешки.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=G%E1%BB%A5+Wine+Bistro%2C+42+%C4%90%E1%BA%B7ng+V%C5%A9+H%E1%BB%B7%2C+S%C6%A1n+Tr%C3%A0%2C+Da+Nang%2C+Vietnam",
+      "why": "Камерное французское бистро с приглушённым светом, натуральным вином по бокалам и сильной кухней без пафоса. Хорошо заходит тартар, креветки фламбе и стейк-фри.",
+      "order": "Тартар из говядины, креветки фламбе, стейк-фри, хлеб на закваске и крем-брюле.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=G%E1%BB%A5+Wine+Bistro%2C+42+Dang+Vu+Hy%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0598735,
+      "lng": 108.2398397,
       "photos": [
         "./assets/gu-wine-bistro_1.jpg",
         "./assets/gu-wine-bistro_2.jpg",
         "./assets/gu-wine-bistro_3.jpg"
-      ]
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Хит 2025–2026 · Натуральные вина",
+            "dot": "#30B660"
+          },
+          {
+            "label": "Допоздна",
+            "dot": "#8E5CF6"
+          },
+          {
+            "label": "~1 320–3 000 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "11:00–23:30 (горячая кухня до 23:00; полное меню до 21:30, затем винные закуски)"
+      }
     },
     {
       "id": "caliz-wine-bar",
+      "code": 3,
       "name": "Cáliz Wine Bar & Spanish Eatery",
       "area": "An Thượng",
       "cuisine": "испанский гриль и вино",
       "hours": "Сегодня 17:00–01:00",
-      "why": "Тёплое испанское бистро с открытым угольным грилем и большой винной картой. В субботу работает до часу ночи — удобно, если захочется не торопиться и начать ужин попозже.",
+      "why": "Тёплое испанское бистро с открытым угольным грилем и большой винной картой. В субботу открыто до часу ночи — удобно, если захочется начать ужин попозже.",
+      "order": "Гребешки с гуанчале, пан кон томате, стейки на углях в стол и баскский чизкейк.",
       "maps_url": "https://www.google.com/maps/search/?api=1&query=C%C3%A1liz+Wine+Bar+%26+Spanish+Eatery%2C+47-49+An+Thuong+3%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0485026,
+      "lng": 108.2470699,
       "photos": [
         "./assets/caliz-wine-bar_1.jpg",
         "./assets/caliz-wine-bar_2.jpg",
         "./assets/caliz-wine-bar_3.jpg",
         "./assets/caliz-wine-bar_4.jpg"
-      ]
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Угольный гриль до 01:00",
+            "dot": "#30B660"
+          },
+          {
+            "label": "Допоздна",
+            "dot": "#8E5CF6"
+          },
+          {
+            "label": "~1 650–3 300 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "17:00–01:00 (Happy Hour 17:00–19:00; открытый угольный гриль и тапас)"
+      }
     },
     {
-      "id": "maruten-sushi-soba",
-      "name": "Maruten Sushi-Soba",
-      "area": "An Thượng",
-      "cuisine": "японская кухня",
-      "hours": "Сегодня 17:00–00:00",
-      "why": "Спокойная настоящая Япония без туристической суеты: свежайший лосось, нигири и гречневая соба ручной работы. В субботу кухня открыта до полуночи.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=MARUTEN+SUSHI-SOBA%2C+127+Le+Quang+Dao%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/maruten-sushi-soba_1.jpg",
-        "./assets/maruten-sushi-soba_2.jpg",
-        "./assets/maruten-sushi-soba_3.jpg"
-      ]
-    },
-    {
-      "id": "reden-restaurant",
-      "name": "Reden Restaurant",
-      "area": "Hải Châu / Han River",
-      "cuisine": "современный фьюжн",
-      "hours": "Сегодня 17:00–23:00",
-      "why": "Красивый дом-ресторан с террасой у реки Хан, живым вечерним светом и коктейлями. Берут вьетнамские продукты и готовят по-европейски — очень приятная посадка на двоих.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=REDEN+RESTAURANT%2C+10+Nguyen+Chi+Thanh%2C+Hai+Chau%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/reden-restaurant_1.jpg",
-        "./assets/reden-restaurant_2.jpg",
-        "./assets/reden-restaurant_3.jpg"
-      ]
-    },
-    {
-      "id": "si-dining",
-      "name": "Si Dining",
-      "area": "Khuê Mỹ / юг Mỹ An",
-      "cuisine": "авторская Италия",
-      "hours": "Сегодня 17:30–21:30",
-      "why": "Тихая вилла с зелёным двориком, где шеф-итальянец делает домашнюю пасту и рыбу дня. Очень камерно и спокойно — единственное, лучше прийти до восьми вечера.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Si+Dining+Restaurant%2C+01+Giang+Chau+2%2C+Khue+My%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/si-dining_1.jpg"
-      ]
-    },
-    {
-      "id": "sstory-coffee-kitchen",
-      "name": "S'Story Coffee & Kitchen",
-      "area": "Hải Châu / центр",
-      "cuisine": "паста и бистро",
+      "id": "vietnom-local-eatery",
+      "code": 4,
+      "name": "Vietnom Local Eatery",
+      "area": "Mỹ An / An Thượng",
+      "cuisine": "современный Вьетнам",
       "hours": "Сегодня до 22:00",
-      "why": "Тёплое бистро с зелёным патио в центре — совсем без напыщенности, зато с отличной сливочной пастой, тонкой пиццей и домашними десертами.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=S%27Story+Coffee+%26+Kitchen%2C+119+Huynh+Thuc+Khang%2C+Hai+Chau%2C+Da+Nang%2C+Vietnam",
+      "why": "Живое место с классным дизайном, переосмысленной вьетнамской кухней и авторскими травяными коктейлями. Совсем не похоже на обычные локальные кафе.",
+      "order": "Вьетнамские тако в стиле баньсео, горячие закуски на гриле и травяные коктейли.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Vietnom+Local+Eatery%2C+97+Mai+Thuc+Lan%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0478143,
+      "lng": 108.2438148,
       "photos": [
-        "./assets/sstory-coffee-kitchen_1.jpg",
-        "./assets/sstory-coffee-kitchen_2.jpg",
-        "./assets/sstory-coffee-kitchen_3.jpg",
-        "./assets/sstory-coffee-kitchen_4.jpg"
-      ]
+        "./assets/vietnom-local-eatery_1.jpg",
+        "./assets/vietnom-local-eatery_2.jpg",
+        "./assets/vietnom-local-eatery_3.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Инста-хит · Нео-Вьетнам",
+            "dot": "#30B660"
+          },
+          {
+            "label": "~825–1 650 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "08:30–22:00 (полноценный вечерний ужин и коктейли)"
+      }
     },
     {
-      "id": "an-thoi-hai-san",
-      "name": "Ăn Thôi Hải Sản",
-      "area": "Mỹ Khê / набережная",
-      "cuisine": "морепродукты у океана",
-      "hours": "Сегодня до 22:30",
-      "why": "Не простая пластиковая забегаловка, а красивый современный ресторан на набережной с живой витриной. Тигровые креветки, гребешки и кальмары на гриле — очень вкусно.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=%C4%82n+Th%C3%B4i+H%E1%BA%A3i+S%E1%BA%A3n%2C+290+Vo+Nguyen+Giap%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/an-thoi-hai-san_1.jpg",
-        "./assets/an-thoi-hai-san_2.jpg",
-        "./assets/an-thoi-hai-san_3.jpg"
-      ]
-    },
-    {
-      "id": "trattoria-da-stefano",
-      "name": "Trattoria Da Stefano",
+      "id": "cucina-luca",
+      "code": 5,
+      "name": "Cucina Luca",
       "area": "An Thượng",
-      "cuisine": "римская траттория",
-      "hours": "Сегодня 17:00–22:30",
-      "why": "Небольшая семейная траттория в тихом переулке, где шеф сам выходит к гостям. Честная карбонара на гуанчале, вино и очень душевная атмосфера.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Trattoria+da+Stefano%2C+04+An+Thuong+29%2C+Da+Nang%2C+Vietnam",
+      "cuisine": "ручная паста",
+      "hours": "Сегодня до 21:30",
+      "why": "Небольшая спокойная паста-кухня шефа Луки с посадкой у открытой стойки и тёплым светом. Домашняя паста, лазанья из печи и хорошее красное вино.",
+      "order": "Домашняя паста Marchigiana или Boscaiola, лазанья из печи и бокал красного.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Cucina+Luca%2C+05-07+An+Thuong+7%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0486008,
+      "lng": 108.2442288,
       "photos": [
-        "./assets/trattoria-da-stefano_1.jpg",
-        "./assets/trattoria-da-stefano_2.jpg"
-      ]
+        "./assets/cucina-luca_1.jpg",
+        "./assets/cucina-luca_2.jpg",
+        "./assets/cucina-luca_3.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Крафтовая Италия · Открытая кухня",
+            "dot": "#30B660"
+          },
+          {
+            "label": "~990–1 980 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "11:00–21:30 (последний заказ кухни 21:00)"
+      }
+    },
+    {
+      "id": "myoshi-tempura-wine",
+      "code": 6,
+      "name": "Miyoshi Tempura & Wine",
+      "area": "An Hải / Sơn Trà",
+      "cuisine": "темпура и вино",
+      "hours": "Сегодня 17:00–22:00",
+      "why": "Сдержанный современный японский ресторан с фокусом на хрустящую темпуру, свежие сашими и белое вино — без туристической суеты.",
+      "order": "Ассорти хрустящей темпуры с креветками, свежайшее сашими и бокал белого вина.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+Nh%E1%BA%ADt+Miyoshi%2C+227+Duong+Dinh+Nghe%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0692429,
+      "lng": 108.2364332,
+      "photos": [
+        "./assets/myoshi-tempura-wine_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Темпура + вино · Рядом с домом",
+            "dot": "#30B660"
+          },
+          {
+            "label": "~1 155–2 310 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "11:00–14:00, 17:00–22:00 (вечерний сервис с 17:00)"
+      }
     }
   ],
   "breakfast": [
     {
-      "id": "the-hideout-cafe",
-      "name": "The Hideout Cafe",
-      "area": "An Thượng",
+      "id": "anjoy-bistro",
+      "code": 1,
+      "name": "Anjoy Bistro (by BRIO)",
+      "area": "Khuê Mỹ / юг Mỹ An",
       "cuisine": "бранч весь день",
-      "hours": "Завтра 07:30–22:00",
-      "why": "Спрятанный зелёный дворик в тихом переулке с бенедиктами, авокадо-тостами и хорошим кофе. Завтраки готовят весь день, так что утром можно спокойно выспаться.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Hideout+Cafe%2C+72%2F24+Nguyen+Van+Thoai%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/the-hideout-cafe_1.jpg"
-      ]
-    },
-    {
-      "id": "six-on-six-cafe",
-      "name": "Six On Six Cafe",
-      "area": "Mỹ An",
-      "cuisine": "австралийский бранч",
-      "hours": "Завтра 07:30–21:00",
-      "why": "Светлое бранч-кафе с отличным спешелти-кофе и большими завтраками до самого вечера — сам недавно брал здесь завтрак и cold brew с апельсином, очень зашло.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=SIX+ON+SIX+CAFE+-+BRUNCH+%26+RESTAURANT%2C+64+Ba+Huyen+Thanh+Quan%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/six-on-six-cafe_1.jpg"
-      ]
-    },
-    {
-      "id": "oslow-coffee",
-      "name": "Oslow Coffee",
-      "area": "An Hải / Sơn Trà",
-      "cuisine": "кофе и десерты",
-      "hours": "Завтра 07:00–22:00",
-      "why": "Угловая кофейня с уютной верандой, светлыми зонтиками и спокойным европейским ритмом. Вкусный фильтр, овсяный латте, баскский чизкейк и свежая выпечка.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Oslow+Coffee%2C+89+Suong+Nguyet+Anh%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/oslow-coffee_1.jpg"
-      ]
-    },
-    {
-      "id": "solis-coffee-brunch",
-      "name": "Solis Coffee Brunch & Beer",
-      "area": "An Thượng",
-      "cuisine": "бранч и боулы",
-      "hours": "Завтра 07:30–22:30",
-      "why": "Светлое место с зелёным фасадом, где завтрак не заканчивается в полдень: бенедикты, кроффлы, боулы и хороший кофе хоть в три часа дня.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Solis+Coffee+Brunch+%26+Beer%2C+36+An+Thuong+30%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/solis-coffee-brunch_1.jpg"
-      ]
-    },
-    {
-      "id": "lately-coffee",
-      "name": "Lately — Coffee, Wine, Patisserie",
-      "area": "An Thượng",
-      "cuisine": "кофе и патиссери",
-      "hours": "Завтра 07:30–21:00",
-      "why": "Кирпичная веранда, свежие круассаны, тарты и спешелти-кофе днём — а если засидеться, здесь же можно плавно перейти на бокал вина.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Lately+Coffee+%26+Breakfast%2C+11+An+Thuong+40%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/lately-coffee_1.jpg"
-      ]
-    },
-    {
-      "id": "sodo-sourdough",
-      "name": "Sodo Sourdough",
-      "area": "An Thượng",
-      "cuisine": "пекарня на закваске",
-      "hours": "Завтра 08:00–17:00 (лучше до 14:00)",
-      "why": "Крошечная ремесленная пекарня по соседству с The Hideout: хрустящие круассаны с лососем, фокачча с мортаделлой и ароматный кофе. Выпечку быстро разбирают, сюда лучше успеть до двух.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Sodo+Sourdough+%26+drinks%2C+72%2F26+Nguyen+Van+Thoai%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/sodo-sourdough_1.jpg"
-      ]
-    },
-    {
-      "id": "homnay-eatery",
-      "name": "Hômnay — Eatery & Cafe",
-      "area": "An Thượng",
-      "cuisine": "кафе-бистро",
-      "hours": "Завтра 07:30–22:00",
-      "why": "Спокойный зелёный дворик под деревьями: шакшука, тосты с лососем, паста и холодный фильтр — комфортно заехать в любое время дня.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=H%C3%B4mnay+-+Eatery+%26+Cafe%2C+31+An+Thuong+29%2C+Da+Nang%2C+Vietnam",
-      "photos": [
-        "./assets/homnay-eatery_1.jpg"
-      ]
-    },
-    {
-      "id": "danasol-eatery",
-      "name": "Danasol — Eatery & Cafe",
-      "area": "An Hải / Sơn Trà",
-      "cuisine": "бранч и смузи-боулы",
       "hours": "Завтра 08:00–20:00",
-      "why": "Воздушный зал с плетёной бамбуковой крышей и тропической зеленью в паре минут от моря. Авокадо-тосты на закваске, смузи-боулы с манго и флэт уайт.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Danasol+Eatery+%26+Cafe%2C+117+Dang+Vu+Hy%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
+      "why": "Новое светлое бистро с высокими потолками и тёплым деревом. Бранч-тарелки, яйца пашот на закваске и спешелти-кофе подают до вечера.",
+      "order": "Фирменные бранч-тарелки, яйца пашот на закваске и спешелти-латте.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Anjoy+Bistro+%28by+BRIO%29%2C+21-23+Khue+My+Dong+14%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0370257,
+      "lng": 108.2470597,
       "photos": [
-        "./assets/danasol-eatery_1.jpg"
-      ]
+        "./assets/anjoy-bistro_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Новинка 2025–2026",
+            "dot": "#30B660"
+          },
+          {
+            "label": "All-day бранч",
+            "dot": "#F59E0B"
+          },
+          {
+            "label": "~530–990 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "08:00–20:00 (all-day brunch — комфортно приехать и в 14–15:00)"
+      }
+    },
+    {
+      "id": "puna-specialty-coffee",
+      "code": 2,
+      "name": "Puna Specialty Coffee & Eatery",
+      "area": "An Thượng / Mỹ An",
+      "cuisine": "бранч и спешелти",
+      "hours": "Завтра 07:00–22:00",
+      "why": "Белая вилла с зелёным патио, сильный фильтр-кофе, выпечка и сытные завтраки весь день — спокойное место для неспешного воскресенья.",
+      "order": "Авокадо-тост или бранч-боул, свежая выпечка и фильтр-кофе.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Puna+Specialty+Coffee+%26+Eatery%2C+132+Le+Quang+Dao%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0470279,
+      "lng": 108.2464341,
+      "photos": [
+        "./assets/puna-specialty-coffee_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Гайд Vietcetera 2026",
+            "dot": "#30B660"
+          },
+          {
+            "label": "All-day бранч",
+            "dot": "#F59E0B"
+          },
+          {
+            "label": "~460–860 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "07:00–22:00 (полноценные завтраки и спешелти-кофе весь день)"
+      }
+    },
+    {
+      "id": "o2o-first-roast",
+      "code": 3,
+      "name": "O2o First Roast",
+      "area": "Mỹ An",
+      "cuisine": "микро-обжарня",
+      "hours": "Завтра 08:00–17:00",
+      "why": "Камерная обжарня в тихом переулке: тёмный бар, редкие светлые лоты, чистый пуровер и фирменный лимонный колд-брю. Сюда именно за выдающимся кофе.",
+      "order": "Авторский пуровер на редком зерне и фирменный лимонный колд-брю.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=O2o+First+Roast%2C+18%2F3b+Phan+Tu%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0456625,
+      "lng": 108.2447527,
+      "photos": [
+        "./assets/o2o-first-roast_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Speakeasy-обжарня · Sprudge",
+            "dot": "#30B660"
+          },
+          {
+            "label": "~250–495 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "08:00–17:00 (идеально для кофе после 13–14:00; упор на кофе, не на тяжёлую кухню)"
+      }
+    },
+    {
+      "id": "jam-space-cafe",
+      "code": 4,
+      "name": "Jam Space Café",
+      "area": "Hải Châu / центр",
+      "cuisine": "кофе и винил",
+      "hours": "Завтра 08:00–00:00",
+      "why": "Камерная кофейня в глубоких бордовых тонах с винилом и плёночными проекторами — совсем не похожа на типовые белые кафешки у пляжа. Открыто до полуночи.",
+      "order": "Авторские кофейные миксы, десерты с витрины и неспешный кофе под винил.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Jam+Space+Caf%C3%A9%2C+338%2F22+Hoang+Dieu%2C+Hai+Chau%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0572711,
+      "lng": 108.2157013,
+      "photos": [
+        "./assets/jam-space-cafe_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Арт-хаус ретро · До 00:00",
+            "dot": "#30B660"
+          },
+          {
+            "label": "~230–495 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "08:00–00:00 (работает до полуночи — идеально для совы)"
+      }
     },
     {
       "id": "chibe-cafe-dining",
+      "code": 5,
       "name": "Chibe Café & Dining",
       "area": "Mân Thái / Sơn Trà",
       "cuisine": "бранч у океана",
       "hours": "Завтра 07:00–22:00",
-      "why": "Светлое кафе на более тихой северной набережной Sơn Trà, подальше от туристической суеты: солнечные бранч-тарелки, выпечка и кофе прямо у океана.",
+      "why": "Светлое минималистичное кафе на спокойной северной набережной Sơn Trà, подальше от шумного пляжа: завтраки, выпечка и кофе прямо у воды.",
+      "order": "Авокадо-тарелка с яйцами и томатами, свежая выпечка и айс-кофе.",
       "maps_url": "https://www.google.com/maps/search/?api=1&query=Chibe+Cafe+%26+Dining%2C+68+Vo+Nguyen+Giap%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0838483,
+      "lng": 108.2476509,
       "photos": [
         "./assets/chibe-cafe-dining_1.jpg"
-      ]
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Из карты Дани",
+            "dot": "#0A7AFF"
+          },
+          {
+            "label": "All-day бранч",
+            "dot": "#F59E0B"
+          },
+          {
+            "label": "~460–925 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "Свежий спот на северной набережной Sơn Trà"
+      }
+    },
+    {
+      "id": "oslow-coffee",
+      "code": 6,
+      "name": "Oslow Coffee",
+      "area": "An Hải / Sơn Trà",
+      "cuisine": "кофейня и десерты",
+      "hours": "Завтра 07:00–22:00",
+      "why": "Угловая кофейня с уютной верандой и спокойным европейским ритмом. Хороший фильтр, овсяный латте, баскский чизкейк и свежие слойки.",
+      "order": "Фильтр или овсяный латте, баскский чизкейк и свежая слойка.",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Oslow+Coffee%2C+89+Suong+Nguyet+Anh%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
+      "lat": 16.0683968,
+      "lng": 108.2425161,
+      "photos": [
+        "./assets/oslow-coffee_1.jpg"
+      ],
+      "curate": {
+        "badges": [
+          {
+            "label": "Из карты Дани",
+            "dot": "#0A7AFF"
+          },
+          {
+            "label": "All-day бранч",
+            "dot": "#F59E0B"
+          },
+          {
+            "label": "~265–560 ₽",
+            "dot": "#8A8A90"
+          }
+        ],
+        "note": "европейский вайб, суперские десерты и кофе, декаф и овсяное без доплаты, уютная веранда"
+      }
     }
   ]
 }

@@ -2,57 +2,93 @@
   const CFG = window.SITE_CONFIG || {};
   const API_URL = CFG.apiUrl || "";
   const TG_USERNAME = CFG.tgUsername || "ranopostarel";
-  const STORAGE_KEY = "danang_spots_selection_v1";
+  const STORAGE_KEY = "danang_spots_v2_pick";
+  const CURATE_KEY = "danang_spots_v2_curate";
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_CURATE = params.get("curate") === "1" || params.get("edit") === "1";
 
   const state = {
     tab: "dinner",
-    data: { dinner: [], breakfast: [] },
+    view: "list",
+    all: { dinner: [], breakfast: [] },
+    visible: { dinner: [], breakfast: [] },
+    // In client mode: chosen by Veronika. In curate mode: kept by Kostya.
     selected: { dinner: new Set(), breakfast: new Set() },
-    lastSentOk: false,
+    photoIdx: {},
+    map: null,
+    markers: [],
+    activeMapId: null,
+    lightbox: { place: null, idx: 0 },
   };
 
   const els = {
-    tabsWrap: document.querySelector(".tabs-wrap"),
-    tabButtons: Array.from(document.querySelectorAll(".seg-btn")),
-    dotDinner: document.getElementById("dot-dinner"),
-    dotBreakfast: document.getElementById("dot-breakfast"),
-    feed: document.getElementById("feed"),
-    summaryMain: document.getElementById("summary-main"),
-    summarySub: document.getElementById("summary-sub"),
-    sendBtn: document.getElementById("send-btn"),
-    confirmBackdrop: document.getElementById("confirm-backdrop"),
-    confirmMark: document.getElementById("confirm-mark"),
-    confirmTitle: document.getElementById("confirm-title"),
-    confirmLead: document.getElementById("confirm-lead"),
-    confirmList: document.getElementById("confirm-list"),
+    heroMeta: document.getElementById("hero-meta"),
+    heroTitle: document.getElementById("hero-title"),
+    heroSub: document.getElementById("hero-sub"),
+    tabBtns: Array.from(document.querySelectorAll(".seg-btn")),
+    countDinner: document.getElementById("count-dinner"),
+    countBreakfast: document.getElementById("count-breakfast"),
+    viewBtns: Array.from(document.querySelectorAll(".view-btn")),
+    listView: document.getElementById("list-view"),
+    mapView: document.getElementById("map-view"),
+    mapInspector: document.getElementById("map-inspector"),
+    dockTitle: document.getElementById("dock-title"),
+    dockSub: document.getElementById("dock-sub"),
+    dockCta: document.getElementById("dock-cta"),
+    sheetBackdrop: document.getElementById("sheet-backdrop"),
+    sheetClient: document.getElementById("sheet-client"),
+    sheetCurate: document.getElementById("sheet-curate"),
+    sheetTitle: document.getElementById("sheet-title"),
+    sheetLead: document.getElementById("sheet-lead"),
+    sheetList: document.getElementById("sheet-list"),
     noteForm: document.getElementById("note-form"),
     noteInput: document.getElementById("note-input"),
-    noteSendBtn: document.getElementById("note-send-btn"),
+    noteBtn: document.getElementById("note-btn"),
     noteStatus: document.getElementById("note-status"),
     tgLink: document.getElementById("tg-link"),
-    copyBtn: document.getElementById("copy-btn"),
-    closeConfirm: document.getElementById("close-confirm"),
+    copyChoiceBtn: document.getElementById("copy-choice-btn"),
+    closeSheet: document.getElementById("close-sheet"),
+    curateLead: document.getElementById("curate-lead"),
+    curateUrlBox: document.getElementById("curate-url-box"),
+    curateSummaryList: document.getElementById("curate-summary-list"),
+    curateCopyBtn: document.getElementById("curate-copy-btn"),
+    curatePreviewLink: document.getElementById("curate-preview-link"),
+    closeCurateSheet: document.getElementById("close-curate-sheet"),
     lightbox: document.getElementById("lightbox"),
-    lightboxTrack: document.getElementById("lightbox-track"),
+    lightboxImg: document.getElementById("lightbox-img"),
     lightboxCounter: document.getElementById("lightbox-counter"),
     lightboxCaption: document.getElementById("lightbox-caption"),
     lightboxClose: document.getElementById("lightbox-close"),
+    lbPrev: document.getElementById("lb-prev"),
+    lbNext: document.getElementById("lb-next"),
   };
 
-  function restoreSelection() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.dinner)) state.selected.dinner = new Set(parsed.dinner);
-      if (Array.isArray(parsed.breakfast)) state.selected.breakfast = new Set(parsed.breakfast);
-    } catch (_) {}
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
-  function persistSelection() {
+  function iconCheck() {
+    return `<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.8L6.1 10.9L12.2 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+
+  function iconPlus() {
+    return `<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M7.5 3V12M3 7.5H12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  }
+
+  function iconPin() {
+    return `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.2S12.5 10 12.5 6.3a4.5 4.5 0 10-9 0C3.5 10 8 14.2 8 14.2z" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.3" r="1.5" stroke="currentColor" stroke-width="1.4"/></svg>`;
+  }
+
+  function persist() {
     try {
+      const key = IS_CURATE ? CURATE_KEY : STORAGE_KEY;
       localStorage.setItem(
-        STORAGE_KEY,
+        key,
         JSON.stringify({
           dinner: Array.from(state.selected.dinner),
           breakfast: Array.from(state.selected.breakfast),
@@ -61,515 +97,616 @@
     } catch (_) {}
   }
 
-  function normalizeData(raw) {
-    const dinner = [];
-    const breakfast = [];
-
-    const normalizeItem = (item, idx, fallbackSlot) => {
-      const photos = (item.photos || item.images || []).filter(Boolean);
-      return {
-        id: String(item.id || `${fallbackSlot}-${idx + 1}`),
-        name: String(item.name || item.title || "").trim(),
-        area: String(item.area || item.district || item.neighborhood || "").trim(),
-        cuisine: String(item.cuisine || item.kind || "").trim(),
-        hours: String(item.hours || item.opening_hours || "").trim(),
-        why: String(item.why || item.note || item.description || "").trim(),
-        maps_url: String(item.maps_url || item.google_maps_url || item.map_url || "").trim(),
-        photos,
-      };
-    };
-
-    if (raw && (Array.isArray(raw.dinner) || Array.isArray(raw.breakfast))) {
-      (raw.dinner || []).forEach((it, i) => dinner.push(normalizeItem(it, i, "dinner")));
-      (raw.breakfast || []).forEach((it, i) => breakfast.push(normalizeItem(it, i, "breakfast")));
-    } else if (Array.isArray(raw?.places || raw)) {
-      const arr = Array.isArray(raw) ? raw : raw.places;
-      arr.forEach((it, i) => {
-        const slot = String(it.slot || it.meal || it.category || "").toLowerCase();
-        if (slot.includes("break") || slot.includes("завтр") || slot.includes("brunch") || slot.includes("morning")) {
-          breakfast.push(normalizeItem(it, i, "breakfast"));
-        } else {
-          dinner.push(normalizeItem(it, i, "dinner"));
-        }
-      });
+  function restore() {
+    try {
+      const key = IS_CURATE ? CURATE_KEY : STORAGE_KEY;
+      const raw = localStorage.getItem(key);
+      if (!raw) return false;
+      const p = JSON.parse(raw);
+      if (Array.isArray(p.dinner)) state.selected.dinner = new Set(p.dinner);
+      if (Array.isArray(p.breakfast)) state.selected.breakfast = new Set(p.breakfast);
+      return true;
+    } catch (_) {
+      return false;
     }
-
-    return { dinner, breakfast };
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function parseCodeParam(val) {
+    if (!val) return null;
+    const nums = val
+      .split(",")
+      .map((s) => parseInt(s.trim(), 10))
+      .filter((n) => !Number.isNaN(n));
+    return nums.length ? new Set(nums) : null;
   }
 
-  function iconPlus() {
-    return `<span class="pick-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 3V12M3 7.5H12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>`;
+  function applyUrlFilter() {
+    if (IS_CURATE) {
+      state.visible.dinner = [...state.all.dinner];
+      state.visible.breakfast = [...state.all.breakfast];
+      return;
+    }
+    const dSet = parseCodeParam(params.get("d"));
+    const bSet = parseCodeParam(params.get("b"));
+    state.visible.dinner = dSet ? state.all.dinner.filter((p) => dSet.has(p.code)) : [...state.all.dinner];
+    state.visible.breakfast = bSet ? state.all.breakfast.filter((p) => bSet.has(p.code)) : [...state.all.breakfast];
+    if (!state.visible.dinner.length) state.visible.dinner = [...state.all.dinner];
+    if (!state.visible.breakfast.length) state.visible.breakfast = [...state.all.breakfast];
   }
 
-  function iconCheck() {
-    return `<span class="pick-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.8L6.1 10.9L12.2 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+  function setupModeCopy() {
+    if (!IS_CURATE) return;
+    document.title = "Отбор мест · Дананг";
+    els.heroMeta.textContent = "Личный отбор · свежие места 2025–2026";
+    els.heroTitle.textContent = "Отбери места для Вероники";
+    els.heroSub.textContent = "Выключи лишнее и нажми «Получить ссылку» — Вероника увидит только отмеченные точки без чеков и тегов.";
+    els.dockCta.textContent = "Получить ссылку";
   }
 
-  function iconArrow() {
-    return `<svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3.5 9.5L9.5 3.5M9.5 3.5H4.5M9.5 3.5V8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  }
-
-  function renderFeed() {
-    const items = state.data[state.tab] || [];
+  function renderList() {
+    const items = state.visible[state.tab] || [];
     if (!items.length) {
-      els.feed.innerHTML = `<p class="state-msg">Список скоро появится.</p>`;
+      els.listView.innerHTML = `<p class="state-msg">Пока нет мест в этом разделе.</p>`;
       return;
     }
 
-    const html = items
-      .map((place, idx) => {
+    els.listView.innerHTML = items
+      .map((place) => {
         const picked = state.selected[state.tab].has(place.id);
-        const metaParts = [place.area, place.cuisine, place.hours].filter(Boolean);
-        const photos = place.photos.length ? place.photos : [];
-        const num = String(idx + 1).padStart(2, "0");
+        const photos = place.photos || [];
+        const pIdx = state.photoIdx[place.id] || 0;
+        const curPhoto = photos[pIdx] || photos[0] || "";
+        const metaLine = [place.area, place.cuisine, place.hours].filter(Boolean).join(" · ");
 
-        const slidesHtml = photos
-          .map(
-            (src, pIdx) => `
-              <div class="gallery-slide" data-place-id="${escapeHtml(place.id)}" data-photo-idx="${pIdx}">
-                <img
-                  src="${escapeHtml(src)}"
-                  alt="${escapeHtml(place.name)} — фото ${pIdx + 1}"
-                  loading="${idx === 0 && pIdx === 0 ? "eager" : "lazy"}"
-                  decoding="async"
-                />
-              </div>
-            `
-          )
-          .join("");
-
-        const dotsHtml =
-          photos.length > 1
-            ? `<div class="gallery-dots" aria-hidden="true">${photos
-                .map((_, pIdx) => `<span class="gallery-dot${pIdx === 0 ? " is-active" : ""}"></span>`)
+        const curateTagsHtml =
+          IS_CURATE && place.curate && Array.isArray(place.curate.badges) && place.curate.badges.length
+            ? `<div class="curate-tags">${place.curate.badges
+                .map(
+                  (b) =>
+                    `<span class="tag"><span class="tag-dot" style="background:${esc(b.dot || "#8A8A90")}"></span>${esc(
+                      b.label
+                    )}</span>`
+                )
                 .join("")}</div>`
             : "";
 
-        const countHtml =
-          photos.length > 1 ? `<span class="gallery-count" aria-hidden="true">1 / ${photos.length}</span>` : "";
-
-        const navHtml =
-          photos.length > 1
-            ? `<button type="button" class="gallery-nav prev" data-dir="-1" aria-label="Предыдущее фото"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.8 3.5L5.3 8L9.8 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="gallery-nav next" data-dir="1" aria-label="Следующее фото"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.2 3.5L10.7 8L6.2 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
-            : "";
-
-        const mapHtml = place.maps_url
-          ? `<a class="map-link" href="${escapeHtml(place.maps_url)}" target="_blank" rel="noopener">Открыть на карте ${iconArrow()}</a>`
+        const mediaHtml = curPhoto
+          ? `
+            <div class="media" data-open-lb="${esc(place.id)}">
+              <img src="${esc(curPhoto)}" alt="${esc(place.name)}" loading="lazy" decoding="async" />
+              ${photos.length > 1 ? `<span class="media-counter">${pIdx + 1} / ${photos.length}</span>` : ""}
+              ${
+                photos.length > 1
+                  ? `<button type="button" class="media-nav prev" data-photo-step="-1" data-place-id="${esc(
+                      place.id
+                    )}" aria-label="Предыдущее фото"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                     <button type="button" class="media-nav next" data-photo-step="1" data-place-id="${esc(
+                       place.id
+                     )}" aria-label="Следующее фото"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+                  : ""
+              }
+            </div>
+          `
           : "";
 
+        const pickLabel = IS_CURATE ? (picked ? "В подборке" : "Добавить в подборку") : picked ? "Выбрано" : "Выбрать";
+
         return `
-          <article class="place" data-id="${escapeHtml(place.id)}">
-            ${
-              photos.length
-                ? `<div class="gallery-wrap">
-                    <div class="gallery-track" data-total="${photos.length}">${slidesHtml}</div>
-                    ${countHtml}
-                    ${navHtml}
-                    ${dotsHtml}
-                  </div>`
-                : ""
-            }
-            <div class="place-head">
-              <h2 class="place-name">${escapeHtml(place.name)}</h2>
-              <span class="place-index">${num}</span>
+          <article class="card${IS_CURATE && !picked ? " is-excluded" : ""}" data-card-id="${esc(place.id)}">
+            ${mediaHtml}
+            <div class="card-head">
+              <h2 class="card-name">${esc(place.name)}</h2>
             </div>
-            ${metaParts.length ? `<p class="place-meta">${escapeHtml(metaParts.join(" · "))}</p>` : ""}
-            ${place.why ? `<p class="place-why">${escapeHtml(place.why)}</p>` : ""}
-            <div class="place-actions">
-              <button
-                type="button"
-                class="pick-btn${picked ? " is-picked" : ""}"
-                data-pick-id="${escapeHtml(place.id)}"
-                aria-pressed="${picked ? "true" : "false"}"
-              >
+            ${metaLine ? `<p class="card-meta">${esc(metaLine)}</p>` : ""}
+            ${curateTagsHtml}
+            ${place.why ? `<p class="card-why">${esc(place.why)}</p>` : ""}
+            ${place.order ? `<p class="card-order"><strong>Что попробовать:</strong> ${esc(place.order)}</p>` : ""}
+            <div class="card-actions">
+              <button type="button" class="btn-pick${picked ? " is-selected" : ""}" data-pick-id="${esc(place.id)}" aria-pressed="${picked}">
                 ${picked ? iconCheck() : iconPlus()}
-                <span>${picked ? "Выбрано" : "Хочу сюда"}</span>
+                <span>${pickLabel}</span>
               </button>
-              ${mapHtml}
+              ${
+                place.maps_url
+                  ? `<a class="btn-map" href="${esc(place.maps_url)}" target="_blank" rel="noopener">${iconPin()}<span>Google Maps</span></a>`
+                  : ""
+              }
             </div>
           </article>
         `;
       })
       .join("");
-
-    els.feed.innerHTML = html;
-    bindGalleries();
   }
 
-  function bindGalleries() {
-    els.feed.querySelectorAll(".gallery-wrap").forEach((wrap) => {
-      const track = wrap.querySelector(".gallery-track");
-      const dots = Array.from(wrap.querySelectorAll(".gallery-dot"));
-      const countEl = wrap.querySelector(".gallery-count");
-      const total = Number(track?.dataset.total || "1");
-      if (!track || total <= 1) return;
-
-      wrap.querySelectorAll(".gallery-nav").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const dir = Number(btn.dataset.dir || "1");
-          const w = track.clientWidth || 1;
-          const curr = Math.round(track.scrollLeft / w);
-          const next = (curr + dir + total) % total;
-          track.scrollTo({ left: next * w, behavior: "smooth" });
-        });
-      });
-
-      let raf = 0;
-      track.addEventListener(
-        "scroll",
-        () => {
-          if (raf) return;
-          raf = requestAnimationFrame(() => {
-            raf = 0;
-            const w = track.clientWidth || 1;
-            const active = Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / w)));
-            dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
-            if (countEl) countEl.textContent = `${active + 1} / ${total}`;
-          });
-        },
-        { passive: true }
-      );
-    });
-  }
-
-  function getSelectedPlaces() {
-    const dinner = state.data.dinner.filter((p) => state.selected.dinner.has(p.id));
-    const breakfast = state.data.breakfast.filter((p) => state.selected.breakfast.has(p.id));
+  function getChosen() {
+    const dinner = state.visible.dinner.filter((p) => state.selected.dinner.has(p.id));
+    const breakfast = state.visible.breakfast.filter((p) => state.selected.breakfast.has(p.id));
     return { dinner, breakfast };
   }
 
-  function updateSummary() {
-    const { dinner, breakfast } = getSelectedPlaces();
+  function updateDock() {
+    const { dinner, breakfast } = getChosen();
     const dCount = dinner.length;
     const bCount = breakfast.length;
     const total = dCount + bCount;
 
-    els.dotDinner.textContent = dCount ? String(dCount) : "";
-    els.dotDinner.classList.toggle("has-count", dCount > 0);
-    els.dotBreakfast.textContent = bCount ? String(bCount) : "";
-    els.dotBreakfast.classList.toggle("has-count", bCount > 0);
+    els.countDinner.textContent = dCount ? String(dCount) : "";
+    els.countDinner.classList.toggle("has-val", dCount > 0);
+    els.countBreakfast.textContent = bCount ? String(bCount) : "";
+    els.countBreakfast.classList.toggle("has-val", bCount > 0);
 
-    els.sendBtn.disabled = total === 0;
+    els.dockCta.disabled = total === 0;
+
+    if (IS_CURATE) {
+      els.dockTitle.textContent = total ? `В подборке: ${total}` : "Ничего не отмечено";
+      els.dockSub.textContent = `Ужин: ${dCount} из ${state.visible.dinner.length} · Завтра: ${bCount} из ${state.visible.breakfast.length}`;
+      return;
+    }
 
     if (total === 0) {
-      els.summaryMain.textContent = "Пока ничего не выбрано";
-      els.summarySub.textContent = "Отметь места, куда хочется";
+      els.dockTitle.textContent = "Пока ничего не выбрано";
+      els.dockSub.textContent = "Отметь места, куда хочется";
       return;
     }
 
     if (total === 1) {
       const only = dinner[0] || breakfast[0];
-      els.summaryMain.textContent = only.name;
-      els.summarySub.textContent = dinner.length ? "Сегодня · Ужин" : "Завтра · Завтрак";
+      els.dockTitle.textContent = only.name;
+      els.dockSub.textContent = dinner.length ? "Ужин сегодня" : "Завтра";
       return;
     }
 
     const parts = [];
     if (dCount) parts.push(`Ужин: ${dCount}`);
-    if (bCount) parts.push(`Завтрак: ${bCount}`);
-    els.summaryMain.textContent = parts.join(" · ");
+    if (bCount) parts.push(`Завтра: ${bCount}`);
+    els.dockTitle.textContent = parts.join(" · ");
+    els.dockSub.textContent = [...dinner, ...breakfast].map((p) => p.name).join(", ");
+  }
 
-    const names = [...dinner, ...breakfast].map((p) => p.name);
-    els.summarySub.textContent = names.join(", ");
+  /* Map view (3up places Mode E) */
+  function ensureMap() {
+    if (state.map || typeof L === "undefined") return;
+    state.map = L.map("map", { zoomControl: false, attributionControl: true }).setView([16.054, 108.241], 14);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+    }).addTo(state.map);
+    state.map.on("click", () => {
+      state.activeMapId = null;
+      els.mapInspector.hidden = true;
+      renderMapPins();
+    });
+  }
+
+  function renderMapPins() {
+    if (!state.map || typeof L === "undefined") return;
+    state.markers.forEach((m) => m.remove());
+    state.markers = [];
+
+    const items = state.visible[state.tab] || [];
+    const bounds = [];
+
+    items.forEach((place, idx) => {
+      if (typeof place.lat !== "number" || typeof place.lng !== "number") return;
+      const picked = state.selected[state.tab].has(place.id);
+      const active = state.activeMapId === place.id;
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="place-pin${picked ? " is-selected" : ""}${active ? " is-active" : ""}">${idx + 1}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+      });
+      const marker = L.marker([place.lat, place.lng], { icon }).addTo(state.map);
+      marker.on("click", (ev) => {
+        L.DomEvent.stopPropagation(ev);
+        openMapInspector(place);
+      });
+      state.markers.push(marker);
+      bounds.push([place.lat, place.lng]);
+    });
+
+    if (bounds.length && !state.activeMapId) {
+      state.map.fitBounds(bounds, { padding: [44, 44], maxZoom: 15 });
+    }
+  }
+
+  function openMapInspector(place) {
+    state.activeMapId = place.id;
+    renderMapPins();
+    const picked = state.selected[state.tab].has(place.id);
+    const pickLabel = IS_CURATE ? (picked ? "В подборке" : "Добавить") : picked ? "Выбрано" : "Выбрать";
+    const photo = (place.photos || [])[0] || "";
+    const meta = [place.area, place.hours].filter(Boolean).join(" · ");
+
+    els.mapInspector.innerHTML = `
+      <div class="insp-top">
+        <div>
+          <h3 class="card-name">${esc(place.name)}</h3>
+          <p class="card-meta" style="margin:3px 0 0">${esc(meta)}</p>
+        </div>
+        <button type="button" class="insp-close" id="insp-close" aria-label="Закрыть">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      ${photo ? `<img class="insp-photo" src="${esc(photo)}" alt="${esc(place.name)}" />` : ""}
+      ${place.why ? `<p class="card-why" style="margin-bottom:12px">${esc(place.why)}</p>` : ""}
+      <div class="card-actions" style="padding-top:10px">
+        <button type="button" class="btn-pick${picked ? " is-selected" : ""}" data-pick-id="${esc(place.id)}">
+          ${picked ? iconCheck() : iconPlus()}<span>${pickLabel}</span>
+        </button>
+        ${
+          place.maps_url
+            ? `<a class="btn-map" href="${esc(place.maps_url)}" target="_blank" rel="noopener">${iconPin()}<span>Google Maps</span></a>`
+            : ""
+        }
+      </div>
+    `;
+    els.mapInspector.hidden = false;
+  }
+
+  function setView(nextView) {
+    state.view = nextView;
+    els.viewBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.view === nextView));
+    const isMap = nextView === "map";
+    document.body.classList.toggle("is-map-mode", isMap);
+    els.listView.hidden = isMap;
+    els.mapView.hidden = !isMap;
+
+    if (isMap) {
+      ensureMap();
+      setTimeout(() => {
+        if (state.map) {
+          state.map.invalidateSize();
+          renderMapPins();
+        }
+      }, 60);
+    } else {
+      els.mapInspector.hidden = true;
+      state.activeMapId = null;
+      renderList();
+    }
+  }
+
+  function togglePick(id) {
+    const bucket = state.selected[state.tab];
+    if (bucket.has(id)) bucket.delete(id);
+    else bucket.add(id);
+    persist();
+    updateDock();
+    if (state.view === "list") {
+      renderList();
+    } else {
+      const place = state.visible[state.tab].find((p) => p.id === id);
+      if (place && state.activeMapId === id) openMapInspector(place);
+      else renderMapPins();
+    }
   }
 
   function buildShareText(note) {
-    const { dinner, breakfast } = getSelectedPlaces();
-    const lines = ["Привет! Вот что мне понравилось в Дананге:"];
+    const { dinner, breakfast } = getChosen();
+    const lines = ["Привет! Вот что выбрала в Дананге:"];
     if (dinner.length) {
-      lines.push("", "Сегодня на ужин:");
+      lines.push("", "Ужин сегодня:");
       dinner.forEach((p) => lines.push(`— ${p.name}`));
     }
     if (breakfast.length) {
-      lines.push("", "Завтра на завтрак:");
+      lines.push("", "Завтра:");
       breakfast.forEach((p) => lines.push(`— ${p.name}`));
     }
-    if (note) {
-      lines.push("", note);
-    }
+    if (note) lines.push("", note);
     return lines.join("\n");
   }
 
-  function buildTelegramUrl(note) {
-    const text = buildShareText(note);
-    return `https://t.me/${encodeURIComponent(TG_USERNAME)}?text=${encodeURIComponent(text)}`;
+  function buildTgUrl(note) {
+    return `https://t.me/${encodeURIComponent(TG_USERNAME)}?text=${encodeURIComponent(buildShareText(note))}`;
   }
 
-  async function postPick(payload) {
-    if (!API_URL) return false;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    try {
-      const resp = await fetch(`${API_URL.replace(/\/$/, "")}/api/pick`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
-      if (!resp.ok) return false;
-      const json = await resp.json().catch(() => ({}));
-      return Boolean(json.ok);
-    } catch (_) {
-      clearTimeout(timer);
-      return false;
-    }
-  }
-
-  function renderConfirmList() {
-    const { dinner, breakfast } = getSelectedPlaces();
+  function renderSummaryGroups(targetEl, dinner, breakfast) {
     const groups = [];
     if (dinner.length) {
       groups.push(`
         <div>
-          <p class="confirm-group-label">Сегодня · Ужин</p>
-          <ul class="confirm-items">
-            ${dinner
-              .map((p) => `<li>${escapeHtml(p.name)}${p.area ? ` <span>· ${escapeHtml(p.area)}</span>` : ""}</li>`)
-              .join("")}
-          </ul>
+          <p class="sheet-group-label">Ужин сегодня</p>
+          <ul class="sheet-items">${dinner
+            .map((p) => `<li>${esc(p.name)}${p.area ? ` <span>· ${esc(p.area)}</span>` : ""}</li>`)
+            .join("")}</ul>
         </div>
       `);
     }
     if (breakfast.length) {
       groups.push(`
         <div>
-          <p class="confirm-group-label">Завтра · Завтрак</p>
-          <ul class="confirm-items">
-            ${breakfast
-              .map((p) => `<li>${escapeHtml(p.name)}${p.area ? ` <span>· ${escapeHtml(p.area)}</span>` : ""}</li>`)
-              .join("")}
-          </ul>
+          <p class="sheet-group-label">Завтра</p>
+          <ul class="sheet-items">${breakfast
+            .map((p) => `<li>${esc(p.name)}${p.area ? ` <span>· ${esc(p.area)}</span>` : ""}</li>`)
+            .join("")}</ul>
         </div>
       `);
     }
-    els.confirmList.innerHTML = groups.join("");
+    targetEl.innerHTML = groups.join("");
   }
 
-  async function handleSendSelection() {
-    const { dinner, breakfast } = getSelectedPlaces();
+  async function postJson(path, payload) {
+    if (!API_URL) return false;
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const resp = await fetch(`${API_URL.replace(/\/$/, "")}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal,
+      });
+      clearTimeout(t);
+      if (!resp.ok) return false;
+      const json = await resp.json().catch(() => ({}));
+      return Boolean(json.ok);
+    } catch (_) {
+      clearTimeout(t);
+      return false;
+    }
+  }
+
+  async function handleDockCta() {
+    const { dinner, breakfast } = getChosen();
     if (!dinner.length && !breakfast.length) return;
 
-    els.sendBtn.disabled = true;
-    const prevLabel = els.sendBtn.textContent;
-    els.sendBtn.textContent = "Отправляю...";
+    if (IS_CURATE) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const q = new URLSearchParams();
+      if (dinner.length && dinner.length < state.all.dinner.length) {
+        q.set("d", dinner.map((p) => p.code).join(","));
+      }
+      if (breakfast.length && breakfast.length < state.all.breakfast.length) {
+        q.set("b", breakfast.map((p) => p.code).join(","));
+      }
+      const shareUrl = q.toString() ? `${base}?${q.toString()}` : base;
 
-    const payload = {
+      els.curateUrlBox.textContent = shareUrl;
+      els.curatePreviewLink.href = shareUrl;
+      renderSummaryGroups(els.curateSummaryList, dinner, breakfast);
+
+      els.sheetClient.hidden = true;
+      els.sheetCurate.hidden = false;
+      els.sheetBackdrop.hidden = false;
+      document.body.classList.add("no-scroll");
+
+      postJson("/api/curate", {
+        dinner_ids: dinner.map((p) => p.id),
+        breakfast_ids: breakfast.map((p) => p.id),
+        dinner_names: dinner.map((p) => p.name),
+        breakfast_names: breakfast.map((p) => p.name),
+        share_url: shareUrl,
+      });
+      return;
+    }
+
+    els.dockCta.disabled = true;
+    const prev = els.dockCta.textContent;
+    els.dockCta.textContent = "Отправляю...";
+
+    const ok = await postJson("/api/pick", {
       dinner: dinner.map((p) => ({ id: p.id, name: p.name, area: p.area, maps_url: p.maps_url })),
       breakfast: breakfast.map((p) => ({ id: p.id, name: p.name, area: p.area, maps_url: p.maps_url })),
       note: "",
       is_update: false,
-    };
+    });
 
-    const ok = await postPick(payload);
-    state.lastSentOk = ok;
+    els.dockCta.textContent = prev;
+    els.dockCta.disabled = false;
 
-    els.sendBtn.textContent = prevLabel;
-    els.sendBtn.disabled = false;
-
-    renderConfirmList();
+    renderSummaryGroups(els.sheetList, dinner, breakfast);
     els.noteInput.value = "";
     els.noteStatus.hidden = true;
-    els.tgLink.href = buildTelegramUrl("");
+    els.tgLink.href = buildTgUrl("");
 
     if (ok) {
-      els.confirmTitle.textContent = "Выбор отправлен";
-      els.confirmLead.textContent = "Список уже у меня. Если хочешь, допиши ниже, во сколько тебе удобно, или напиши в Telegram.";
+      els.sheetTitle.textContent = "Выбор отправлен";
+      els.sheetLead.textContent = "Список уже у меня. Если хочешь, допиши ниже, во сколько удобно, или напиши в Telegram.";
       els.tgLink.textContent = "Написать в Telegram";
       els.tgLink.classList.remove("is-primary");
       els.noteForm.hidden = false;
-      els.copyBtn.hidden = true;
+      els.copyChoiceBtn.hidden = true;
     } else {
-      els.confirmTitle.textContent = "Выбор готов";
-      els.confirmLead.textContent = "Нажми кнопку ниже — откроется Telegram с уже готовым сообщением.";
+      els.sheetTitle.textContent = "Выбор готов";
+      els.sheetLead.textContent = "Нажми кнопку ниже — откроется Telegram с уже готовым сообщением.";
       els.tgLink.textContent = "Отправить выбор в Telegram";
       els.tgLink.classList.add("is-primary");
       els.noteForm.hidden = true;
-      els.copyBtn.hidden = false;
+      els.copyChoiceBtn.hidden = false;
     }
 
-    els.confirmBackdrop.hidden = false;
+    els.sheetCurate.hidden = true;
+    els.sheetClient.hidden = false;
+    els.sheetBackdrop.hidden = false;
     document.body.classList.add("no-scroll");
   }
 
-  function closeConfirm() {
-    els.confirmBackdrop.hidden = true;
-    document.body.classList.remove("no-scroll");
+  function closeSheet() {
+    els.sheetBackdrop.hidden = true;
+    if (state.view !== "map") document.body.classList.remove("no-scroll");
   }
 
-  function openLightbox(placeId, startIdx) {
-    const all = [...state.data.dinner, ...state.data.breakfast];
-    const place = all.find((p) => p.id === placeId);
+  /* Lightbox */
+  function openLightbox(placeId) {
+    const place = [...state.visible.dinner, ...state.visible.breakfast].find((p) => p.id === placeId);
     if (!place || !place.photos.length) return;
-
-    const total = place.photos.length;
-    els.lightboxCaption.textContent = place.name;
-    els.lightboxCounter.textContent = `${startIdx + 1} / ${total}`;
-    els.lightboxTrack.innerHTML = place.photos
-      .map(
-        (src, i) => `
-          <div class="lightbox-slide">
-            <img src="${escapeHtml(src)}" alt="${escapeHtml(place.name)} — фото ${i + 1}" />
-          </div>
-        `
-      )
-      .join("");
-
+    state.lightbox = { place, idx: state.photoIdx[placeId] || 0 };
+    renderLightbox();
     els.lightbox.hidden = false;
     document.body.classList.add("no-scroll");
+  }
 
-    requestAnimationFrame(() => {
-      const w = els.lightboxTrack.clientWidth || window.innerWidth;
-      els.lightboxTrack.scrollTo({ left: startIdx * w, behavior: "auto" });
-    });
-
-    els.lightboxTrack.onscroll = () => {
-      const w = els.lightboxTrack.clientWidth || 1;
-      const idx = Math.min(total - 1, Math.max(0, Math.round(els.lightboxTrack.scrollLeft / w)));
-      els.lightboxCounter.textContent = `${idx + 1} / ${total}`;
-    };
+  function renderLightbox() {
+    const { place, idx } = state.lightbox;
+    if (!place) return;
+    const total = place.photos.length;
+    els.lightboxImg.src = place.photos[idx];
+    els.lightboxImg.alt = place.name;
+    els.lightboxCounter.textContent = `${idx + 1} / ${total}`;
+    els.lightboxCaption.textContent = place.name;
+    els.lbPrev.hidden = total <= 1;
+    els.lbNext.hidden = total <= 1;
   }
 
   function closeLightbox() {
     els.lightbox.hidden = true;
-    document.body.classList.remove("no-scroll");
+    if (state.view !== "map") document.body.classList.remove("no-scroll");
   }
 
-  // Event bindings
-  els.tabButtons.forEach((btn) => {
+  /* Events */
+  els.tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const next = btn.dataset.tab;
       if (!next || next === state.tab) return;
       state.tab = next;
-      els.tabButtons.forEach((b) => {
-        const active = b.dataset.tab === next;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", active ? "true" : "false");
+      state.activeMapId = null;
+      els.mapInspector.hidden = true;
+      els.tabBtns.forEach((b) => {
+        const a = b.dataset.tab === next;
+        b.classList.toggle("is-active", a);
+        b.setAttribute("aria-selected", a ? "true" : "false");
       });
-      renderFeed();
-      const tabsTop = els.tabsWrap.offsetTop;
-      if (window.scrollY > tabsTop) {
-        window.scrollTo({ top: Math.max(0, tabsTop - 4), behavior: "smooth" });
+      if (state.view === "list") {
+        renderList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        renderMapPins();
       }
     });
   });
 
-  els.feed.addEventListener("click", (e) => {
-    const pickBtn = e.target.closest("[data-pick-id]");
-    if (pickBtn) {
-      const id = pickBtn.dataset.pickId;
-      const bucket = state.selected[state.tab];
-      const willPick = !bucket.has(id);
-      if (willPick) bucket.add(id);
-      else bucket.delete(id);
+  els.viewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => setView(btn.dataset.view));
+  });
 
-      pickBtn.classList.toggle("is-picked", willPick);
-      pickBtn.setAttribute("aria-pressed", willPick ? "true" : "false");
-      pickBtn.innerHTML = `${willPick ? iconCheck() : iconPlus()}<span>${willPick ? "Выбрано" : "Хочу сюда"}</span>`;
-      persistSelection();
-      updateSummary();
+  els.listView.addEventListener("click", (e) => {
+    const stepBtn = e.target.closest("[data-photo-step]");
+    if (stepBtn) {
+      e.stopPropagation();
+      const id = stepBtn.dataset.placeId;
+      const step = Number(stepBtn.dataset.photoStep || "1");
+      const place = state.visible[state.tab].find((p) => p.id === id);
+      if (!place || place.photos.length <= 1) return;
+      const curr = state.photoIdx[id] || 0;
+      state.photoIdx[id] = (curr + step + place.photos.length) % place.photos.length;
+      renderList();
       return;
     }
 
-    const slide = e.target.closest(".gallery-slide");
-    if (slide) {
-      openLightbox(slide.dataset.placeId, Number(slide.dataset.photoIdx || "0"));
+    const pickBtn = e.target.closest("[data-pick-id]");
+    if (pickBtn) {
+      togglePick(pickBtn.dataset.pickId);
+      return;
+    }
+
+    const media = e.target.closest("[data-open-lb]");
+    if (media) {
+      openLightbox(media.dataset.openLb);
     }
   });
 
-  els.sendBtn.addEventListener("click", handleSendSelection);
-  els.closeConfirm.addEventListener("click", closeConfirm);
-  els.confirmBackdrop.addEventListener("click", (e) => {
-    if (e.target === els.confirmBackdrop) closeConfirm();
+  els.mapInspector.addEventListener("click", (e) => {
+    if (e.target.closest("#insp-close")) {
+      els.mapInspector.hidden = true;
+      state.activeMapId = null;
+      renderMapPins();
+      return;
+    }
+    const pickBtn = e.target.closest("[data-pick-id]");
+    if (pickBtn) togglePick(pickBtn.dataset.pickId);
+  });
+
+  els.dockCta.addEventListener("click", handleDockCta);
+  els.closeSheet.addEventListener("click", closeSheet);
+  els.closeCurateSheet.addEventListener("click", closeSheet);
+  els.sheetBackdrop.addEventListener("click", (e) => {
+    if (e.target === els.sheetBackdrop) closeSheet();
+  });
+
+  els.curateCopyBtn.addEventListener("click", async () => {
+    const url = els.curateUrlBox.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(url);
+      els.curateCopyBtn.textContent = "Ссылка скопирована";
+      setTimeout(() => (els.curateCopyBtn.textContent = "Скопировать ссылку"), 2000);
+    } catch (_) {}
   });
 
   els.noteForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const note = els.noteInput.value.trim();
     if (!note) return;
-
-    els.noteSendBtn.disabled = true;
-    const { dinner, breakfast } = getSelectedPlaces();
-    const ok = await postPick({
+    els.noteBtn.disabled = true;
+    const { dinner, breakfast } = getChosen();
+    const ok = await postJson("/api/pick", {
       dinner: dinner.map((p) => ({ id: p.id, name: p.name, area: p.area, maps_url: p.maps_url })),
       breakfast: breakfast.map((p) => ({ id: p.id, name: p.name, area: p.area, maps_url: p.maps_url })),
       note,
       is_update: true,
     });
-    els.noteSendBtn.disabled = false;
-    els.tgLink.href = buildTelegramUrl(note);
-
+    els.noteBtn.disabled = false;
+    els.tgLink.href = buildTgUrl(note);
     els.noteStatus.hidden = false;
-    if (ok) {
-      els.noteStatus.textContent = "Получил, спасибо.";
-      els.noteInput.value = "";
-    } else {
-      els.noteStatus.textContent = "Текст добавлен в кнопку Telegram ниже.";
-    }
+    els.noteStatus.textContent = ok ? "Получил, спасибо." : "Добавлено в кнопку Telegram ниже.";
+    if (ok) els.noteInput.value = "";
   });
 
-  els.copyBtn.addEventListener("click", async () => {
+  els.copyChoiceBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(buildShareText(els.noteInput.value.trim()));
-      els.copyBtn.textContent = "Скопировано";
-      setTimeout(() => {
-        els.copyBtn.textContent = "Скопировать выбор";
-      }, 2000);
+      els.copyChoiceBtn.textContent = "Скопировано";
+      setTimeout(() => (els.copyChoiceBtn.textContent = "Скопировать выбор"), 2000);
     } catch (_) {}
   });
 
   els.lightboxClose.addEventListener("click", closeLightbox);
-  els.lightbox.addEventListener("click", (e) => {
-    if (e.target === els.lightbox) closeLightbox();
+  els.lbPrev.addEventListener("click", () => {
+    const p = state.lightbox.place;
+    if (!p) return;
+    state.lightbox.idx = (state.lightbox.idx - 1 + p.photos.length) % p.photos.length;
+    renderLightbox();
+  });
+  els.lbNext.addEventListener("click", () => {
+    const p = state.lightbox.place;
+    if (!p) return;
+    state.lightbox.idx = (state.lightbox.idx + 1) % p.photos.length;
+    renderLightbox();
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!els.lightbox.hidden) closeLightbox();
-      else if (!els.confirmBackdrop.hidden) closeConfirm();
+      else if (!els.sheetBackdrop.hidden) closeSheet();
     }
   });
 
-  // Sticky border observer (no scroll listener)
-  if ("IntersectionObserver" in window) {
-    const sentinel = document.createElement("div");
-    sentinel.style.height = "1px";
-    els.tabsWrap.parentNode.insertBefore(sentinel, els.tabsWrap);
-    new IntersectionObserver(
-      ([entry]) => {
-        els.tabsWrap.classList.toggle("is-stuck", !entry.isIntersecting);
-      },
-      { threshold: 0 }
-    ).observe(sentinel);
-  }
-
   async function init() {
-    restoreSelection();
+    setupModeCopy();
     try {
-      const resp = await fetch("./data/places.json?v=3", { cache: "no-store" });
+      const resp = await fetch("./data/places.json?v=4", { cache: "no-store" });
       const raw = await resp.json();
-      state.data = normalizeData(raw);
+      state.all.dinner = raw.dinner || [];
+      state.all.breakfast = raw.breakfast || [];
+      applyUrlFilter();
 
-      // Prune stale IDs
-      const validDinner = new Set(state.data.dinner.map((p) => p.id));
-      const validBreakfast = new Set(state.data.breakfast.map((p) => p.id));
-      state.selected.dinner = new Set([...state.selected.dinner].filter((id) => validDinner.has(id)));
-      state.selected.breakfast = new Set([...state.selected.breakfast].filter((id) => validBreakfast.has(id)));
-      persistSelection();
+      const restored = restore();
+      if (IS_CURATE && !restored) {
+        // Default all 12 checked in Kostya's curation mode so he just unchecks what he doesn't want
+        state.selected.dinner = new Set(state.visible.dinner.map((p) => p.id));
+        state.selected.breakfast = new Set(state.visible.breakfast.map((p) => p.id));
+      } else {
+        const vd = new Set(state.visible.dinner.map((p) => p.id));
+        const vb = new Set(state.visible.breakfast.map((p) => p.id));
+        state.selected.dinner = new Set([...state.selected.dinner].filter((id) => vd.has(id)));
+        state.selected.breakfast = new Set([...state.selected.breakfast].filter((id) => vb.has(id)));
+      }
+      persist();
 
-      renderFeed();
-      updateSummary();
+      renderList();
+      updateDock();
     } catch (_) {
-      els.feed.innerHTML = `<p class="state-msg">Не удалось загрузить список мест. Обнови страницу.</p>`;
+      els.listView.innerHTML = `<p class="state-msg">Не удалось загрузить список. Обнови страницу.</p>`;
     }
   }
 

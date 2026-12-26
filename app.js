@@ -997,7 +997,7 @@
     applyStaticCopy();
 
     try {
-      const r = await fetch("./data/places.json?v=18", { cache: "no-store" });
+      const r = await fetch("./data/places.json?v=19", { cache: "no-store" });
       const raw = await r.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];

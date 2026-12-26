@@ -137,7 +137,7 @@
   function setupModeCopy() {
     if (!IS_CURATE) return;
     document.title = "Отбор мест · Дананг";
-    els.heroMeta.textContent = "Личный отбор · свежие места 2025–2026";
+    els.heroMeta.textContent = "Личный отбор · 17 мест (10 свежих трендов сверху)";
     els.heroTitle.textContent = "Отбери места для Вероники";
     els.heroSub.textContent = "Выключи лишнее и нажми «Получить ссылку» — Вероника увидит только отмеченные точки без чеков и тегов.";
     els.dockCta.textContent = "Получить ссылку";
@@ -173,7 +173,7 @@
         const mediaHtml = curPhoto
           ? `
             <div class="media" data-open-lb="${esc(place.id)}">
-              <img src="${esc(curPhoto)}" alt="${esc(place.name)}" loading="lazy" decoding="async" />
+              <img src="${esc(curPhoto)}" alt="${esc(place.name)}" loading="${pIdx === 0 ? "eager" : "lazy"}" decoding="async" />
               ${photos.length > 1 ? `<span class="media-counter">${pIdx + 1} / ${photos.length}</span>` : ""}
               ${
                 photos.length > 1
@@ -684,7 +684,7 @@
   async function init() {
     setupModeCopy();
     try {
-      const resp = await fetch("./data/places.json?v=4", { cache: "no-store" });
+      const resp = await fetch("./data/places.json?v=6", { cache: "no-store" });
       const raw = await resp.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];

@@ -2,8 +2,8 @@
   const CFG = window.SITE_CONFIG || {};
   const API_URL = CFG.apiUrl || "";
   const TG_USERNAME = CFG.tgUsername || "ranopostarel";
-  const STORAGE_KEY = "danang_spots_v61_pick";
-  const CURATE_KEY = "danang_spots_v61_curate";
+  const STORAGE_KEY = "danang_spots_v7_pick";
+  const CURATE_KEY = "danang_spots_v7_curate";
 
   const params = new URLSearchParams(window.location.search);
   const IS_CURATE = params.get("curate") === "1" || params.get("edit") === "1";
@@ -145,14 +145,15 @@
     const pickTxt = IS_CURATE ? (picked ? "✓ В подборке" : "+ Добавить") : picked ? "✓ Выбрано" : "Хочу сюда";
     const pickCls = picked ? "b pri" : "b soft";
 
-    const dotsHtml = photos.length > 1
-      ? `<div class="pdots">${photos.map((_, i) => `<span class="pdot${i === pIdx ? " on" : ""}"></span>`).join("")}</div>`
+    const barsHtml = photos.length > 1
+      ? `<div class="pbars">${photos.map((_, i) => `<span class="pbar${i === pIdx ? " on" : ""}"></span>`).join("")}</div>`
       : "";
 
-    const navHtml = photos.length > 1
-      ? `<button type="button" class="pnav prev" data-step="-1" data-pid="${esc(place.id)}" data-slot="${slot}" aria-label="Предыдущее фото">‹</button>
-         <button type="button" class="pnav next" data-step="1" data-pid="${esc(place.id)}" data-slot="${slot}" aria-label="Следующее фото">›</button>`
-      : "";
+    const tapsHtml = photos.length > 1
+      ? `<button type="button" class="ptap prev" data-step="-1" data-pid="${esc(place.id)}" data-slot="${slot}" aria-label="Предыдущее фото"></button>
+         <button type="button" class="ptap mid" data-lb="${esc(place.id)}" aria-label="Открыть фото"></button>
+         <button type="button" class="ptap next" data-step="1" data-pid="${esc(place.id)}" data-slot="${slot}" aria-label="Следующее фото"></button>`
+      : `<button type="button" class="ptap mid" style="left:0;width:100%" data-lb="${esc(place.id)}" aria-label="Открыть фото"></button>`;
 
     const curateTags = IS_CURATE && place.curate && Array.isArray(place.curate.badges) && place.curate.badges.length
       ? `<div class="ctags">${place.curate.badges.map((b) => `<span class="ctag">${esc(b.label)}</span>`).join("")}</div>`
@@ -162,22 +163,18 @@
 
     return `
       <div class="card${IS_CURATE && !picked ? " is-excluded" : ""}" data-id="${esc(place.id)}" data-slot="${slot}">
-        <div class="media" data-lb="${esc(place.id)}">
+        <div class="media">
           ${photo ? `<img src="${esc(photo)}" alt="${esc(place.name)}" loading="${pIdx === 0 ? "eager" : "lazy"}" decoding="async">` : ""}
+          ${barsHtml}
+          ${tapsHtml}
           ${photos.length > 1 ? `<span class="pcount">${pIdx + 1} / ${photos.length}</span>` : ""}
-          ${navHtml}
-          ${dotsHtml}
         </div>
         <div class="body">
           <p class="when">${esc(when)}</p>
           <h3>${esc(place.name)}</h3>
           ${curateTags}
           <p class="meta"><b>${esc(place.area)}</b> · ${esc(metaDesc)}</p>
-          <p class="hrs"><span class="d">${dayLbl}</span> <b>${esc(timeStr)}</b>${
-            place.maps_url
-              ? ` <span class="srcw"><a href="${esc(place.maps_url)}" target="_blank" rel="noopener">Google Maps</a></span>`
-              : ""
-          }</p>
+          <p class="hrs"><span class="d">${dayLbl}</span> <b>${esc(timeStr)}</b></p>
           <div class="acts">
             <button type="button" class="${pickCls}" data-pick="${esc(place.id)}" data-slot="${slot}" aria-pressed="${picked}">${pickTxt}</button>
             ${place.maps_url ? `<a class="b" href="${esc(place.maps_url)}" target="_blank" rel="noopener">Карта</a>` : ""}
@@ -344,18 +341,22 @@
     }
 
     if (scroll) {
-      const top = els.tabsBar.offsetTop;
-      if (window.scrollY > top) window.scrollTo(0, top);
+      // Always compute static anchor from non-sticky sentinel (never sticky .tabsBar.offsetTop!)
+      const anchorTop = els.sentinel ? els.sentinel.offsetTop : (document.querySelector(".top")?.offsetHeight || 0);
+      if (id === "map" || window.scrollY > anchorTop) {
+        window.scrollTo(0, anchorTop);
+      }
     }
   }
 
-  /* Map */
+  /* Map — reliable monochrome-styled Google Maps tiles */
   function ensureMap() {
     if (state.map || typeof L === "undefined") return;
     state.map = L.map("map", { zoomControl: false, attributionControl: true }).setView([16.058, 108.238], 13);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+      subdomains: ["0", "1", "2", "3"],
       maxZoom: 19,
-      attribution: "&copy; OpenStreetMap",
+      attribution: "&copy; Google",
     }).addTo(state.map);
     state.map.on("click", () => {
       els.mapInsp.hidden = true;
@@ -715,7 +716,7 @@
     }
 
     try {
-      const r = await fetch("./data/places.json?v=14", { cache: "no-store" });
+      const r = await fetch("./data/places.json?v=15", { cache: "no-store" });
       const raw = await r.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];
@@ -737,16 +738,19 @@
       updateDock();
       showTab((location.hash || "#sat").slice(1), false);
 
-      if ("IntersectionObserver" in window && els.tabsBar) {
+      if (els.tabsBar) {
         const sentinel = document.createElement("div");
         sentinel.style.height = "1px";
         els.tabsBar.parentNode.insertBefore(sentinel, els.tabsBar);
-        new IntersectionObserver(
-          ([entry]) => {
-            els.tabsBar.classList.toggle("is-stuck", !entry.isIntersecting);
-          },
-          { threshold: 0, rootMargin: "-1px 0px 0px 0px" }
-        ).observe(sentinel);
+        els.sentinel = sentinel;
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(
+            ([entry]) => {
+              els.tabsBar.classList.toggle("is-stuck", !entry.isIntersecting);
+            },
+            { threshold: 0, rootMargin: "-1px 0px 0px 0px" }
+          ).observe(sentinel);
+        }
       }
     } catch (_) {
       els.sat.innerHTML = `<p class="cnt" style="padding:24px 18px">Не удалось загрузить список. Обнови страницу.</p>`;

@@ -40,9 +40,9 @@ a {
   color: var(--ink);
 }
 
-/* Header — exact weekend-bkk-1912 geometry */
+/* Header — exact weekend-bkk-1912 geometry (compact for 844px first-card fit) */
 .top {
-  padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 6px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 4px;
   max-width: 720px;
   margin: 0 auto;
 }
@@ -178,14 +178,14 @@ main {
 
 /* Variant header (А / Б) — exact weekend-bkk-1912 */
 .var {
-  margin: 14px 0 26px;
+  margin: 8px 0 22px;
 }
 
 .vh {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  padding: 0 18px 12px;
+  padding: 0 18px 10px;
 }
 
 .vl {
@@ -253,7 +253,7 @@ main {
 
 .media {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 4.35;
   background: #dfe2e7;
   overflow: hidden;
   cursor: pointer;
@@ -282,66 +282,61 @@ main {
   pointer-events: none;
 }
 
-.pcount {
+/* Clean invisible 48px+ tap zones for iOS-style photo browsing (no white circles over photos) */
+.ptap {
   position: absolute;
-  right: 8px;
-  top: 8px;
-  z-index: 2;
-  font-size: 11px;
-  font-weight: 600;
-  color: #fff;
-  background: rgba(15, 17, 20, 0.56);
-  padding: 3px 8px;
-  border-radius: 999px;
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-
-.pnav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
+  bottom: 0;
   z-index: 3;
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
   border: 0;
-  background: rgba(255, 255, 255, 0.84);
-  color: var(--ink);
-  font-size: 16px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
+  background: transparent;
+  padding: 0;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 
-.pnav.prev { left: 8px; }
-.pnav.next { right: 8px; }
-.pnav:active { transform: translateY(-50%) scale(0.92); }
+.ptap.prev { left: 0; width: 32%; }
+.ptap.mid { left: 32%; width: 36%; }
+.ptap.next { right: 0; width: 32%; }
 
-.pdots {
+/* Delicate top story-bar indicator for multi-photo galleries */
+.pbars {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 10px;
-  z-index: 2;
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  z-index: 4;
   display: flex;
-  justify-content: center;
   gap: 4px;
   pointer-events: none;
 }
 
-.pdot {
-  width: 5px;
-  height: 5px;
+.pbar {
+  flex: 1;
+  height: 2.5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.38);
+  transition: background-color 0.2s ease;
 }
 
-.pdot.on {
-  width: 14px;
-  background: #fff;
+.pbar.on {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.pcount {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(15, 17, 20, 0.54);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
 .body {
@@ -544,6 +539,25 @@ main {
   width: 100%;
   height: 100%;
   z-index: 1;
+}
+
+/* Soft monochrome tone on Google Maps tiles + attribution moved top-right so it never collides with .map-insp */
+.map-canvas .leaflet-tile-pane {
+  filter: saturate(0.24) contrast(1.03);
+}
+
+.map-canvas .leaflet-bottom.leaflet-right {
+  bottom: auto;
+  top: 8px;
+  right: 8px;
+}
+
+.map-canvas .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  color: var(--mut);
 }
 
 .pin {

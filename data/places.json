@@ -6,15 +6,16 @@
       "name": "M45 Rooftop Bar & Omakase",
       "area": "Hải Châu / Han River (45 этаж)",
       "cuisine": "омакасе · 45 этаж",
-      "hours": "Сегодня 17:00–01:00 (кухня до 22:30)",
-      "why": "Руфтоп на 45 этаже с круговой панорамой реки Хан и моста Дракона: камерная стойка с японским омакасе и сильные авторские коктейли до часу ночи.",
+      "hours": "Сегодня 17:00–01:00",
+      "why": "Руфтоп на 45 этаже с круговой панорамой реки Хан и моста Дракона: камерная стойка с японским омакасе и сильные авторские коктейли до часу ночи (кухня до 22:30).",
       "order": "Сезонный омакасе-сет или Wagyu omakase + японские авторские коктейли на закате.",
       "maps_url": "https://www.google.com/maps/search/?api=1&query=M45+Rooftop+Bar+%26+Omakase%2C+58+Bach+Dang%2C+Hai+Chau%2C+Da+Nang%2C+Vietnam",
       "lat": 16.0725142,
       "lng": 108.2245568,
       "photos": [
         "./assets/m45-omakase_1.jpg",
-        "./assets/m45-omakase_2.jpg"
+        "./assets/m45-omakase_2.jpg",
+        "./assets/m45-omakase_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -46,7 +47,9 @@
       "lat": 16.0474663,
       "lng": 108.2350925,
       "photos": [
-        "./assets/westwood-kitchen_1.jpg"
+        "./assets/westwood-kitchen_1.jpg",
+        "./assets/westwood-kitchen_2.jpg",
+        "./assets/westwood-kitchen_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -172,7 +175,9 @@
       "lat": 16.0301883,
       "lng": 108.2380423,
       "photos": [
-        "./assets/si-dining_1.jpg"
+        "./assets/si-dining_1.jpg",
+        "./assets/si-dining_2.jpg",
+        "./assets/si-dining_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -201,7 +206,8 @@
       "lng": 108.2395581,
       "photos": [
         "./assets/nen-danang_1.jpg",
-        "./assets/nen-danang_2.jpg"
+        "./assets/nen-danang_2.jpg",
+        "./assets/nen-danang_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -229,7 +235,9 @@
       "lat": 16.0426746,
       "lng": 108.2454296,
       "photos": [
-        "./assets/le-comptoir_1.jpg"
+        "./assets/le-comptoir_1.jpg",
+        "./assets/le-comptoir_2.jpg",
+        "./assets/le-comptoir_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -257,7 +265,9 @@
       "lat": 16.0701673,
       "lng": 108.2242232,
       "photos": [
-        "./assets/olivias-prime_1.jpg"
+        "./assets/olivias-prime_1.jpg",
+        "./assets/olivias-prime_2.jpg",
+        "./assets/olivias-prime_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -289,7 +299,10 @@
       "lat": 16.0692429,
       "lng": 108.2364332,
       "photos": [
-        "./assets/myoshi-tempura-wine_1.jpg"
+        "./assets/myoshi-tempura-wine_1.jpg",
+        "./assets/myoshi-tempura-wine_2.jpg",
+        "./assets/myoshi-tempura-wine_3.jpg",
+        "./assets/myoshi-tempura-wine_4.jpg"
       ],
       "curate": {
         "badges": [
@@ -319,7 +332,9 @@
       "lat": 16.0370257,
       "lng": 108.2470597,
       "photos": [
-        "./assets/anjoy-bistro_1.jpg"
+        "./assets/anjoy-bistro_1.jpg",
+        "./assets/anjoy-bistro_2.jpg",
+        "./assets/anjoy-bistro_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -351,7 +366,9 @@
       "lat": 16.0470279,
       "lng": 108.2464341,
       "photos": [
-        "./assets/puna-specialty-coffee_1.jpg"
+        "./assets/puna-specialty-coffee_1.jpg",
+        "./assets/puna-specialty-coffee_2.jpg",
+        "./assets/puna-specialty-coffee_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -383,7 +400,10 @@
       "lat": 16.0456625,
       "lng": 108.2447527,
       "photos": [
-        "./assets/o2o-first-roast_1.jpg"
+        "./assets/o2o-first-roast_1.jpg",
+        "./assets/o2o-first-roast_2.jpg",
+        "./assets/o2o-first-roast_3.jpg",
+        "./assets/o2o-first-roast_4.jpg"
       ],
       "curate": {
         "badges": [
@@ -411,7 +431,9 @@
       "lat": 16.0572711,
       "lng": 108.2157013,
       "photos": [
-        "./assets/jam-space-cafe_1.jpg"
+        "./assets/jam-space-cafe_1.jpg",
+        "./assets/jam-space-cafe_2.jpg",
+        "./assets/jam-space-cafe_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -439,7 +461,10 @@
       "lat": 16.0838483,
       "lng": 108.2476509,
       "photos": [
-        "./assets/chibe-cafe-dining_1.jpg"
+        "./assets/chibe-cafe-dining_1.jpg",
+        "./assets/chibe-cafe-dining_2.jpg",
+        "./assets/chibe-cafe-dining_3.jpg",
+        "./assets/chibe-cafe-dining_4.jpg"
       ],
       "curate": {
         "badges": [
@@ -471,7 +496,9 @@
       "lat": 16.0683968,
       "lng": 108.2425161,
       "photos": [
-        "./assets/oslow-coffee_1.jpg"
+        "./assets/oslow-coffee_1.jpg",
+        "./assets/oslow-coffee_2.jpg",
+        "./assets/oslow-coffee_3.jpg"
       ],
       "curate": {
         "badges": [

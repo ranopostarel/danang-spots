@@ -555,7 +555,7 @@
   async function init() {
     restoreSelection();
     try {
-      const resp = await fetch("./data/places.json?v=1", { cache: "no-store" });
+      const resp = await fetch("./data/places.json?v=3", { cache: "no-store" });
       const raw = await resp.json();
       state.data = normalizeData(raw);
 

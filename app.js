@@ -716,7 +716,7 @@
     }
 
     try {
-      const r = await fetch("./data/places.json?v=15", { cache: "no-store" });
+      const r = await fetch("./data/places.json?v=16", { cache: "no-store" });
       const raw = await r.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];

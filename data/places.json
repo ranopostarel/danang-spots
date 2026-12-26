@@ -301,8 +301,7 @@
       "photos": [
         "./assets/myoshi-tempura-wine_1.jpg",
         "./assets/myoshi-tempura-wine_2.jpg",
-        "./assets/myoshi-tempura-wine_3.jpg",
-        "./assets/myoshi-tempura-wine_4.jpg"
+        "./assets/myoshi-tempura-wine_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -402,8 +401,7 @@
       "photos": [
         "./assets/o2o-first-roast_1.jpg",
         "./assets/o2o-first-roast_2.jpg",
-        "./assets/o2o-first-roast_3.jpg",
-        "./assets/o2o-first-roast_4.jpg"
+        "./assets/o2o-first-roast_3.jpg"
       ],
       "curate": {
         "badges": [
@@ -433,7 +431,8 @@
       "photos": [
         "./assets/jam-space-cafe_1.jpg",
         "./assets/jam-space-cafe_2.jpg",
-        "./assets/jam-space-cafe_3.jpg"
+        "./assets/jam-space-cafe_3.jpg",
+        "./assets/jam-space-cafe_4.jpg"
       ],
       "curate": {
         "badges": [

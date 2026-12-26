@@ -2,18 +2,32 @@
   const CFG = window.SITE_CONFIG || {};
   const API_URL = CFG.apiUrl || "";
   const TG_USERNAME = CFG.tgUsername || "ranopostarel";
-  const STORAGE_KEY = "danang_spots_v2_pick";
-  const CURATE_KEY = "danang_spots_v2_curate";
+  const STORAGE_KEY = "danang_spots_v4_pick";
+  const CURATE_KEY = "danang_spots_v4_curate";
 
   const params = new URLSearchParams(window.location.search);
   const IS_CURATE = params.get("curate") === "1" || params.get("edit") === "1";
+
+  const SECTION_META = {
+    dinner: {
+      mark: "26",
+      title: "Ужин сегодня",
+      sub: "живой огонь · винные бистро · ручная паста · темпура",
+      dayPrefix: "Сб 26.12",
+    },
+    breakfast: {
+      mark: "27",
+      title: "Завтра днём",
+      sub: "бранчи весь день · микро-обжарня · винил · у океана",
+      dayPrefix: "Вс 27.12",
+    },
+  };
 
   const state = {
     tab: "dinner",
     view: "list",
     all: { dinner: [], breakfast: [] },
     visible: { dinner: [], breakfast: [] },
-    // In client mode: chosen by Veronika. In curate mode: kept by Kostya.
     selected: { dinner: new Set(), breakfast: new Set() },
     photoIdx: {},
     map: null,
@@ -23,13 +37,17 @@
   };
 
   const els = {
-    heroMeta: document.getElementById("hero-meta"),
     heroTitle: document.getElementById("hero-title"),
     heroSub: document.getElementById("hero-sub"),
-    tabBtns: Array.from(document.querySelectorAll(".seg-btn")),
+    tabBtns: [document.getElementById("tab-dinner"), document.getElementById("tab-breakfast")],
+    toggleMap: document.getElementById("toggle-map"),
+    mapBtnLabel: document.getElementById("map-btn-label"),
+    mapBtnSub: document.getElementById("map-btn-sub"),
     countDinner: document.getElementById("count-dinner"),
     countBreakfast: document.getElementById("count-breakfast"),
-    viewBtns: Array.from(document.querySelectorAll(".view-btn")),
+    secMark: document.getElementById("sec-mark"),
+    secTitle: document.getElementById("sec-title"),
+    secSub: document.getElementById("sec-sub"),
     listView: document.getElementById("list-view"),
     mapView: document.getElementById("map-view"),
     mapInspector: document.getElementById("map-inspector"),
@@ -49,7 +67,6 @@
     tgLink: document.getElementById("tg-link"),
     copyChoiceBtn: document.getElementById("copy-choice-btn"),
     closeSheet: document.getElementById("close-sheet"),
-    curateLead: document.getElementById("curate-lead"),
     curateUrlBox: document.getElementById("curate-url-box"),
     curateSummaryList: document.getElementById("curate-summary-list"),
     curateCopyBtn: document.getElementById("curate-copy-btn"),
@@ -72,16 +89,25 @@
       .replace(/"/g, "&quot;");
   }
 
+  function capitalize(s) {
+    if (!s) return "";
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  function cleanHoursTime(hours) {
+    return String(hours || "").replace(/^(Сегодня|Завтра)\s*/i, "").trim();
+  }
+
   function iconCheck() {
-    return `<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.8L6.1 10.9L12.2 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return `<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.8L6.1 10.9L12.2 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
   function iconPlus() {
-    return `<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M7.5 3V12M3 7.5H12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    return `<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M7.5 3V12M3 7.5H12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
   }
 
   function iconPin() {
-    return `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.2S12.5 10 12.5 6.3a4.5 4.5 0 10-9 0C3.5 10 8 14.2 8 14.2z" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.3" r="1.5" stroke="currentColor" stroke-width="1.4"/></svg>`;
+    return `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.2S12.5 10 12.5 6.3a4.5 4.5 0 10-9 0C3.5 10 8 14.2 8 14.2z" stroke="currentColor" stroke-width="1.45"/><circle cx="8" cy="6.3" r="1.5" stroke="currentColor" stroke-width="1.45"/></svg>`;
   }
 
   function persist() {
@@ -137,14 +163,32 @@
   function setupModeCopy() {
     if (!IS_CURATE) return;
     document.title = "Отбор мест · Дананг";
-    els.heroMeta.textContent = "Личный отбор · 12 свежих мест 2025–2026";
-    els.heroTitle.textContent = "Отбери места для Вероники";
-    els.heroSub.textContent = "Выключи лишнее и нажми «Получить ссылку» — Вероника увидит только отмеченные точки без чеков и тегов.";
+    els.heroTitle.textContent = "Отбор мест · Дананг";
+    els.heroSub.textContent = "12 свежих точек 2025–2026. Выключи лишнее и получи чистую ссылку для Вероники.";
     els.dockCta.textContent = "Получить ссылку";
   }
 
+  function updateSectionHeader() {
+    const meta = SECTION_META[state.tab];
+    document.body.setAttribute("data-tab", state.tab);
+    els.secMark.textContent = meta.mark;
+    els.secTitle.textContent = meta.title;
+    els.secSub.textContent = meta.sub;
+
+    const count = (state.visible[state.tab] || []).length;
+    if (state.view === "map") {
+      els.mapBtnLabel.textContent = "Список";
+      els.mapBtnSub.textContent = `${count} мест`;
+    } else {
+      els.mapBtnLabel.textContent = "Карта";
+      els.mapBtnSub.textContent = `${count} точек`;
+    }
+  }
+
   function renderList() {
+    updateSectionHeader();
     const items = state.visible[state.tab] || [];
+    const dayPrefix = SECTION_META[state.tab].dayPrefix;
     if (!items.length) {
       els.listView.innerHTML = `<p class="state-msg">Пока нет мест в этом разделе.</p>`;
       return;
@@ -156,7 +200,8 @@
         const photos = place.photos || [];
         const pIdx = state.photoIdx[place.id] || 0;
         const curPhoto = photos[pIdx] || photos[0] || "";
-        const metaLine = [place.area, place.cuisine, place.hours].filter(Boolean).join(" · ");
+        const kicker = capitalize(place.cuisine || (state.tab === "dinner" ? "Ужин" : "Завтра"));
+        const timeStr = cleanHoursTime(place.hours);
 
         const curateTagsHtml =
           IS_CURATE && place.curate && Array.isArray(place.curate.badges) && place.curate.badges.length
@@ -174,43 +219,45 @@
           ? `
             <div class="media" data-open-lb="${esc(place.id)}">
               <img src="${esc(curPhoto)}" alt="${esc(place.name)}" loading="${pIdx === 0 ? "eager" : "lazy"}" decoding="async" />
+              ${place.area ? `<span class="media-cap">${esc(place.area)}</span>` : ""}
               ${photos.length > 1 ? `<span class="media-counter">${pIdx + 1} / ${photos.length}</span>` : ""}
               ${
                 photos.length > 1
                   ? `<button type="button" class="media-nav prev" data-photo-step="-1" data-place-id="${esc(
                       place.id
-                    )}" aria-label="Предыдущее фото"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    )}" aria-label="Предыдущее фото"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                      <button type="button" class="media-nav next" data-photo-step="1" data-place-id="${esc(
                        place.id
-                     )}" aria-label="Следующее фото"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+                     )}" aria-label="Следующее фото"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
                   : ""
               }
             </div>
           `
           : "";
 
-        const pickLabel = IS_CURATE ? (picked ? "В подборке" : "Добавить") : picked ? "Выбрано" : "Выбрать";
+        const pickLabel = IS_CURATE ? (picked ? "В подборке" : "Добавить") : picked ? "Выбрано" : "Хочу сюда";
 
         return `
           <article class="card${IS_CURATE && !picked ? " is-excluded" : ""}" data-card-id="${esc(place.id)}">
             ${mediaHtml}
-            <div class="card-head">
-              <h2 class="card-name">${esc(place.name)}</h2>
-            </div>
-            ${metaLine ? `<p class="card-meta">${esc(metaLine)}</p>` : ""}
-            ${curateTagsHtml}
-            ${place.why ? `<p class="card-why">${esc(place.why)}</p>` : ""}
-            ${place.order ? `<p class="card-order"><strong>Что попробовать:</strong> ${esc(place.order)}</p>` : ""}
-            <div class="card-actions">
-              <button type="button" class="btn-pick${picked ? " is-selected" : ""}" data-pick-id="${esc(place.id)}" aria-pressed="${picked}">
-                ${picked ? iconCheck() : iconPlus()}
-                <span>${pickLabel}</span>
-              </button>
-              ${
-                place.maps_url
-                  ? `<a class="btn-map" href="${esc(place.maps_url)}" target="_blank" rel="noopener">${iconPin()}<span>Google Maps</span></a>`
-                  : ""
-              }
+            <div class="card-body">
+              <p class="card-kicker">${esc(kicker)}</p>
+              <h3 class="card-name">${esc(place.name)}</h3>
+              ${curateTagsHtml}
+              ${place.why ? `<p class="card-why">${esc(place.why)}</p>` : ""}
+              ${place.order ? `<p class="card-order">Что попробовать: ${esc(place.order)}</p>` : ""}
+              ${timeStr ? `<p class="card-hrs">${esc(dayPrefix)} <b>${esc(timeStr)}</b></p>` : ""}
+              <div class="card-actions">
+                <button type="button" class="btn-pick${picked ? " is-selected" : ""}" data-pick-id="${esc(place.id)}" aria-pressed="${picked}">
+                  ${picked ? iconCheck() : iconPlus()}
+                  <span>${pickLabel}</span>
+                </button>
+                ${
+                  place.maps_url
+                    ? `<a class="btn-map" href="${esc(place.maps_url)}" target="_blank" rel="noopener">${iconPin()}<span>Карта</span></a>`
+                    : ""
+                }
+              </div>
             </div>
           </article>
         `;
@@ -239,13 +286,13 @@
 
     if (IS_CURATE) {
       els.dockTitle.textContent = total ? `В подборке: ${total}` : "Ничего не отмечено";
-      els.dockSub.textContent = `Ужин: ${dCount} из ${state.visible.dinner.length} · Завтра: ${bCount} из ${state.visible.breakfast.length}`;
+      els.dockSub.textContent = `Ужин: ${dCount}/${state.visible.dinner.length} · Завтра: ${bCount}/${state.visible.breakfast.length}`;
       return;
     }
 
     if (total === 0) {
-      els.dockTitle.textContent = "Пока ничего не выбрано";
-      els.dockSub.textContent = "Отметь места, куда хочется";
+      els.dockTitle.textContent = "Выбери пару мест";
+      els.dockSub.textContent = "Можно по одному или несколько";
       return;
     }
 
@@ -263,7 +310,7 @@
     els.dockSub.textContent = [...dinner, ...breakfast].map((p) => p.name).join(", ");
   }
 
-  /* Map view (3up places Mode E) */
+  /* Map view (OSM tiles + frosted glass inspector) */
   function ensureMap() {
     if (state.map || typeof L === "undefined") return;
     state.map = L.map("map", { zoomControl: false, attributionControl: true }).setView([16.054, 108.241], 14);
@@ -293,8 +340,8 @@
       const icon = L.divIcon({
         className: "",
         html: `<div class="place-pin${picked ? " is-selected" : ""}${active ? " is-active" : ""}">${idx + 1}</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
       });
       const marker = L.marker([place.lat, place.lng], { icon }).addTo(state.map);
       marker.on("click", (ev) => {
@@ -306,7 +353,7 @@
     });
 
     if (bounds.length && !state.activeMapId) {
-      state.map.fitBounds(bounds, { padding: [44, 44], maxZoom: 15 });
+      state.map.fitBounds(bounds, { padding: [46, 46], maxZoom: 15 });
     }
   }
 
@@ -314,29 +361,30 @@
     state.activeMapId = place.id;
     renderMapPins();
     const picked = state.selected[state.tab].has(place.id);
-    const pickLabel = IS_CURATE ? (picked ? "В подборке" : "Добавить") : picked ? "Выбрано" : "Выбрать";
+    const pickLabel = IS_CURATE ? (picked ? "В подборке" : "Добавить") : picked ? "Выбрано" : "Хочу сюда";
     const photo = (place.photos || [])[0] || "";
-    const meta = [place.area, place.hours].filter(Boolean).join(" · ");
+    const meta = [place.area, cleanHoursTime(place.hours)].filter(Boolean).join(" · ");
 
     els.mapInspector.innerHTML = `
       <div class="insp-top">
         <div>
+          <p class="card-kicker">${esc(capitalize(place.cuisine))}</p>
           <h3 class="card-name">${esc(place.name)}</h3>
-          <p class="card-meta" style="margin:3px 0 0">${esc(meta)}</p>
+          <p class="card-hrs" style="margin:2px 0 0">${esc(meta)}</p>
         </div>
         <button type="button" class="insp-close" id="insp-close" aria-label="Закрыть">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
       </div>
       ${photo ? `<img class="insp-photo" src="${esc(photo)}" alt="${esc(place.name)}" />` : ""}
-      ${place.why ? `<p class="card-why" style="margin-bottom:12px">${esc(place.why)}</p>` : ""}
-      <div class="card-actions" style="padding-top:10px">
+      ${place.why ? `<p class="card-why" style="margin-bottom:8px">${esc(place.why)}</p>` : ""}
+      <div class="card-actions" style="margin-top:8px">
         <button type="button" class="btn-pick${picked ? " is-selected" : ""}" data-pick-id="${esc(place.id)}">
           ${picked ? iconCheck() : iconPlus()}<span>${pickLabel}</span>
         </button>
         ${
           place.maps_url
-            ? `<a class="btn-map" href="${esc(place.maps_url)}" target="_blank" rel="noopener">${iconPin()}<span>Google Maps</span></a>`
+            ? `<a class="btn-map" href="${esc(place.maps_url)}" target="_blank" rel="noopener">${iconPin()}<span>Карта</span></a>`
             : ""
         }
       </div>
@@ -346,11 +394,13 @@
 
   function setView(nextView) {
     state.view = nextView;
-    els.viewBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.view === nextView));
     const isMap = nextView === "map";
+    els.toggleMap.classList.toggle("is-active", isMap);
+    els.toggleMap.setAttribute("aria-pressed", isMap ? "true" : "false");
     document.body.classList.toggle("is-map-mode", isMap);
     els.listView.hidden = isMap;
     els.mapView.hidden = !isMap;
+    updateSectionHeader();
 
     if (isMap) {
       ensureMap();
@@ -406,7 +456,7 @@
     if (dinner.length) {
       groups.push(`
         <div>
-          <p class="sheet-group-label">Ужин сегодня</p>
+          <p class="sheet-group-label">Ужин сегодня · Сб 26.12</p>
           <ul class="sheet-items">${dinner
             .map((p) => `<li>${esc(p.name)}${p.area ? ` <span>· ${esc(p.area)}</span>` : ""}</li>`)
             .join("")}</ul>
@@ -416,7 +466,7 @@
     if (breakfast.length) {
       groups.push(`
         <div>
-          <p class="sheet-group-label">Завтра</p>
+          <p class="sheet-group-label">Завтра · Вс 27.12</p>
           <ul class="sheet-items">${breakfast
             .map((p) => `<li>${esc(p.name)}${p.area ? ` <span>· ${esc(p.area)}</span>` : ""}</li>`)
             .join("")}</ul>
@@ -558,7 +608,7 @@
   els.tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const next = btn.dataset.tab;
-      if (!next || next === state.tab) return;
+      if (!next) return;
       state.tab = next;
       state.activeMapId = null;
       els.mapInspector.hidden = true;
@@ -567,17 +617,18 @@
         b.classList.toggle("is-active", a);
         b.setAttribute("aria-selected", a ? "true" : "false");
       });
-      if (state.view === "list") {
+      if (state.view === "map") {
+        updateSectionHeader();
+        renderMapPins();
+      } else {
         renderList();
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        renderMapPins();
       }
     });
   });
 
-  els.viewBtns.forEach((btn) => {
-    btn.addEventListener("click", () => setView(btn.dataset.view));
+  els.toggleMap.addEventListener("click", () => {
+    setView(state.view === "map" ? "list" : "map");
   });
 
   els.listView.addEventListener("click", (e) => {
@@ -684,7 +735,7 @@
   async function init() {
     setupModeCopy();
     try {
-      const resp = await fetch("./data/places.json?v=7", { cache: "no-store" });
+      const resp = await fetch("./data/places.json?v=8", { cache: "no-store" });
       const raw = await resp.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];
@@ -692,7 +743,6 @@
 
       const restored = restore();
       if (IS_CURATE && !restored) {
-        // Default all 12 checked in Kostya's curation mode so he just unchecks what he doesn't want
         state.selected.dinner = new Set(state.visible.dinner.map((p) => p.id));
         state.selected.breakfast = new Set(state.visible.breakfast.map((p) => p.id));
       } else {

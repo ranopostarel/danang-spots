@@ -12,13 +12,13 @@
     dinner: {
       mark: "26",
       title: "Ужин сегодня",
-      sub: "живой огонь · винные бистро · ручная паста · темпура",
+      sub: "живой огонь · винные бистро · паста · темпура",
       dayPrefix: "Сб 26.12",
     },
     breakfast: {
       mark: "27",
       title: "Завтра днём",
-      sub: "бранчи весь день · микро-обжарня · винил · у океана",
+      sub: "бранчи весь день · обжарня · винил · у океана",
       dayPrefix: "Вс 27.12",
     },
   };
@@ -51,6 +51,8 @@
     listView: document.getElementById("list-view"),
     mapView: document.getElementById("map-view"),
     mapInspector: document.getElementById("map-inspector"),
+    dockWrap: document.getElementById("dock"),
+    tabsBar: document.querySelector(".tabs-bar"),
     dockTitle: document.getElementById("dock-title"),
     dockSub: document.getElementById("dock-sub"),
     dockCta: document.getElementById("dock-cta"),
@@ -283,6 +285,7 @@
     els.countBreakfast.classList.toggle("has-val", bCount > 0);
 
     els.dockCta.disabled = total === 0;
+    els.dockWrap.classList.toggle("is-hidden", !IS_CURATE && total === 0);
 
     if (IS_CURATE) {
       els.dockTitle.textContent = total ? `В подборке: ${total}` : "Ничего не отмечено";
@@ -755,6 +758,18 @@
 
       renderList();
       updateDock();
+
+      if ("IntersectionObserver" in window && els.tabsBar) {
+        const sentinel = document.createElement("div");
+        sentinel.style.height = "1px";
+        els.tabsBar.parentNode.insertBefore(sentinel, els.tabsBar);
+        new IntersectionObserver(
+          ([entry]) => {
+            els.tabsBar.classList.toggle("is-stuck", !entry.isIntersecting);
+          },
+          { threshold: 0 }
+        ).observe(sentinel);
+      }
     } catch (_) {
       els.listView.innerHTML = `<p class="state-msg">Не удалось загрузить список. Обнови страницу.</p>`;
     }

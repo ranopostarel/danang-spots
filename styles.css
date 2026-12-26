@@ -116,7 +116,7 @@ body.is-map-mode .section-head {
   display: none;
 }
 
-/* Sticky frosted-glass 3-pill tab bar (exact weekend-bkk-1912 rhythm) */
+/* Sticky frosted-glass 3-pill tab bar (seamless over top gradient, frosted on scroll) */
 .tabs-bar {
   position: sticky;
   top: 0;
@@ -125,9 +125,15 @@ body.is-map-mode .section-head {
   grid-template-columns: 1fr 1fr 0.84fr;
   gap: 7px;
   padding: 10px 14px;
-  background: rgba(243, 245, 243, 0.72);
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  background: transparent;
+  transition: background-color 0.22s ease, backdrop-filter 0.22s ease;
+}
+
+.tabs-bar.is-stuck,
+body.is-map-mode .tabs-bar {
+  background: rgba(243, 245, 243, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
 .tab-pill {
@@ -288,7 +294,7 @@ body[data-tab="breakfast"] .sec-mark {
 .media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3.45;
+  aspect-ratio: 4 / 3.05;
   background: #E2E6E4;
   overflow: hidden;
   cursor: pointer;
@@ -626,6 +632,16 @@ body[data-tab="breakfast"] .card-kicker {
   z-index: 40;
   pointer-events: none;
   padding: 0 12px max(12px, env(safe-area-inset-bottom, 0px));
+  transition: opacity 0.26s var(--ease), transform 0.3s var(--ease);
+}
+
+.dock-wrap.is-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.dock-wrap.is-hidden .dock {
+  pointer-events: none;
 }
 
 .dock {

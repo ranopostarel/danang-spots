@@ -11,14 +11,16 @@
   <meta property="og:title" content="Дананг · места, которые мне нравятся" />
   <meta property="og:description" content="Выбирай, куда сегодня на ужин и завтра на завтрак." />
   <meta property="og:type" content="website" />
-  <link rel="stylesheet" href="./styles.css?v=1" />
+  <meta property="og:image" content="https://ranopostarel.github.io/danang-spots/assets/og-cover.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
   <div class="page">
     <header class="hero">
       <p class="hero-meta" id="hero-meta">Дананг · 26–27 декабря</p>
       <h1 class="hero-title" id="hero-title">Места, которые мне нравятся</h1>
-      <p class="hero-sub" id="hero-sub">Выбирай, куда сегодня на ужин и завтра на завтрак — можно по одному или сразу несколько.</p>
+      <p class="hero-sub" id="hero-sub">Выбирай, куда сегодня на ужин и завтра на завтрак — можно одно или несколько.</p>
     </header>
 
     <nav class="tabs-wrap" aria-label="Выбор приёма пищи">
@@ -78,13 +80,13 @@
           </svg>
         </span>
         <h2 class="confirm-title" id="confirm-title">Выбор отправлен</h2>
-        <p class="confirm-lead" id="confirm-lead">Костя уже получил список. Если хочешь, допиши пару слов по времени.</p>
+        <p class="confirm-lead" id="confirm-lead">Список уже у меня. Если хочешь, допиши ниже, во сколько тебе удобно.</p>
       </div>
 
       <div class="confirm-list" id="confirm-list"></div>
 
       <form class="note-form" id="note-form">
-        <label class="note-label" for="note-input">Пожелание или время (по желанию)</label>
+        <label class="note-label" for="note-input">Во сколько удобно или комментарий</label>
         <div class="note-row">
           <input
             type="text"
@@ -101,7 +103,7 @@
 
       <div class="confirm-actions">
         <a class="tg-btn" id="tg-link" href="#" target="_blank" rel="noopener">
-          Открыть чат в Telegram
+          Написать в Telegram
         </a>
         <button type="button" class="copy-btn" id="copy-btn" hidden>
           Скопировать выбор
@@ -127,7 +129,7 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="./config.js?v=1"></script>
-  <script src="./app.js?v=1"></script>
+  <script src="./config.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

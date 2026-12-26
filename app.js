@@ -156,6 +156,11 @@
         const countHtml =
           photos.length > 1 ? `<span class="gallery-count" aria-hidden="true">1 / ${photos.length}</span>` : "";
 
+        const navHtml =
+          photos.length > 1
+            ? `<button type="button" class="gallery-nav prev" data-dir="-1" aria-label="Предыдущее фото"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.8 3.5L5.3 8L9.8 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="gallery-nav next" data-dir="1" aria-label="Следующее фото"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.2 3.5L10.7 8L6.2 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+            : "";
+
         const mapHtml = place.maps_url
           ? `<a class="map-link" href="${escapeHtml(place.maps_url)}" target="_blank" rel="noopener">Открыть на карте ${iconArrow()}</a>`
           : "";
@@ -167,6 +172,7 @@
                 ? `<div class="gallery-wrap">
                     <div class="gallery-track" data-total="${photos.length}">${slidesHtml}</div>
                     ${countHtml}
+                    ${navHtml}
                     ${dotsHtml}
                   </div>`
                 : ""
@@ -205,6 +211,17 @@
       const countEl = wrap.querySelector(".gallery-count");
       const total = Number(track?.dataset.total || "1");
       if (!track || total <= 1) return;
+
+      wrap.querySelectorAll(".gallery-nav").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const dir = Number(btn.dataset.dir || "1");
+          const w = track.clientWidth || 1;
+          const curr = Math.round(track.scrollLeft / w);
+          const next = (curr + dir + total) % total;
+          track.scrollTo({ left: next * w, behavior: "smooth" });
+        });
+      });
 
       let raf = 0;
       track.addEventListener(
@@ -366,14 +383,14 @@
 
     if (ok) {
       els.confirmTitle.textContent = "Выбор отправлен";
-      els.confirmLead.textContent = "Костя уже получил список. Можно дописать пожелание по времени или сразу написать в Telegram.";
-      els.tgLink.textContent = "Написать Косте в Telegram";
+      els.confirmLead.textContent = "Список уже у меня. Если хочешь, допиши ниже, во сколько тебе удобно, или напиши в Telegram.";
+      els.tgLink.textContent = "Написать в Telegram";
       els.tgLink.classList.remove("is-primary");
       els.noteForm.hidden = false;
       els.copyBtn.hidden = true;
     } else {
       els.confirmTitle.textContent = "Выбор готов";
-      els.confirmLead.textContent = "Нажми кнопку ниже — откроется Telegram с уже готовым сообщением Косте.";
+      els.confirmLead.textContent = "Нажми кнопку ниже — откроется Telegram с уже готовым сообщением.";
       els.tgLink.textContent = "Отправить выбор в Telegram";
       els.tgLink.classList.add("is-primary");
       els.noteForm.hidden = true;
@@ -493,7 +510,7 @@
 
     els.noteStatus.hidden = false;
     if (ok) {
-      els.noteStatus.textContent = "Дописал и отправил Косте.";
+      els.noteStatus.textContent = "Получил, спасибо.";
       els.noteInput.value = "";
     } else {
       els.noteStatus.textContent = "Текст добавлен в кнопку Telegram ниже.";

@@ -130,71 +130,8 @@
       }
     },
     {
-      "id": "la-cabana-bbq",
-      "code": 5,
-      "name": "La Cabaña — House of BBQ",
-      "area": "Sơn Trà / вид на мост Дракона",
-      "cuisine": "стейкхаус · вид на мост",
-      "hours": "Сегодня 16:00–23:00",
-      "why": "Тёплая терраса прямо напротив реки Хан и моста Дракона, открытый аргентинский гриль и хороший мальбек — в субботу в 21:00 отсюда отлично видно шоу огня.",
-      "order": "Рибай Black Angus, асадо-плато на двоих, креветки на гриле и аргентинский мальбек.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=La+Caba%C3%B1a+-+House+of+BBQ%2C+505+Tran+Hung+Dao%2C+Son+Tra%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.0630164,
-      "lng": 108.2302488,
-      "photos": [
-        "./assets/la-cabana-bbq_1.jpg",
-        "./assets/la-cabana-bbq_2.jpg",
-        "./assets/la-cabana-bbq_3.jpg",
-        "./assets/la-cabana-bbq_4.jpg"
-      ],
-      "curate": {
-        "badges": [
-          {
-            "label": "Вид на мост Дракона · Стейки",
-            "muted": false
-          },
-          {
-            "label": "Допоздна",
-            "muted": true
-          },
-          {
-            "label": "~2 000–4 600 ₽",
-            "muted": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "la-maison-1888",
-      "code": 6,
-      "name": "La Maison 1888",
-      "area": "Полуостров Sơn Trà (InterContinental)",
-      "cuisine": "высокая французская кухня",
-      "hours": "Сегодня 18:30–21:00",
-      "why": "Колониальный особняк на склоне полуострова Sơn Trà со спуском на фуникулёре к бухте, винным погребом и дегустационным сетом высокой кухни.",
-      "order": "Дегустационный сет Epicurean (5 или 8 курсов) и винный пейринг от сомелье.",
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=La+Maison+1888%2C+InterContinental+Danang+Sun+Peninsula+Resort%2C+Da+Nang%2C+Vietnam",
-      "lat": 16.1220056,
-      "lng": 108.3061278,
-      "photos": [
-        "./assets/la-maison-1888_1.jpg"
-      ],
-      "curate": {
-        "badges": [
-          {
-            "label": "1 MICHELIN Star",
-            "muted": false
-          },
-          {
-            "label": "~15 000–25 000 ₽",
-            "muted": true
-          }
-        ]
-      }
-    },
-    {
       "id": "the-temptation",
-      "code": 7,
+      "code": 5,
       "name": "The Temptation",
       "area": "An Hải / Sơn Trà",
       "cuisine": "французская вилла",
@@ -224,7 +161,7 @@
     },
     {
       "id": "si-dining",
-      "code": 8,
+      "code": 6,
       "name": "Si Dining",
       "area": "Khuê Mỹ / юг Mỹ An",
       "cuisine": "авторская Италия",
@@ -252,7 +189,7 @@
     },
     {
       "id": "nen-danang",
-      "code": 9,
+      "code": 7,
       "name": "Nén Danang",
       "area": "Khuê Mỹ / Ngũ Hành Sơn",
       "cuisine": "авторский сет · farm-to-table",
@@ -281,7 +218,7 @@
     },
     {
       "id": "le-comptoir",
-      "code": 10,
+      "code": 8,
       "name": "Le Comptoir",
       "area": "Mỹ An / Ngũ Hành Sơn",
       "cuisine": "гастро-бистро и вино",
@@ -309,7 +246,7 @@
     },
     {
       "id": "olivias-prime",
-      "code": 11,
+      "code": 9,
       "name": "Olivia's Prime Steakhouse",
       "area": "Hải Châu / набережная реки Хан",
       "cuisine": "стейкхаус у реки",
@@ -341,7 +278,7 @@
     },
     {
       "id": "myoshi-tempura-wine",
-      "code": 12,
+      "code": 10,
       "name": "Miyoshi Tempura & Wine",
       "area": "An Hải / Sơn Trà",
       "cuisine": "темпура и вино",

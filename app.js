@@ -2,8 +2,8 @@
   const CFG = window.SITE_CONFIG || {};
   const API_URL = CFG.apiUrl || "";
   const TG_USERNAME = CFG.tgUsername || "ranopostarel";
-  const STORAGE_KEY = "danang_spots_v6_pick";
-  const CURATE_KEY = "danang_spots_v6_curate";
+  const STORAGE_KEY = "danang_spots_v61_pick";
+  const CURATE_KEY = "danang_spots_v61_curate";
 
   const params = new URLSearchParams(window.location.search);
   const IS_CURATE = params.get("curate") === "1" || params.get("edit") === "1";
@@ -710,12 +710,12 @@
     if (IS_CURATE) {
       document.title = "Отбор мест · Дананг";
       els.heroTitle.textContent = "Отбор мест · Дананг";
-      els.heroSub.textContent = "12 ужинов и 6 мест на завтра. Листай вбок, выключи лишнее и получи чистую ссылку.";
+      els.heroSub.textContent = "10 ужинов и 6 мест на завтра. Листай вбок, выключи лишнее и получи чистую ссылку.";
       els.dockBtn.textContent = "Получить ссылку";
     }
 
     try {
-      const r = await fetch("./data/places.json?v=13", { cache: "no-store" });
+      const r = await fetch("./data/places.json?v=14", { cache: "no-store" });
       const raw = await r.json();
       state.all.dinner = raw.dinner || [];
       state.all.breakfast = raw.breakfast || [];
